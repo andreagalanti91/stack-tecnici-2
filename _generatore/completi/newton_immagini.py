@@ -25,7 +25,6 @@ FOTO = {
 }
 FOTO.update({f'speciale-{n}': (S + f'{n}.jpg', 1500, 78) for n in '01 04 06 10 14 22'.split()})
 FOTO.update({f'carpenteria-{n}': (C + f'{n}.jpg', 1500, 80) for n in '02 04 12 13 15 16 17 20 21'.split()})
-FOTO.update({f'mototerapia-{n}': (f'2022_11_Nannelli-Riders-Accadmi-0{n}.jpg', 1400, 76) for n in (2,)})
 os.makedirs(A, exist_ok=True)
 for nome, (f, largo, q) in FOTO.items():
     p = os.path.join(DA, f)
