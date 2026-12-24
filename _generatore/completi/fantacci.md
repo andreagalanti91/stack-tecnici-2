@@ -9,7 +9,7 @@ Il primo numero è la velocità di taglio di Turbolock (scheda tecnica 2024).
 
 | Sito attuale | Sito nuovo |
 |---|---|
-| Home | index: hero, i due utensili, come nasce il profilo, metodo, sistemi, macchine, storia, notizie |
+| Home | index: hero, i due utensili, dal legno alla finestra in quattro immagini, metodo, sistemi, macchine, storia, notizie |
 | Azienda, storia | azienda (date anche da fantacci.fr) |
 | Turbolock, Fantalock | utensili, turbolock, fantalock, con tabella di confronto |
 | Neodesign, Luminus, Galileo, Donatello, Raffaello | sistemi, legno-alluminio |
@@ -24,9 +24,11 @@ Il primo numero è la velocità di taglio di Turbolock (scheda tecnica 2024).
 
 Dai concorrenti (Leitz, Zuani, Leuco, G3) viene il percorso: utensile, macchina, finestra, documenti, contatto.
 
-## Animazione
+## Nessuna animazione
 
-Una sola, in home (`.nasce`): segue lo scorrimento e mostra come il profilo dell'utensile diventa quello dell'anta. È un disegno semplificato, non un loro profilo. Sui dispositivi vecchi (`calmo`) è un'immagine ferma con il risultato.
+Andrea, 24 dicembre 2026, 18:19: niente animazioni né elementi disegnati nel corpo delle pagine, solo video, testi e foto. La scena disegnata in home è diventata una sequenza di un video e tre foto; i consumi sono numeri, non più barre.
+
+Modelli presi da Land-book e Mobbin (solo le parti visibili senza accesso): foto in fila con bordi sottili (Objectry), indice che resta a portata nelle pagine lunghe (X-Bionic), chiusura con foto a tutta larghezza (Fred Home), testata sempre visibile e filmato grande in testa (Mobbin, sezioni video e barra di navigazione).
 
 ## Filmati
 
