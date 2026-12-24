@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Baldassari Cavi, un colore per ogni sezione</title>
+<meta name="description" content="Cavi elettrici di bassa tensione prodotti a Capannori, Lucca, dal 1963. Ogni sezione ha il suo colore di etichetta.">
+<link rel="preload" href="../font/jostv.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(../font/jostv.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--tinta:#ffe400;--nero:#15191b;--petrolio:#1a6880;--m:clamp(20px,3.6vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--nero);font:400 19px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
+h1,h2{font-weight:650;letter-spacing:-.028em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,76px);line-height:1}
+.testa{display:flex;align-items:center;gap:30px;padding:16px var(--m);background:#fff;border-bottom:2px solid var(--nero)}
+.testa img{width:170px;height:auto}
+.testa nav{display:flex;gap:28px;margin-left:auto;font-weight:500}
+.testa nav a,.lingue a{text-decoration:none;padding:12px 0}.testa nav a:hover{text-decoration:underline}
+.lingue{display:flex;gap:12px}.lingue [aria-current]{font-weight:700}
+.apri{display:none}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:var(--nero);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--nero)}
+.bt:hover{background:#fff;color:var(--nero)}
+/* apertura */
+.colore{background:var(--tinta);transition:background-color .45s;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-rows:1fr auto;min-height:min(calc(100svh - 95px),900px);overflow:hidden}
+.colore .t{padding:clamp(26px,4.6vh,60px) 0 20px var(--m);display:flex;flex-direction:column;align-items:flex-start}
+h1{font-size:clamp(50px,7.3vw,118px);line-height:.92}
+.colore .t>p{margin:22px 0 26px;font-size:21px;line-height:1.42;max-width:35ch}
+.matassa{position:relative;align-self:center;margin:0 calc(var(--m)*.4) 0 0}
+.matassa img{width:100%;height:auto;aspect-ratio:1200/960}
+.matassa img+img{position:absolute;inset:0;opacity:0}
+.matassa img{transition:opacity .4s}.matassa img.on{opacity:1}.matassa img:not(.on){opacity:0}
+.dati{display:flex;gap:0;margin-top:auto;width:100%;max-width:640px}
+.dati div{border-left:2px solid var(--nero);padding:0 22px 2px 14px;flex:1}
+.dati dt{font-size:16px;line-height:1.25}.dati dd{font-size:clamp(23px,2.1vw,32px);font-weight:600;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sezioni{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:2px solid var(--nero);background:#fff}
+.sezioni button{border:0;border-right:2px solid var(--nero);background:var(--c);min-height:86px;padding:8px 4px;font-weight:600;font-size:clamp(20px,1.9vw,29px);line-height:1.1;position:relative}
+.sezioni button:last-child{border-right:0}
+.sezioni small{display:block;font-size:15px;font-weight:450}
+.sezioni button[aria-pressed=true]:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--nero)}
+.sezioni button:hover{text-decoration:underline}
+/* etichette */
+.chi{padding:clamp(72px,9vw,136px) var(--m)}
+.chi>p{max-width:50ch;margin:18px 0 44px;font-size:21px}
+.eti{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.eti article{border:2px solid var(--nero);background:var(--c);display:flex;flex-direction:column;grid-column:span var(--s,4)}
+.eti h3{font-size:clamp(28px,3vw,46px);line-height:1;font-weight:640;letter-spacing:-.02em;padding:20px 20px 0}
+.eti article>p{padding:10px 20px 24px;max-width:38ch}
+.eti ul{margin-top:auto;border-top:2px solid var(--nero)}
+.eti li+li{border-top:1px solid var(--nero)}
+.eti li a{display:block;padding:12px 20px;text-decoration:none;font-weight:550}
+.eti li a:hover{background:var(--nero);color:#fff}
+/* fascia foto */
+.foto{position:relative;border-block:2px solid var(--nero)}
+.foto img{width:100%;height:clamp(380px,56vw,860px);object-fit:cover;object-position:50% 45%}
+.foto div{position:absolute;left:var(--m);bottom:var(--m);background:#75c5bf;border:2px solid var(--nero);padding:22px 26px 24px;max-width:560px}
+.foto p{margin-top:12px}
+/* repero */
+.repero{padding:clamp(72px,9vw,136px) var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,6vw,100px);align-items:start}
+.repero p{margin-top:20px;max-width:44ch}
+.repero table{width:100%;border-collapse:collapse;border:2px solid var(--nero)}
+.repero th,.repero td{text-align:left;padding:18px 18px;border-top:2px solid var(--nero);vertical-align:top;font-weight:400;line-height:1.35}
+.repero thead th{border-top:0;font-size:17px;padding:10px 18px}
+.repero tbody th{font-weight:640;font-size:24px;white-space:nowrap;padding-left:44px;box-shadow:inset 26px 0 var(--g)}
+.repero td b{font-weight:600;white-space:nowrap}
+/* casa */
+.casa{background:var(--petrolio);color:#fff;border-block:2px solid var(--nero);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.casa>div{padding:clamp(48px,6vw,96px) var(--m)}
+.casa video{width:100%;height:100%;object-fit:cover;min-height:400px}
+.casa p{margin:20px 0 30px;max-width:42ch}
+.casa dl div{display:flex;justify-content:space-between;gap:18px;border-top:2px solid #fff;padding:12px 0}
+.casa dd{font-weight:600;white-space:nowrap}
+/* imballi */
+.imb{padding:clamp(72px,9vw,136px) var(--m) clamp(56px,7vw,100px)}
+.imb .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--nero);margin-top:40px}
+.imb .g div{padding:20px 20px 26px;background:var(--c)}.imb .g div+div{border-left:2px solid var(--nero)}
+.imb b{display:block;font-size:clamp(30px,3.7vw,56px);font-weight:640;letter-spacing:-.02em;line-height:1.05;margin-bottom:clamp(26px,5vw,80px)}
+.imb a.l{display:inline-block;margin-top:22px;font-weight:600;padding:8px 0}
+/* rame + news */
+.fine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-top:2px solid var(--nero)}
+.fine>div{padding:clamp(48px,6vw,90px) var(--m)}
+.quota{background:#f5a159;border-right:2px solid var(--nero)}
+.quota output{display:block;font-size:clamp(66px,9.6vw,150px);font-weight:640;letter-spacing:-.045em;line-height:1;margin:22px 0 6px -.04em}
+.barre{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:30px}
+.barre i{flex:1;background:var(--nero);height:var(--h)}
+.barre+p{display:flex;justify-content:space-between;font-size:16px;margin-top:8px}
+.news li{border-top:2px solid var(--nero)}.news ul{margin-top:30px}
+.news li a{display:block;padding:16px 0 20px;text-decoration:none;font-weight:550;font-size:23px;line-height:1.3}
+.news li a:hover{text-decoration:underline}.news small{display:block;font-weight:400;font-size:17px}
+.piede{background:var(--tinta);transition:background-color .45s;border-top:2px solid var(--nero);padding:clamp(48px,6vw,88px) var(--m) 28px}
+.piede .g{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-top:40px}
+.piede a{display:inline-block;padding:7px 0}.piede .g a{text-decoration:none}.piede .g a:hover{text-decoration:underline}
+.piede .tel{font-size:clamp(40px,7vw,104px);font-weight:650;letter-spacing:-.035em;line-height:1;text-decoration:none;white-space:nowrap}
+.piede img{width:200px;height:auto;margin-bottom:14px}
+.piede small{display:block;font-size:16px;margin-top:34px}
+@media(max-width:1000px){.testa nav{display:none}.lingue{display:none}.apri{display:inline-flex;align-items:center;margin-left:auto;min-height:48px;padding:0 20px;background:none;border:2px solid var(--nero);font-weight:600}
+.testa{flex-wrap:wrap}.testa.aperta nav{display:grid;width:100%;margin:0;font-size:24px}.testa.aperta nav a{border-top:1px solid var(--nero)}.testa.aperta .lingue{display:flex}.eti article{grid-column:span 6}}
+@media(max-width:820px){.testa img{width:148px}.colore{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}.colore .t{display:contents}.colore .t>*{margin-left:var(--m)!important;margin-right:var(--m)!important}
+h1{margin-top:24px;font-size:14.4vw}.colore .t>p{margin-top:14px;margin-bottom:0;font-size:19px}.colore .bt{justify-self:start;margin:22px 0 30px;order:4}.matassa{order:1;margin:-10px var(--m) 0}.dati{order:3;width:auto;margin-top:4px}.dati div{padding:0 8px 2px 10px}.sezioni{order:2;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--nero);margin-bottom:22px}.sezioni button{min-height:62px}.sezioni button:nth-child(5){border-right:0}.sezioni button:nth-child(n+6){border-top:2px solid var(--nero)}.sezioni small{display:none}
+.eti article{grid-column:1/-1}.foto div{position:static;max-width:none;border-width:2px 0 0;padding:26px var(--m) 32px}.foto img{height:72vw}
+.repero,.casa,.fine{grid-template-columns:minmax(0,1fr)}.casa video{order:-1;min-height:0;aspect-ratio:3/2}.quota{border-right:0;border-bottom:2px solid var(--nero)}
+.imb .g{grid-template-columns:1fr 1fr}.imb .g div:nth-child(3){border-left:0}.imb .g div:nth-child(n+3){border-top:2px solid var(--nero)}
+.repero th,.repero td{padding:14px 10px;font-size:16px}.repero tbody th{font-size:18px;padding-left:22px;box-shadow:inset 12px 0 var(--g);white-space:normal}.repero thead th{padding:8px 10px}
+.piede .g{grid-template-columns:1fr 1fr}.piede .g>:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.colore,.piede,.matassa img{transition:none}}
+</style>
+<script src="../../shared/js/moto.js"></script>
+</head>
+<body>
+<header class="testa"><a href="#"><img src="../media/logo.webp" width="760" height="263" alt="Baldassari Cavi"></a><button class="apri" aria-expanded="false">Menu</button>
+<nav aria-label="Principale"><a href="#chi">Cavi</a><a href="#repero">Repero® e CPR</a><a href="#azienda">Azienda</a><a href="#imballi">Sostenibilità</a><a href="#rame">Quotazione rame</a><a href="#contatti">Contatti</a></nav>
+<div class="lingue"><a href="#" aria-current="true">IT</a><a href="https://www.baldassaricavi.it/en/">EN</a><a href="https://www.baldassaricavi.it/fr/">FR</a></div></header>
+<main>
+<section class="colore" aria-label="Apertura">
+ <div class="t"><h1>Un colore per ogni sezione.</h1><p>Cerchi una matassa sullo scaffale? Guarda l’etichetta. Dal 1963 facciamo cavi elettrici per bassa tensione, e li facciamo anche facili da trovare.</p><a class="bt" href="https://www.baldassaricavi.it/wp-content/themes/baldassaricavi/images/catalog_it.pdf">Scarica il catalogo</a>
+ <dl class="dati" aria-live="polite"><div><dt>Cavo</dt><dd id="d0">FS17</dd></div><div><dt>Diametro esterno</dt><dd id="d1">3,6 mm</dd></div><div><dt id="dl">Portata a 30 °C</dt><dd id="d2">21 A</dd></div></dl></div>
+ <div class="matassa" id="matassa"><img class="on" src="../media/C-4.webp" width="1200" height="960" alt="Matassa di cavo con etichetta colorata"><img src="../media/C-4.webp" width="1200" height="960" alt=""></div>
+ <div class="sezioni" id="sezioni" role="group" aria-label="Scegli la sezione"></div>
+</section>
+<section class="chi" id="chi"><h2>Che cosa ti serve oggi?</h2><p>Chi posa, chi progetta e chi rivende cerca cose diverse. Ognuno ha la sua etichetta.</p>
+<div class="eti">
+<article style="--c:#ffe400;--s:5"><h3>Installo impianti</h3><p>Trova il cavo adatto al luogo e al tipo di posa.</p><ul><li><a href="https://www.baldassaricavi.it/distribution/cavi-nazionali/">Cavi nazionali</a></li><li><a href="https://www.baldassaricavi.it/distribution/cavi-armonizzati/">Cavi armonizzati e fotovoltaici</a></li><li><a href="tel:+3905834352440">Chiama un tecnico, 0583 4352440</a></li></ul></article>
+<article style="--c:#6bbae8;--s:7"><h3>Progetto</h3><p>Classi di reazione al fuoco, dichiarazioni di prestazione, conformità ai criteri CAM.</p><ul><li><a href="https://www.baldassaricavi.it/certificazioni-e-marchi/regolamento-cpr/">Guida al regolamento CPR</a></li><li><a href="https://www.baldassaricavi.it/certificazioni-e-marchi/dichiarazioni/">Dichiarazioni di conformità</a></li><li><a href="https://www.baldassaricavi.it/catalogo-cavi/documenti-tecnici/">Documenti tecnici</a></li></ul></article>
+<article style="--c:#f7c0cf;--s:7"><h3>Rivendo materiale elettrico</h3><p>Matasse, fusti e bobine dal centro logistico di Salanetti.</p><ul><li><a href="mailto:venditeit@baldassari.it">Scrivi alle vendite Italia</a></li><li><a href="#rame">Quotazione del rame</a></li><li><a href="https://www.baldassaricavi.it/condizioni-generali-di-vendita/">Condizioni di vendita</a></li></ul></article>
+<article style="--c:#e2e6e7;--s:5"><h3>Compro dall’estero</h3><p>Cavi a norma per Austria, Belgio, Francia, Germania e Spagna.</p><ul><li><a href="https://www.baldassaricavi.it/distribution/cavi-estero/">Cavi per l’estero</a></li><li><a href="https://www.baldassaricavi.it/certificazioni-e-marchi/marchi/">Marchi e omologazioni</a></li><li><a href="mailto:export@baldassari.it">export@baldassari.it</a></li></ul></article>
+</div></section>
+<section class="foto"><img src="../media/impianto.webp" width="2200" height="1467" alt="Impianto automatico che avvolge un cavo verde su bobina" loading="lazy"><div><h2>Dal metro alla bobina</h2><p>Impianti automatici avvolgono il cavo su bobine di ogni misura. Poi tutto passa al centro logistico di Salanetti.</p></div></section>
+<section class="repero" id="repero"><div><h2>Anche la guaina parla</h2><p>Repero® è la linea per il regolamento europeo CPR. Il nome viene da «reperire»: ogni livello di sicurezza al fuoco ha un colore di guaina, così si riconosce subito.</p><p><a href="https://www.baldassaricavi.it/certificazioni-e-marchi/regolamento-cpr/"><b>Come funziona il CPR</b></a></p></div>
+<table><thead><tr><th>Linea</th><th>Classe</th><th>Dove si usa</th></tr></thead><tbody>
+<tr style="--g:#a9b1b5"><th scope="row">Repero®</th><td><b>Cca-s3,d1,a3</b></td><td>Edilizia, industria, opere civili</td></tr>
+<tr style="--g:#269654"><th scope="row">Repero® Plus</th><td><b>Cca-s1b,d1,a1</b></td><td>Luoghi con molte persone: niente alogeni e pochi fumi</td></tr>
+<tr style="--g:#1e2023"><th scope="row">Repero® Ultra</th><td><b>B2ca-s1a,d1,a1</b></td><td>Scuole, cinema, teatri, supermercati</td></tr></tbody></table></section>
+<section class="casa" id="azienda"><div><h2>Da Capannori, dal 1963</h2><p>Trafiliamo il rame, prepariamo le mescole, produciamo il cavo e lo spediamo. Tre sedi, tutte nello stesso comune.</p><dl><div><dt>Lammari, sede e produzione</dt><dd>65.500 m²</dd></div><div><dt>Salanetti, centro logistico</dt><dd>25.000 m²</dd></div><div><dt>Marlia, trafileria</dt><dd>21.000 m²</dd></div></dl></div><video src="../media/corda.mp4" poster="../media/f-anime.webp" muted loop playsinline preload="none" data-auto aria-label="Anime colorate che si avvolgono su una bobina"></video></section>
+<section class="imb" id="imballi"><h2>L’imballo si butta. Meglio se si ricicla.</h2><div class="g"><div style="--c:#fff2ce"><b>Zero inchiostri</b>sul film delle matasse, che così è tutto riciclabile</div><div style="--c:#e6bc9b"><b>70%</b>di cartone riciclato certificato nei fusti, senza plastica</div><div style="--c:#75c5bf"><b>CONAI 2025</b>premiati al bando per l’ecodesign degli imballaggi</div><div style="--c:#d47fb3"><b>ISO 14001</b>gestione ambientale certificata dal 2013</div></div><a class="l" href="https://www.baldassaricavi.it/esg-assesment/">Tutti gli impegni per la sostenibilità</a></section>
+<section class="fine"><div class="quota" id="rame"><h2>Quanto vale il rame</h2><output>12.185</output><p>euro per tonnellata, media di novembre 2026</p><div class="barre" id="barre" role="img" aria-label="Da 8.493 euro di agosto 2025 a 12.185 euro di novembre 2026"></div><p><span>Agosto 2025</span><span>Novembre 2026</span></p></div>
+<div class="news"><h2>Novità</h2><ul><li><a href="https://www.baldassaricavi.it/il-futuro-degli-impianti-elettrici-2/"><small>Giugno 2026</small>Il futuro degli impianti elettrici: continua il tour sulle norme tecniche</a></li><li><a href="https://www.baldassaricavi.it/cavi-elettrici-conformita-cam-dnsh-e-linee-guida-anie/"><small>Marzo 2026</small>Cavi elettrici: conformità CAM e DNSH</a></li><li><a href="https://www.baldassaricavi.it/people-carrer-lavora-con-noi/"><small>Lavora con noi</small>Cerchiamo un manutentore meccanico e uno elettrico</a></li></ul></div></section>
+</main>
+<footer class="piede" id="contatti"><p>Chiedi al nostro ufficio tecnico</p><a class="tel" href="tel:+3905834352440">0583 4352440</a>
+<div class="g"><div><img src="../media/logo.webp" width="760" height="263" alt="Baldassari Cavi">Bruno Baldassari & F.lli S.p.A.<br>Viale Europa 118/120, 55013 Lammari, Capannori (Lucca)</div><div><a href="tel:+39058343521">0583 43521</a><br><a href="mailto:tecnilab@baldassari.it">tecnilab@baldassari.it</a><br><a href="mailto:venditeit@baldassari.it">venditeit@baldassari.it</a></div><div><a href="https://www.baldassaricavi.it/codice-etico/">Codice etico</a><br><a href="https://www.baldassaricavi.it/whistleblowing/">Whistleblowing</a><br><a href="https://www.baldassaricavi.it/privacy/">Privacy</a></div></div>
+<small>Società sottoposta ad attività di direzione e coordinamento del socio unico Baldassari Holding S.r.l.</small></footer>
+<script>
+(function(){
+var d=document,$=function(i){return d.getElementById(i)},cala=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* sezione, colore etichetta, cavo, diametro, portata: catalogo 09/2025, pagine 21, 41 e 97 */
+var S=[['0,5','#fff2ce','H05V-K','2,1','3'],['0,75','#f5a159','H05V-K','2,2','6'],['1','#75c5bf','FS17','2,7','12'],['1,5','#f7c0cf','FS17','2,9','16'],['2,5','#ffe400','FS17','3,6','21'],['4','#d47fb3','FS17','4,2','28'],['6','#6bbae8','FS17','4,6','36'],['10','#e6bc9b','FS17','6,0','50'],['16','#e2e6e7','FS17','7,0','68'],['25','#ffffff','FS17','8,6','89']];
+var im=$('matassa').children,sopra=0,ora=4,B=$('sezioni');
+function vai(i){if(i===ora&&B.children[i].getAttribute('aria-pressed')==='true')return;var x=S[i],nuovo=i!==ora;ora=i;d.documentElement.style.setProperty('--tinta',x[1]);$('d0').textContent=x[2];$('d1').textContent=x[3]+' mm';$('d2').textContent=x[4]+' A';
+ [].forEach.call(B.children,function(b,j){b.setAttribute('aria-pressed',j===i)});
+ if(nuovo){var n=new Image();n.onload=function(){if(ora!==i)return;var a=im[sopra],b=im[1-sopra];b.src=n.src;b.alt='Matassa di cavo '+x[2]+' da '+x[0]+' mm² con etichetta colorata';a.alt='';b.classList.add('on');a.classList.remove('on');sopra=1-sopra};n.src='../media/C-'+i+'.webp'}}
+S.forEach(function(x,i){var b=d.createElement('button');b.style.setProperty('--c',x[1]);b.innerHTML=x[0]+'<small>mm²</small>';b.setAttribute('aria-label',x[0]+' millimetri quadrati');b.onclick=function(){vai(i)};B.append(b)});vai(4);
+addEventListener('load',function(){S.forEach(function(x,i){new Image().src='../media/C-'+i+'.webp'})});
+[8493,8679,9395,9542,10277,11425,11240,11092,11286,11876,12064,12128,12659,12861,13261,12185].forEach(function(v){var i=d.createElement('i');i.style.setProperty('--h',(v/13261*100).toFixed(1)+'%');$('barre').append(i)});
+var a=d.querySelector('.apri'),t=d.querySelector('.testa');a.onclick=function(){a.setAttribute('aria-expanded',t.classList.toggle('aperta'))};t.querySelector('nav').onclick=function(){t.classList.remove('aperta');a.setAttribute('aria-expanded',false)};
+if('IntersectionObserver' in window&&!cala){var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){var p=e.target.play();p&&p.catch(function(){})}else e.target.pause()})},{rootMargin:'120px'});d.querySelectorAll('[data-auto]').forEach(function(v){o.observe(v)})}
+})();
+</script>
+</body>
+</html>

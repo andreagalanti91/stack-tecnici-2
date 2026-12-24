@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Baldassari Cavi, dal rame al cavo</title>
+<meta name="description" content="Dal 1963 trafiliamo il rame e produciamo cavi elettrici di bassa tensione a Capannori, Lucca.">
+<link rel="preload" href="../font/sofiaxv.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SofiaX;src:url(../font/sofiaxv.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Sofia;src:url(../font/sofiav.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--ink:#10303b;--rame:#e9b795;--blu:#9ccbea;--giallo:#f3d64b;--verde:#8fc9a4;--grigio:#c9d1d4;--bianco:#f7f8f6;--m:clamp(20px,3.4vw,54px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bianco);color:var(--ink);font:400 19px/1.5 Sofia,Helvetica,Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,.parola,.gigante{font-family:SofiaX,Impact,sans-serif;font-weight:830;letter-spacing:-.012em}
+h2{font-size:clamp(54px,8.2vw,132px);line-height:.84;text-wrap:balance}
+/* apertura */
+.film{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;background:var(--ink);color:#fff;overflow:hidden}
+.film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,32,40,.72) 0,rgba(10,32,40,.1) 24%,rgba(10,32,40,.12) 42%,rgba(10,32,40,.86) 100%)}
+.testa{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:30px;padding:20px var(--m)}
+.testa img{width:180px;height:auto}
+.testa nav{display:flex;gap:28px;margin-left:auto;font-weight:600}
+.testa nav a,.lingue a{text-decoration:none;padding:12px 0}.testa nav a:hover{text-decoration:underline}
+.lingue{display:flex;gap:14px}.lingue [aria-current]{text-decoration:underline}
+.apri{display:none}
+.claim{position:absolute;z-index:3;inset:auto var(--m) clamp(26px,4.4vh,50px);display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,370px);gap:40px;align-items:end}
+h1{font-size:clamp(92px,16.2vw,min(270px,30vh));line-height:.79}
+.claim p{font-size:21px;line-height:1.42}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;text-decoration:none;font-weight:700;background:#fff;color:var(--ink)}
+.bt:hover{background:var(--rame)}.bt.v{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.bt.v:hover{background:#fff;color:var(--ink)}
+/* la linea di produzione */
+.palco article{position:relative;overflow:hidden;padding:28px var(--m) 44px;background:var(--fondo)}
+.parola{font-size:29vw;line-height:.8;white-space:nowrap;margin-left:-.02em}
+.palco article>img{width:100%;height:auto;margin:-9vw 0 0;position:relative}
+.testo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.testo p{max-width:38ch;font-size:clamp(19px,1.7vw,25px);line-height:1.38;font-weight:500}
+.testo video{width:clamp(150px,27vw,430px);aspect-ratio:2.246;object-fit:cover}
+.mosso{height:620vh}
+.mosso .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--fondo,var(--rame));transition:background-color .4s linear}
+.mosso article{position:static;padding:0;background:none}
+.mosso .parola{position:absolute;z-index:1;top:clamp(16px,3.5vh,40px);left:var(--m);font-size:min(29vw,54vh);opacity:0;transition:opacity .35s}
+.mosso article>img{position:absolute;z-index:2;margin:0;width:max(100vw,132vh);max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.mosso .testo{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:clamp(22px,4.4vh,46px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mosso .on .parola,.mosso .on .testo{opacity:1;visibility:visible}
+/* gamma */
+.gamma{padding:clamp(80px,10vw,150px) 0 0}
+.gamma header{padding:0 var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;align-items:end;margin-bottom:clamp(36px,4vw,60px)}
+.gamma li a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:30px;align-items:center;text-decoration:none;padding:14px var(--m) 18px;background:var(--f);transition:padding .3s}
+.gamma .gigante{font-size:clamp(58px,10.4vw,168px);line-height:.88}
+.gamma li p{max-width:36ch}.gamma li b{font-weight:700;text-decoration:underline;white-space:nowrap}
+.gamma li a:hover{padding-left:calc(var(--m) + 24px)}
+/* fuoco */
+.fuoco{padding:clamp(80px,10vw,150px) var(--m)}
+.fuoco>p{margin:24px 0 44px;max-width:52ch;font-size:21px}
+.classi{display:grid;grid-template-columns:1fr 1fr 1fr;color:#fff}
+.classi div{background:var(--f);padding:22px 24px 30px;min-height:clamp(330px,33vw,500px);display:flex;flex-direction:column}
+.classi h3{font-size:22px;font-weight:700}
+.classi .gigante{font-size:clamp(64px,9.4vw,150px);line-height:.84;margin:auto 0 8px}
+.classi small{font-size:19px;font-weight:600}
+.classi p{margin-top:14px;max-width:32ch;min-height:3em}
+/* sedi */
+.sedi{position:relative;background:var(--ink);color:#fff}
+.sedi video{width:100%;height:auto;aspect-ratio:2.246;object-fit:cover}
+.sedi>div{padding:clamp(40px,5vw,72px) var(--m) clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:end}
+.sedi li{display:flex;justify-content:space-between;gap:20px;border-top:2px solid rgba(255,255,255,.5);padding:12px 0}
+.sedi li b{font-weight:700;white-space:nowrap}
+.sedi p{margin-bottom:28px}
+/* rame */
+.quota{background:var(--rame);padding:clamp(70px,8vw,120px) 0 0;overflow:hidden}
+.quota>div{padding:0 var(--m);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.quota output{font-size:clamp(110px,21vw,340px);line-height:.76;display:block}
+.quota p{font-size:21px;max-width:28ch}
+.quota svg{display:block;width:100%;height:clamp(170px,25vw,380px);margin-top:26px}
+.quota .date{display:flex;justify-content:space-between;background:#a34f22;color:#fff;padding:12px var(--m);font-size:17px}
+/* impegni */
+.impegni{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--verde)}
+.impegni>img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.impegni>div{padding:clamp(56px,7vw,110px) var(--m)}
+.impegni h2{font-size:clamp(50px,6.4vw,104px)}
+.impegni dl{margin-top:34px}.impegni dl div{border-top:2px solid var(--ink);padding:14px 0 18px;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:16px;align-items:baseline}
+.impegni dt{font-weight:750;font-size:24px}
+/* lavora, news */
+.doppio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,120px);padding:clamp(80px,9vw,140px) var(--m)}
+.doppio h2{font-size:clamp(50px,6.4vw,104px)}
+.doppio ul{margin-top:30px}
+.doppio li{border-top:2px solid var(--ink)}
+.doppio li a{display:block;padding:15px 0 18px;text-decoration:none;font-weight:700;font-size:22px;line-height:1.3}
+.doppio li a:hover{text-decoration:underline}
+.doppio li small{display:block;font-weight:400;font-size:17px;margin-bottom:2px}
+.doppio p{margin-top:20px}
+.piede{background:var(--ink);color:#fff;padding:clamp(56px,7vw,100px) var(--m) 30px}
+.piede .gigante{font-size:clamp(56px,11.6vw,190px);line-height:.84;text-decoration:none;display:block;white-space:nowrap}
+.piede .gigante:hover{color:var(--rame)}
+.piede .g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px;margin-top:54px}
+.piede .g a{display:inline-block;padding:7px 0;text-decoration:none}.piede .g a:hover{text-decoration:underline}
+.piede .g img{width:200px;height:auto;margin-bottom:18px}
+.piede small{display:block;margin-top:40px;font-size:16px;color:#c3d2d8}
+@media(max-width:1000px){.testa nav,.testa .lingue{display:none}.apri{display:inline-flex;align-items:center;margin-left:auto;min-height:48px;padding:0 20px;background:#fff;color:var(--ink);border:0;font-weight:700;cursor:pointer}
+.testa.aperta{background:var(--ink);flex-wrap:wrap;bottom:0;align-content:flex-start}.testa.aperta nav{display:grid;order:3;width:100%;margin:10px 0 0;gap:0;font-size:28px}.testa.aperta .lingue{display:flex;order:4}}
+@media(max-width:820px){.testa img{width:150px}.claim,.gamma header,.sedi>div,.quota>div,.impegni,.doppio,.classi{grid-template-columns:minmax(0,1fr)}.claim{gap:18px}.claim p{font-size:19px}h1{font-size:min(21.5vw,24vh);white-space:nowrap}
+.mosso .parola{font-size:28.5vw;top:22px}.mosso article>img{width:175vw;left:auto;right:-6vw;transform:translateY(-50%);top:43%}
+.testo{grid-template-columns:1fr;gap:16px}.testo video{width:100%;order:-1;aspect-ratio:2.6}
+.gamma li a{grid-template-columns:1fr;gap:4px;padding-bottom:22px}.classi div{min-height:250px}.gamma header{gap:20px}
+.impegni>img{min-height:0;aspect-ratio:3/2}.piede .g{grid-template-columns:1fr 1fr}.piede .g>:first-child{grid-column:1/-1}.sedi video{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="../../shared/js/moto.js"></script>
+</head>
+<body>
+<header class="film">
+ <video src="../media/hero.mp4" poster="../media/hero.webp" muted loop playsinline preload="auto" data-auto aria-label="Rame, trefoli, anime e guaina negli stabilimenti Baldassari"></video>
+ <div class="testa"><a href="#"><img src="../media/logo.webp" width="760" height="263" alt="Baldassari Cavi"></a><button class="apri" aria-expanded="false">Menu</button>
+ <nav aria-label="Principale"><a href="#gamma">Cavi</a><a href="#fuoco">CPR</a><a href="#sedi">Azienda</a><a href="#rame">Quotazione rame</a><a href="#impegni">Sostenibilità</a><a href="#lavora">Lavora con noi</a><a href="#contatti">Contatti</a></nav>
+ <div class="lingue"><a href="#" aria-current="true">IT</a><a href="https://www.baldassaricavi.it/en/">EN</a><a href="https://www.baldassaricavi.it/fr/">FR</a></div></div>
+ <div class="claim"><h1>Entra rame.<br>Esce cavo.</h1><div><p>Dal 1963 trafiliamo il rame e produciamo cavi elettrici di bassa tensione a Capannori, alle porte di Lucca.</p><div class="azioni"><a class="bt" href="#gamma">Trova il cavo</a><a class="bt v" href="https://www.baldassaricavi.it/wp-content/themes/baldassaricavi/images/catalog_it.pdf">Scarica il catalogo</a></div></div></div>
+</header>
+<main>
+<section class="linea" id="linea" aria-label="Come nasce un cavo FG16OR16"><div class="palco">
+ <article style="--fondo:var(--rame)"><h2 class="parola">Rame</h2><img src="../media/B-1.webp" width="1700" height="940" alt="Corda di rame rosso"><div class="testo"><p>Il rame arriva in rotoli. A Marlia lo trafiliamo in fili sottili, che poi si cordano insieme: così il conduttore resta flessibile.</p><video src="../media/rame.mp4" poster="../media/rame.webp" muted loop playsinline preload="none"></video></div></article>
+ <article style="--fondo:var(--blu)"><h2 class="parola">Isolante</h2><img src="../media/B-2.webp" width="1700" height="940" alt="Conduttore rivestito di isolante marrone"><div class="testo"><p>Le mescole le produciamo noi. Per questo cavo serve gomma HEPR, che lavora fino a 90 °C.</p><video src="../media/isola.mp4" poster="../media/isola.webp" muted loop playsinline preload="none"></video></div></article>
+ <article style="--fondo:var(--giallo)"><h2 class="parola">Anime</h2><img src="../media/B-3.webp" width="1700" height="940" alt="Cinque anime colorate unite a elica"><div class="testo"><p>Sono cinque: blu, marrone, nero, grigio e giallo/verde. I colori sono quelli della norma, così in cantiere nessuno si sbaglia.</p><video src="../media/corda.mp4" poster="../media/corda.webp" muted loop playsinline preload="none"></video></div></article>
+ <article style="--fondo:var(--verde)"><h2 class="parola">Riempitivo</h2><img src="../media/B-4.webp" width="1700" height="940" alt="Cavo con il riempitivo bianco"><div class="testo"><p>Chiude gli spazi tra le anime e rende il cavo tondo, pronto per l’ultimo passaggio.</p><video src="../media/guaina.mp4" poster="../media/guaina.webp" muted loop playsinline preload="none"></video></div></article>
+ <article style="--fondo:var(--grigio)"><h2 class="parola">Guaina</h2><img src="../media/B-5.webp" width="1700" height="940" alt="Cavo FG16OR16 finito, con guaina grigia e marcatura"><div class="testo"><p>Grigia, con nome, sezione, classe di reazione al fuoco e tracciabilità stampati lungo il cavo. Ora si chiama FG16OR16.</p><video src="../media/controllo.mp4" poster="../media/controllo.webp" muted loop playsinline preload="none"></video></div></article>
+</div></section>
+<section class="gamma" id="gamma"><header><h2>Settantanove cavi a catalogo</h2><p>Per case, industrie, impianti fotovoltaici e reti elettriche. Ogni cavo ha scheda, certificato e dichiarazione di prestazione.</p></header>
+<ul><li><a style="--f:var(--grigio)" href="https://www.baldassaricavi.it/distribution/cavi-nazionali/"><span class="gigante">Nazionali</span><p>Energia, segnalamento e comando, a norma CEI. Con la linea Repero® e i cavi per le aziende elettriche.</p><b>Vedi 32 cavi</b></a></li>
+<li><a style="--f:var(--giallo)" href="https://www.baldassaricavi.it/distribution/cavi-armonizzati/"><span class="gigante">Armonizzati</span><p>Dal cordone H05VV-F al cavo fotovoltaico H1Z2Z2-K, validi in tutta Europa.</p><b>Vedi 26 cavi</b></a></li>
+<li><a style="--f:var(--blu)" href="https://www.baldassaricavi.it/distribution/cavi-estero/"><span class="gigante">Estero</span><p>Costruiti sulle norme di Austria, Belgio, Francia, Germania e Spagna.</p><b>Vedi 21 cavi</b></a></li></ul></section>
+<section class="fuoco" id="fuoco"><h2>Se scoppia un incendio</h2><p>Un cavo non deve portare le fiamme da una stanza all’altra. Repero® è la nostra linea per il regolamento europeo CPR, con tre livelli di reazione al fuoco.</p>
+<div class="classi"><div style="--f:#5b686e"><h3>Repero®, guaina grigia</h3><span class="gigante">Cca</span><small>s3, d1, a3</small><p>Edilizia, industria e opere civili.</p></div><div style="--f:#14703a"><h3>Repero® Plus, guaina verde</h3><span class="gigante">Cca</span><small>s1b, d1, a1</small><p>Luoghi affollati, dove il fumo è il primo pericolo.</p></div><div style="--f:#1c1f22"><h3>Repero® Ultra, guaina nera</h3><span class="gigante">B2ca</span><small>s1a, d1, a1</small><p>Scuole, cinema, teatri e supermercati.</p></div></div></section>
+<section class="sedi" id="sedi"><video src="../media/aerea.mp4" poster="../media/aerea.webp" muted loop playsinline preload="none" data-auto aria-label="Gli stabilimenti di Capannori visti dall’alto"></video>
+<div><h2>Tre sedi, un solo comune</h2><div><p>Trafileria, mescole, produzione e magazzino sono tutti a Capannori. Il centro logistico gestisce le scorte e le spedizioni.</p><ul><li>Lammari, sede e produzione<b>65.500 m²</b></li><li>Salanetti, centro logistico<b>25.000 m²</b></li><li>Marlia, trafileria<b>21.000 m²</b></li></ul></div></div></section>
+<section class="quota" id="rame"><div><output class="gigante">12.185</output><p><strong>Euro per tonnellata.</strong><br>È la quotazione media del rame di novembre 2026. La pubblichiamo ogni mese.<br><a href="https://www.baldassaricavi.it/quotazione-mensile-rame/">Tutti i mesi</a></p></div><svg id="grafico" viewBox="0 0 1500 300" preserveAspectRatio="none" role="img" aria-label="Andamento del rame da agosto 2025, 8.493 euro, a novembre 2026, 12.185 euro"></svg><div class="date" style="display:flex"><span>Agosto 2025, 8.493&nbsp;€</span><span>Novembre 2026, 12.185&nbsp;€</span></div></section>
+<section class="impegni" id="impegni"><img src="../media/f-bobine-rame.webp" width="1600" height="712" alt="Bobine di rame nel magazzino" loading="lazy"><div><h2>Meno scarti, meno plastica</h2><dl><div><dt>Fusti</dt><dd>In cartone, riciclato per il 70% e certificato. Senza plastica.</dd></div><div><dt>Carrelli</dt><dd>Dal 2021 la movimentazione interna non usa più motori termici.</dd></div><div><dt>Imballi</dt><dd>Premiati al bando CONAI 2025 per l’ecodesign.</dd></div></dl><p><a href="https://www.baldassaricavi.it/esg-assesment/"><b>Leggi gli impegni ESG</b></a></p></div></section>
+<section class="doppio"><div id="lavora"><h2>Lavora con noi</h2><ul><li><a href="https://www.baldassaricavi.it/people-carrer-lavora-con-noi/">Manutentore meccanico<small>Stabilimento di Lammari</small></a></li><li><a href="https://www.baldassaricavi.it/people-carrer-lavora-con-noi/">Manutentore elettrico<small>Stabilimento di Lammari</small></a></li></ul><p>Non c’è il tuo ruolo? Scrivi a <a href="mailto:personale@baldassari.it">personale@baldassari.it</a></p></div>
+<div id="news"><h2>Notizie</h2><ul><li><a href="https://www.baldassaricavi.it/il-futuro-degli-impianti-elettrici-2/"><small>Giugno 2026</small>Il futuro degli impianti elettrici: continua il tour sulle norme</a></li><li><a href="https://www.baldassaricavi.it/cavi-elettrici-conformita-cam-dnsh-e-linee-guida-anie/"><small>Marzo 2026</small>Cavi elettrici: conformità CAM e DNSH</a></li><li><a href="https://www.baldassaricavi.it/i-cavi-elettrici-per-il-nuovo-ponte-sul-fiume-serchio/"><small>Febbraio 2025</small>I nostri cavi nel nuovo ponte sul Serchio</a></li></ul></div></section>
+</main>
+<footer class="piede" id="contatti"><p>Un dubbio su un cavo? Rispondono i nostri tecnici.</p><a class="gigante" href="tel:+3905834352440">0583 4352440</a>
+<div class="g"><div><img src="../media/logo.webp" width="760" height="263" alt="Baldassari Cavi">Bruno Baldassari & F.lli S.p.A.<br>Viale Europa 118/120, 55013 Lammari<br>Capannori (Lucca)</div><div><a href="tel:+39058343521">0583 43521</a><br><a href="mailto:venditeit@baldassari.it">venditeit@baldassari.it</a><br><a href="mailto:export@baldassari.it">export@baldassari.it</a><br><a href="mailto:tecnilab@baldassari.it">tecnilab@baldassari.it</a></div><div><a href="https://www.baldassaricavi.it/certificazioni-e-marchi/">Certificati e DoP</a><br><a href="https://www.baldassaricavi.it/catalogo-cavi/documenti-tecnici/">Documenti tecnici</a><br><a href="https://www.baldassaricavi.it/condizioni-generali-di-vendita/">Condizioni di vendita</a></div><div><a href="https://www.baldassaricavi.it/codice-etico/">Codice etico</a><br><a href="https://www.baldassaricavi.it/whistleblowing/">Whistleblowing</a><br><a href="https://www.baldassaricavi.it/privacy/">Privacy</a></div></div>
+<small>Società sottoposta ad attività di direzione e coordinamento del socio unico Baldassari Holding S.r.l.</small></footer>
+<script>
+(function(){
+var cala=matchMedia('(prefers-reduced-motion: reduce)').matches,d=document;
+var play=function(v){var p=v.play();p&&p.catch(function(){})};
+if('IntersectionObserver' in window&&!cala){var o=new IntersectionObserver(function(l){l.forEach(function(e){e.isIntersecting?play(e.target):e.target.pause()})},{rootMargin:'120px'});d.querySelectorAll('[data-auto]').forEach(function(v){o.observe(v)});
+ /* la pagina costruisce il cavo mentre si scorre */
+ var s=d.getElementById('linea'),pal=s.firstElementChild,A=[].slice.call(pal.children),V=A.map(function(a){return a.querySelector('video')}),ora=-1,vista=false,att=false;s.classList.add('mosso');
+ var giro=function(){att=false;var r=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))*4.6;
+  A.forEach(function(a,i){var q=i?Math.max(0,Math.min(1,(p-(i-.62))/.62)):1;a.querySelector('img').style.setProperty('--p',(q*100).toFixed(2)+'%')});
+  var n=Math.max(0,Math.min(4,Math.floor(p+.35)));vista=r.top<innerHeight&&r.bottom>0;
+  if(n!==ora){A.forEach(function(a,i){a.classList.toggle('on',i===n)});pal.style.setProperty('--fondo',getComputedStyle(A[n]).getPropertyValue('--fondo'));ora=n}
+  V.forEach(function(v,i){i===n&&vista?v.paused&&play(v):v.pause()})};
+ addEventListener('scroll',function(){if(!att){att=true;requestAnimationFrame(giro)}},{passive:true});addEventListener('resize',giro);giro();
+}
+var R=[8493,8679,9395,9542,10277,11425,11240,11092,11286,11876,12064,12128,12659,12861,13261,12185],P=R.map(function(v,i){return (i*100)+','+(290-(v-7600)/5900*280).toFixed(1)}).join(' ');
+d.getElementById('grafico').innerHTML='<polygon fill="#a34f22" points="0,300 '+P+' 1500,300"/>';
+var a=d.querySelector('.apri'),t=d.querySelector('.testa');a.onclick=function(){a.setAttribute('aria-expanded',t.classList.toggle('aperta'))};t.querySelector('nav').onclick=function(){t.classList.remove('aperta');a.setAttribute('aria-expanded',false)};
+})();
+</script>
+</body>
+</html>
