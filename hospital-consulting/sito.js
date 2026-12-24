@@ -1,4 +1,4 @@
-/* Menu, filmati, disegno dei controlli in home, filtro delle posizioni, modulo. */
+/* Menu, filmati, indice dei servizi, indice delle garanzie, filtro delle posizioni, modulo. */
 (function () {
   var d = document, b = d.body, apri = d.querySelector('.apri'), tutto = d.getElementById('tutto'), calmo = d.documentElement.classList.contains('calmo');
   function menu(si) { tutto.hidden = !si; b.classList.toggle('menu-aperto', si); apri.setAttribute('aria-expanded', si); apri.textContent = si ? 'Chiudi' : 'Menu'; }
@@ -13,47 +13,22 @@
     film.forEach(function (v) { o.observe(v); });
   }
 
-  var g = d.getElementById('giro');
-  if (g) {
-    var passi = [].slice.call(d.querySelectorAll('.passi button')), fase = 0, dal = 0, scelto = false, vista = false, attivo = false;
-    var tr = d.getElementById('traccia'), on = d.getElementById('onda'), bt = d.getElementById('battito'), ox = d.getElementById('ossigeno'), si = d.getElementById('simulato'), ago = d.getElementById('ago'), pz = d.getElementById('pezzo');
-    var N = 126, X0 = 320, W = 250, DURATA = [6500, 9000, 7000, 9500, 7000];
-    /* un battito: onda P, complesso QRS, onda T; f va da 0 a 1 */
-    function ecg(f) { function u(c, l, a) { var x = (f - c) / l; return a * Math.exp(-x * x); } return u(.2, .035, 9) - u(.345, .012, 12) + u(.375, .014, 62) - u(.408, .013, 20) + u(.62, .055, 15); }
-    function polso(f) { return f < .28 ? 26 * Math.sin(f / .28 * Math.PI / 2) : 26 * Math.exp(-(f - .28) * 4.2) + (f > .5 && f < .72 ? 4 * Math.sin((f - .5) / .22 * Math.PI) : 0); }
-    function disegna(t) {
-      var bpm = 72, vivo = 1;
-      if (fase === 1) bpm = [60, 90, 120][calmo ? 0 : Math.floor(t / 3000) % 3];
-      if (fase === 3) vivo = !calmo && t > 5200 ? 1 : 0;
-      var per = 60 / bpm, s = t / 1000, a = '', c = '';
-      for (var i = 0; i <= N; i++) {
-        var x = X0 + W * i / N, q = s + 2.6 * (i / N - 1), f = ((q / per) % 1 + 1) % 1;
-        if (fase === 3 && q < 5.2 && q > .9) { a += (i ? 'L' : 'M') + x.toFixed(1) + ' 214'; c += (i ? 'L' : 'M') + x.toFixed(1) + ' 322'; continue; }
-        a += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (214 - ecg(f)).toFixed(1); c += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (322 - polso(f)).toFixed(1);
-      }
-      tr.setAttribute('d', a); on.setAttribute('d', c);
-      var fermo = fase === 3 && !vivo && (calmo || s > .9);
-      bt.textContent = fermo ? '--' : bpm; ox.textContent = fermo ? '--' : 98; if (fase === 1) si.textContent = bpm;
-      ago.setAttribute('d', 'M95 118L' + (95 - 50 * Math.cos(.55 + .12 * Math.sin(s * 3))).toFixed(1) + ' ' + (118 - 50 * Math.sin(.55 + .12 * Math.sin(s * 3))).toFixed(1));
-      pz.setAttribute('fill', vivo && fase === 3 ? '#58d3a4' : '#ed1b2f');
-    }
-    function vai(n) {
-      fase = n; dal = performance.now(); g.setAttribute('data-fase', n);
-      passi.forEach(function (p, i) { p.setAttribute('aria-expanded', i === n); d.getElementById('passo' + i).hidden = i !== n; });
-      disegna(calmo ? 1200 : 0);
-    }
-    function giro(t) {
-      if (!vista) { attivo = false; return; }
-      var q = Math.max(0, t - dal);
-      if (q > DURATA[fase]) { if (scelto) { dal = t; q = 0; } else { vai((fase + 1) % passi.length); q = 0; } }
-      disegna(q); requestAnimationFrame(giro);
-    }
-    passi.forEach(function (p, i) { p.onclick = function () { scelto = true; vai(i); }; });
-    vai(0);
-    if (!calmo && 'IntersectionObserver' in window) new IntersectionObserver(function (l) {
-      vista = l[l.length - 1].isIntersecting;
-      if (vista && !attivo) { attivo = true; dal = performance.now(); requestAnimationFrame(giro); }
-    }, { threshold: .25 }).observe(g);
+  /* indice dei servizi: passando su un nome cambia il filmato accanto */
+  var nomi = [].slice.call(d.querySelectorAll('.indice a')), quadri = [].slice.call(d.querySelectorAll('.quadri > *')), scelto = 0;
+  function mostra(n) {
+    if (n === scelto) return;
+    [scelto, n].forEach(function (i) { nomi[i].classList.toggle('su', i === n); quadri[i].classList.toggle('su', i === n); });
+    if (quadri[scelto].pause) quadri[scelto].pause();
+    scelto = n;
+    if (quadri[n].play && !calmo) { var p = quadri[n].play(); if (p) p.catch(function () {}); }
+  }
+  nomi.forEach(function (x, i) { x.addEventListener('mouseenter', function () { mostra(i); }); x.addEventListener('focus', function () { mostra(i); }); });
+
+  /* indice delle garanzie: segna la sezione che si sta leggendo */
+  var voci = [].slice.call(d.querySelectorAll('.lato a'));
+  if (voci.length && 'IntersectionObserver' in window) {
+    var s = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) voci.forEach(function (v) { v.classList.toggle('qui', v.hash === '#' + x.target.id); }); }); }, { rootMargin: '-20% 0px -70% 0px' });
+    voci.forEach(function (v) { var t = d.querySelector(v.hash); if (t) s.observe(t); });
   }
 
   var z = d.getElementById('zona');

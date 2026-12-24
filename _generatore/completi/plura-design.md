@@ -2,7 +2,8 @@
 
 `python3 _generatore/completi/plura.py` scrive 26 pagine in `plura-design/`. Testi dei marchi in `plura_dati.py`, stile in `plura.css`, foto con `plura_foto.py <cartella originali>`.
 Claim: "Prima si cucina. Poi si sceglie." Nasce dallo showroom di Firenze, dove gli apparecchi sono in funzione.
-Sito fermo, con foto e filmati. Una sola sezione animata, in home: "Dove va il vapore?" (`plura.js`), spiega l'aspirazione nel piano, nella mensola e a soffitto.
+Sito fermo: solo filmati, foto e testi, nessun disegno o grafica animata. `plura.js` serve solo al menu, che resta in alto e diventa bianco sotto l'apertura.
+Sezioni riviste sui modelli visti su Land-book: composizione di foto sfalsate, video e testo affiancati nei prodotti, blocco visita con orari e mappa in chiusura.
 
 ## Confronto con il sito attuale (pluradesign.com)
 | Sito attuale | Nuovo sito |
