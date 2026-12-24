@@ -1,5 +1,5 @@
 """Sito completo di Plura Design. Uso: python3 _generatore/completi/plura.py (dalla radice del repository).
-Nessuna animazione: foto e filmati. Fonti e dati da confermare: plura-design.md. Foto: plura_foto.py."""
+Nessuna animazione, solo foto, filmati e testi. Fonti e dati da confermare: plura-design.md. Foto: plura_foto.py."""
 import os
 from telaio import Sito, ico, campo, QUI
 from aiuti import Aiuti, privacy, leggi
@@ -59,21 +59,17 @@ def invito(t='Vieni a cucinare con noi', x='Dicci quando passi: ti aspettiamo in
 def gesti():
     return '<ul class="gesti">' + ''.join(f'<li>{A.video(v, d)}<a href="{S.u("prodotti/")}#{i}"><h3>{t}</h3><p>{f}</p></a></li>' for i, t, v, d, f, _, _ in GESTI) + '</ul>'
 
-VAPORE = [('piano', 'Nel piano', 'Il vapore scende', 'La presa d’aria è dentro il piano cottura. Cattura il vapore appena esce dalla pentola e lo porta sotto il mobile. Sopra non resta niente: è la scelta giusta per un’isola o davanti a una finestra.', ['neff', 'gaggenau', 'falmec']),
-          ('mensola', 'Nella mensola', 'Il vapore sale poco', 'La cappa è nascosta in una mensola di legno o di metallo, con la luce sul piano di lavoro. Il vapore fa poca strada e sopra puoi appoggiare quello che usi ogni giorno.', ['falmec']),
-          ('soffitto', 'A soffitto', 'Il vapore sale fino in cima', 'La cappa è a filo del soffitto e quasi non si vede. Il vapore fa più strada, quindi serve una superficie più ampia del piano cottura: conviene deciderlo prima di chiudere il controsoffitto.', ['falmec', 'gaggenau'])]
-def vapore():
-    """Sezione animata: come lavora l'aspirazione nelle tre posizioni."""
-    t = ('<pattern id="cem" width="104" height="104" patternUnits="userSpaceOnUse"><rect width="104" height="104" fill="#e6ddd0"/><path d="M0 0h52v52H0z" fill="#c98a63"/><path d="M0 0l52 52H0z" fill="#e6ddd0"/><path d="M52 52h52v52H52z" fill="#44596b"/><circle cx="78" cy="78" r="17" fill="#e6ddd0"/><circle cx="78" cy="78" r="8" fill="#c98a63"/><path d="M52 0h52L78 26zM52 52h52L78 26z" fill="#8fa9b8"/><path d="M0 52q26 0 26 26T52 104H0z" fill="#d8b36a"/></pattern>')
-    svg = (f'<svg viewBox="-1400 0 4000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>{t}</defs><rect x="-1400" width="4000" height="620" fill="#3c4a55"/><path d="M-1400 0h4000v26h-4000z" fill="#dfe6ea"/>'
-           '<g class="m-soffitto"><path d="M450 8h300v26H450z" fill="#fff"/><path d="M470 28h260v6H470z" fill="#10181e"/></g>'
-           '<g class="m-mensola"><path d="M400 168h400v24H400z" fill="#b98352"/><path d="M430 192h340v5H430z" fill="#ffe9b8"/><path d="M440 122h34v46h-34z" fill="#d8b36a"/><path d="M486 104h20v64h-20z" fill="#7f9c5b"/><path d="M690 140h70v28h-70z" fill="#e6ddd0"/><path d="M700 130h50v10h-50z" fill="#8fa9b8"/></g>'
-           '<path d="M300 462h600v158H300z" fill="url(#cem)"/><path d="M280 438h640v26H280z" fill="#c4915d"/><path d="M500 434h290v7H500z" fill="#10181e"/>'
-           '<g class="m-piano"><path d="M712 432h40v10h-40z" fill="#9fb0bc"/><path d="M718 464h28v112H470v-26h248z" fill="#10181e" opacity=".88"/><path d="M430 532h64v62h-64z" fill="#10181e"/><path d="M440 544h44M440 556h44M440 568h44M440 580h44" stroke="#9fb0bc" stroke-width="3"/></g>'
-           '<path d="M532 392h136v30q0 12-12 12H544q-12 0-12-12z" fill="#0b1116"/><path d="M526 387h148v8H526z" fill="#9fb0bc"/><path d="M510 402h22v9h-22zM668 402h22v9h-22z" fill="#9fb0bc"/></svg>')
-    b = ''.join(f'<button type="button" value="{k}" aria-pressed="{"true" if i == 0 else "false"}">{n}</button>' for i, (k, n, *_ ) in enumerate(VAPORE))
-    x = ''.join(f'<div data-testo="{k}"{" hidden" if i else ""}><h3>{h}</h3><p>{p}</p><p class="chi">{"Lo fanno" if len(m) > 1 else "Lo fa"} {nomi(m)}.</p></div>' for i, (k, _, h, p, m) in enumerate(VAPORE))
-    return f'<section class="vapore"><div class="largo">{A.capo("Dove va il vapore?", "In una cucina aperta è la prima domanda da farsi. Ci sono tre risposte: guardale lavorare.")}<div class="modi" role="group" aria-label="Posizione dell’aspirazione">{b}</div></div><div class="cucina" data-modo="piano">{svg}<canvas aria-hidden="true"></canvas></div><div class="largo testi" aria-live="polite">{x}</div></section>'
+ARIA = [('neff-1', 'Asparagi sulla griglia accanto alla presa d’aria di un piano Neff', 'Nel piano', 'La presa d’aria è dentro il piano cottura e cattura il vapore appena esce dalla pentola. Sopra non resta niente: è adatta a un’isola o davanti a una finestra.', ['neff', 'gaggenau', 'falmec']),
+        ('falmec-3', 'Cappa Falmec nascosta in una lunga mensola di legno', 'Nella mensola', 'La cappa è nascosta in una mensola, con la luce sul piano di lavoro. Sopra puoi appoggiare quello che usi ogni giorno.', ['falmec']),
+        ('gaggenau-4', 'Cappa sospesa sopra un’isola in pietra scura', 'Dall’alto', 'La cappa sta sopra l’isola, sospesa o a filo del soffitto. Il vapore fa più strada: conviene deciderlo prima di chiudere il controsoffitto.', ['falmec', 'gaggenau'])]
+def aria():
+    """Le tre posizioni dell'aspirazione, con foto e testo."""
+    return '<div class="largo aria"><h3>Dove va il vapore?</h3><ul class="tre">' + ''.join(f'<li>{A.img(i, al, "(max-width:820px) 92vw, 31vw")}<h4>{t}</h4><p>{x}</p><p class="chi">{"Lo fanno" if len(m) > 1 else "Lo fa"} {nomi(m)}.</p></li>' for i, al, t, x, m in ARIA) + '</ul></div>'
+def visita():
+    """Chiusura della home: la vetrina di sera e tutto quello che serve per arrivare."""
+    return (f'<section class="visita"><div class="vm">{A.img("sera", "Lo showroom di via del Proconsolo illuminato di sera, visto dalla strada", "(max-width:900px) 100vw, 50vw")}</div><div class="vt"><h2>Vieni a cucinare con noi</h2>'
+            f'<dl><div><dt>Dove</dt><dd>Via del Proconsolo 1, Firenze<br><a href="{MAPPA_F}" target="_blank" rel="noopener">Apri la mappa</a></dd></div><div><dt>Quando</dt><dd>Da martedì a sabato, 10-19<br>Il lunedì su appuntamento</dd></div></dl>'
+            f'<div class="fila">{A.btn("contatti/", "Prenota una visita", "bianco")}<a class="btn filo-b" href="tel:+390550121062">055 0121062</a></div></div></section>')
 
 # ------------------------------------------------------------ home
 def home():
@@ -81,16 +77,16 @@ def home():
              ('architetti/', 'gaggenau-4', 'Isola in pietra scura in una casa aperta sul bosco', 'Architetti', 'Porti un progetto. Trovi dodici marchi da combinare e qualcuno che ne conosce misure e limiti.'),
              ('rivenditori/', 'corso', 'Rivenditori seduti a un corso nello showroom', 'Rivenditori', 'Vendi cucine. Hai alle spalle una rete commerciale, corsi e uno showroom da usare.')]
     return (scena(A.video('fiamma', 'Verdure saltate in padella sulla fiamma'), 'Prima si cucina.<br>Poi si sceglie.', 'A Firenze gli elettrodomestici di alta gamma si provano dal vivo, a due passi da Piazza della Signoria.', A.btn('contatti/', 'Prenota una visita', 'bianco') + A.btn('showroom/', 'Lo showroom', 'filo-b'), 'alta')
-     + f'<section class="largo sez manifesto"><p>Siamo il distributore ufficiale di <a href="{S.u("marchi/neff/")}">Neff</a> e <a href="{S.u("marchi/gaggenau/")}">Gaggenau</a> per la Toscana. Accanto a loro abbiamo scelto altri dieci marchi per cuocere, aspirare, lavare, raffreddare e stappare.</p></section>'
-     + gesti() + vapore()
+     + f'<section class="largo sez manifesto"><p>Siamo il distributore ufficiale di <a href="{S.u("marchi/neff/")}">Neff</a> e <a href="{S.u("marchi/gaggenau/")}">Gaggenau</a> per la Toscana. Accanto a loro abbiamo scelto altri dieci marchi per cuocere, aspirare, lavare, raffreddare e stappare.</p><div class="scatti"><figure>{A.img("neff-2", "Un uomo apre un forno Neff in una cucina di legno scuro", "(max-width:900px) 92vw, 46vw")}</figure><figure>{A.img("colonna", "Macchina del caffè, cantina e piano a induzione nello showroom", "(max-width:900px) 45vw, 23vw")}</figure><figure>{A.img("fiori", "La tavola dello showroom con i fiori e i grembiuli", "(max-width:900px) 45vw, 23vw")}</figure></div></section>'
+     + gesti()
      + f'<section class="sez sala"><div class="largo testa-sala"><h2>Una cucina aperta sulla strada</h2><div><p class="intro">Il Neff Collection Showroom sta in via del Proconsolo, nel centro di Firenze. C’è una tavola lunga per sedersi, un bancone per provare e, al piano di sotto, una cucina con sei postazioni.</p>{A.va("showroom/", "Entra nello showroom")}</div></div>'
      + f'<div class="tre-foto"><figure>{A.img("sala", "Lo showroom di Firenze: la tavola apparecchiata, il bancone di cementine e il pavimento di vetro", "(max-width:900px) 100vw, 66vw")}</figure><figure>{A.img("piastrelle", "Il bancone rivestito di cementine colorate, con due sgabelli in legno", "(max-width:900px) 50vw, 33vw")}</figure><figure>{A.img("chef", "Due cuochi impiattano nella cucina dello showroom", "(max-width:900px) 50vw, 33vw")}</figure></div></section>'
      + f'<section class="scavi">{A.img("scavi", "I resti antichi sotto il pavimento di vetro dello showroom", "100vw")}<div class="largo"><h2>Sotto il vetro, un’altra Firenze</h2><p>Una parte del pavimento è di vetro. Sotto si vedono le pietre antiche venute alla luce con gli scavi, lungo la strada che segue le mura orientali della Florentia romana.</p></div></section>'
      + f'<section class="sez"><div class="largo">{A.capo("Dodici marchi, una parete", "Ognuno ha scelto di fare bene una cosa. Noi li conosciamo tutti e ti aiutiamo a metterli insieme.")}</div>{muro()}</section>'
      + '<section class="largo sez su"><h2 class="h-porte">Da dove cominci?</h2><ul class="porte">' + ''.join(f'<li><a href="{S.u(p)}"><span class="foto">{A.img(i, al, "(max-width:820px) 92vw, 31vw")}</span><h3>{t}</h3><p>{x}</p></a></li>' for p, i, al, t, x in porte) + '</ul></section>'
-     + scena(A.video('impiatto', 'Un cuoco rifinisce un piatto con le mani'), 'Si impara a tavola', 'Cooking class con gli chef, cene private, incontri aziendali e corsi per chi vende. Lo showroom si accende anche di sera.', A.btn('esperienze/', 'Le esperienze', 'bianco'), 'media').replace('<h1>', '<h2>').replace('</h1>', '</h2>')
+     + scena(A.video('impiatto', 'Un cuoco rifinisce un piatto con le mani'), 'Si impara a tavola', 'Cooking class con gli chef, cene private, incontri aziendali e corsi per chi vende. Lo showroom si accende anche di sera.', ''.join(f'<a class="tappa" href="{S.u(p)}">{t}{ico("freccia")}</a>' for p, t in [('cooking-class/', 'Cooking class'), ('eventi/', 'Eventi privati e aziendali'), ('rivenditori/#corsi', 'Corsi per rivenditori')]), 'media').replace('<h1>', '<h2>').replace('</h1>', '</h2>')
      + coppia(f'<h2>È cominciato tutto da un’amicizia</h2><p>Quella tra Angelo Moni, imprenditore, e Marco Bucciarelli, che negli elettrodomestici lavorava da trent’anni. Nel 2011 hanno fondato Plura Design a Poggibonsi. Oggi la guidano Marco Bucciarelli e Caterina Moni.</p>{A.va("azienda/", "La nostra storia")}', 'f:amici', 'Quattro persone sorridono in cucina durante una serata nello showroom')
-     + invito())
+     + visita())
 S.pagina('', 'Plura Design | Elettrodomestici di alta gamma in Toscana, showroom a Firenze', 'Distributore ufficiale Neff e Gaggenau per la Toscana. A Firenze, in via del Proconsolo, gli elettrodomestici da incasso si provano dal vivo.', home, c='su')
 
 # ------------------------------------------------------------ showroom
@@ -110,7 +106,7 @@ S.pagina('showroom/', 'Showroom Neff Collection a Firenze', 'Neff Collection Sho
 def prodotti():
     o = A.titolo('Cinque gesti, dodici marchi', 'Una cucina si costruisce partendo da quello che ci farai. Scegli il gesto, poi guarda chi lo fa meglio.', [('Prodotti', '')], '<nav class="salti" aria-label="Gesti">' + ''.join(f'<a href="#{g[0]}">{g[1]}</a>' for g in GESTI) + '</nav>')
     for i, t, v, d, f, x, mm in GESTI:
-        o += f'<section class="gesto" id="{i}">{A.video(v, d)}<div class="largo"><h2>{t}</h2><div><p class="intro">{x}</p><ul class="loghi">' + ''.join(f'<li><a href="{S.u("marchi/" + k + "/")}">{logo_m(PER[k])}</a></li>' for k in mm) + '</ul></div></div></section>'
+        o += f'<section class="gesto" id="{i}">{A.video(v, d)}<div class="largo"><h2>{t}</h2><div><p class="intro">{x}</p><ul class="loghi">' + ''.join(f'<li><a href="{S.u("marchi/" + k + "/")}">{logo_m(PER[k])}</a></li>' for k in mm) + '</ul></div></div>' + (aria() if i == 'aspirare' else '') + '</section>'
     return o + invito('Il gesto si prova meglio dal vivo', 'Nello showroom di Firenze trovi la gamma Neff Collection accesa. Per gli altri marchi ti diciamo noi dove vederli.')
 S.pagina('prodotti/', 'Forni, piani, cappe, lavelli e cantinette', 'Elettrodomestici da incasso, lavelli e miscelatori divisi per gesto: cuocere, aspirare, lavare, raffreddare, stappare.', prodotti)
 
