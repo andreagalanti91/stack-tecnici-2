@@ -1,4 +1,4 @@
-/* Menu, filmati e la spiegazione animata della home (dalla molecola al farmaco). */
+/* Menu, barra in alto, filmati, archivio da scorrere, immagini da ingrandire, indice di pagina. */
 (function () {
   var d = document, b = d.body, apri = d.querySelector('.apri'), tutto = d.getElementById('tutto'), chiudi = tutto.querySelector('.chiudi');
   var fermo = d.documentElement.classList.contains('calmo');
@@ -20,50 +20,52 @@
     film.forEach(function (v) { o.observe(v); });
   }
 
-  /* Dalla molecola al farmaco: i punti diminuiscono a ogni fase, alla fine ne resta uno. */
-  var tela = d.getElementById('molecole');
-  if (!tela) return;
-  var passi = [].slice.call(d.querySelectorAll('.passi button')), c = tela.getContext('2d'), N = 2600, RESTANO = [N, 240, 12, 1, 1], DURATA = 2600;
-  var punti = [], fase = 0, da = 0, inizio = 0, giro = 0, lato = 0, seme = 7;
-  function caso() { seme = (seme * 16807) % 2147483647; return seme / 2147483647; }
-  for (var i = 0; i < N; i++) { var r = Math.sqrt((i + .5) / N) * .485, a = i * 2.399963; punti.push({ x: .5 + r * Math.cos(a), y: .5 + r * Math.sin(a), k: caso() }); }
-  /* il punto che resta sta vicino al centro ma non nel centro esatto */
-  punti.sort(function (p, q) { return p.k - q.k; });
-  var scelto = punti.findIndex(function (p) { return Math.abs(p.x - .57) < .012 && Math.abs(p.y - .44) < .012; });
-  punti.unshift(punti.splice(Math.max(scelto, 0), 1)[0]);
+  if (!('IntersectionObserver' in window)) return;
 
-  function misura() { var q = Math.min(window.devicePixelRatio || 1, 2); lato = tela.clientWidth; tela.width = tela.height = Math.round(lato * q); c.setTransform(q, 0, 0, q, 0, 0); }
-  function disegna(t) {   /* t: avanzamento della fase in corso, da 0 a 1 */
-    var prima = RESTANO[da], dopo = RESTANO[fase], base = lato * .0052, e = 1 - Math.pow(1 - t, 3);
-    c.clearRect(0, 0, lato, lato);
-    for (var i = N - 1; i >= 0; i--) {
-      var p = punti[i], vivo = i < dopo ? 1 : i < prima ? Math.max(0, 1 - Math.max(0, t * 1.9 - p.k * .9) * 1.6) : 0;
-      if (i >= prima && i < dopo) vivo = e;
-      var cresce = dopo <= 1 ? 9 : dopo <= 12 ? 2.6 : dopo <= 240 ? 1.35 : 1, eraGrande = prima <= 1 ? 9 : prima <= 12 ? 2.6 : prima <= 240 ? 1.35 : 1;
-      var g = i < dopo ? eraGrande + (cresce - eraGrande) * e : i < prima ? 1 + (eraGrande - 1) * vivo : 1;
-      c.beginPath(); c.arc(p.x * lato, p.y * lato, base * g, 0, 6.2832);
-      c.fillStyle = vivo > .02 ? 'rgba(0,115,188,' + (.16 + .84 * vivo).toFixed(3) + ')' : 'rgba(0,115,188,.16)'; c.fill();
-    }
-    if (fase === 4) {   /* farmacovigilanza: il farmaco resta sotto osservazione */
-      var u = punti[0]; c.strokeStyle = '#0073bc'; c.lineWidth = 2;
-      [.1, .15].forEach(function (raggio, n) { c.beginPath(); c.arc(u.x * lato, u.y * lato, raggio * lato, -1.5708 + n, -1.5708 + n + 6.2832 * e); c.stroke(); });
-    }
+  /* home: superata l'apertura la barra diventa bianca */
+  var cinema = d.querySelector('.cinema');
+  if (cinema) {
+    var barra = cinema.querySelector('.testa');
+    new IntersectionObserver(function (l) { barra.classList.toggle('piena', !l[0].isIntersecting); }, { rootMargin: '-80px 0px 0px' }).observe(cinema);
   }
-  function segna() { passi.forEach(function (p, i) { if (i === fase - 1) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current'); }); }
-  function vai(n, continua) {
-    cancelAnimationFrame(giro); da = fase; fase = n; segna();
-    if (fermo) { disegna(1); return; }
-    inizio = 0;
-    giro = requestAnimationFrame(function passo(ora) {
-      if (!inizio) inizio = ora;
-      var t = (ora - inizio) / DURATA; disegna(Math.min(1, t / .7));
-      if (t < 1) giro = requestAnimationFrame(passo); else if (continua && fase < 4) vai(fase + 1, true);
+
+  /* archivio da scorrere: le frecce spostano di quasi una schermata */
+  var striscia = d.querySelector('.striscia'), frecce = d.querySelector('.frecce');
+  if (striscia && frecce) {
+    var f = frecce.querySelectorAll('button');
+    var stato = function () { f[0].disabled = striscia.scrollLeft < 8; f[1].disabled = striscia.scrollLeft + striscia.clientWidth > striscia.scrollWidth - 8; };
+    [-1, 1].forEach(function (verso, i) { f[i].onclick = function () { striscia.scrollBy({ left: verso * striscia.clientWidth * .75, behavior: fermo ? 'auto' : 'smooth' }); }; });
+    striscia.addEventListener('scroll', stato, { passive: true }); addEventListener('load', stato); addEventListener('resize', stato);
+    frecce.hidden = false; stato();
+  }
+
+  /* immagini d'archivio a tutto schermo: Esc o Chiudi per tornare */
+  var quadri = d.querySelectorAll('.ingrandisci');
+  if (quadri.length && window.HTMLDialogElement) {
+    var lente = d.createElement('dialog'); lente.className = 'lente'; lente.setAttribute('aria-label', 'Immagine ingrandita');
+    lente.innerHTML = '<form method="dialog"><img alt=""><div><p></p><button>Chiudi</button></div></form>'; b.appendChild(lente);
+    lente.onclick = function (e) { if (e.target.tagName !== 'P') lente.close(); };
+    quadri.forEach(function (q) {
+      q.onclick = function () {
+        var i = q.querySelector('img'), t = q.parentNode.querySelector('figcaption'), g = lente.querySelector('img');
+        g.src = i.src; g.alt = i.alt; lente.querySelector('p').textContent = t ? t.textContent : i.alt; lente.showModal();
+      };
     });
   }
-  misura(); disegna(1);
-  addEventListener('resize', function () { misura(); disegna(1); });
-  passi.forEach(function (p, i) { p.onclick = function () { vai(i + 1, false); }; });
-  if (fermo || !('IntersectionObserver' in window)) { fase = 4; segna(); disegna(1); return; }
-  var s = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { s.disconnect(); if (!fase) vai(1, true); } }, { threshold: .55 });
-  s.observe(tela);
+
+  /* indice di pagina: segna la parte che si sta leggendo */
+  var indice = d.querySelector('.indice');
+  if (indice) {
+    var voci = [].slice.call(indice.querySelectorAll('a'));
+    var guarda = new IntersectionObserver(function (l) {
+      l.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        voci.forEach(function (v) {
+          var qui = v.hash === '#' + x.target.id;
+          if (qui) { v.setAttribute('aria-current', 'true'); indice.scrollLeft = v.offsetLeft - indice.clientWidth / 2 + v.offsetWidth / 2; } else v.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-30% 0px -60%' });
+    voci.forEach(function (v) { var t = d.getElementById(v.hash.slice(1)); if (t) guarda.observe(t); });
+  }
 })();
