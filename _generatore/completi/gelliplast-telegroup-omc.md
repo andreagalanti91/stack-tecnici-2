@@ -10,7 +10,7 @@ Dati letti il 24/12/2026 da gelliplast.it (e rapporto di sostenibilità 2024), t
 
 ## Idee nuove
 - GelliPlast: sezione di binario interattiva, scelta del materiale con le prove di laboratorio, carta d'identità del pezzo, grafici del rapporto di sostenibilità.
-- Telegroup: onde di tensione e corrente nell'apertura, controllo della bolletta, calcolo dei kvar, simulatore con fotovoltaico, cosfi per settore, 119 referenze filtrabili, tabelle per motori e trasformatori, allarmi del regolatore, glossario.
+- Telegroup: onde di tensione e corrente che si riallineano, controllo della bolletta, calcolo dei kvar, simulatore con fotovoltaico, cosfi per settore, 119 referenze filtrabili, tabelle per motori e trasformatori, allarmi del regolatore, glossario.
 - OMC: calandra animata con sviluppo e peso, "Ci sta in officina?", peso della lamiera, disegno in scala.
 
 ## Filmati Pexels
