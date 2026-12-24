@@ -1,5 +1,5 @@
 """Sito completo di Strambi Srl. Uso: python3 _generatore/completi/strambi.py (dalla radice del repository).
-Foto e filmati al centro, una sola animazione (home, dal pannello al mobile). Fonti e dati da confermare: strambi.md."""
+Solo testi, foto e filmati: nessuna scena disegnata o animata. Fonti e dati da confermare: strambi.md."""
 import html, os, shutil
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +20,7 @@ def testata(qui):
     link = ''.join(f'<a href="{u}"{" aria-current=page" if u == qui else ""}>{t}</a>' for u, t in DIRETTI)
     tutto = ''.join(f'<div><h2>{t}</h2>' + ''.join(f'<a href="{u}">{n}</a>' for u, n in v) + '</div>' for t, v in MENU)
     return f'''<header class="testa"><a href="index.html"><img src="foto/logo.webp" width="900" height="213" alt="Strambi, pannelli per l’industria del mobile. Pagina iniziale"></a>
-<nav aria-label="Principale">{link}</nav><button class="apri" aria-expanded="false" aria-controls="tutto">Menu</button></header>
+<nav aria-label="Principale">{link}</nav><a class="chiama" href="tel:+390577979471" aria-label="Chiama {TEL}">Chiama<i>{TEL}</i></a><button class="apri" aria-expanded="false" aria-controls="tutto">Menu</button></header>
 <nav class="tutto" id="tutto" aria-label="Tutte le pagine" hidden><div class="g">{tutto}</div></nav>'''
 
 
@@ -119,37 +119,31 @@ FAM = [
 ]
 
 
+CHE = {'acqua': 'Resiste meglio all’umidità', 'fuoco': 'Reagisce meglio al fuoco', 'leggero': 'Pesa poco', 'laccare': 'Si lacca bene', 'finito': 'Già rivestito', 'vista': 'Mostra il legno', 'schienali': 'Per gli schienali'}
+FILMATO = {'truciolare': ('lama', 'Una lama taglia un pannello nobilitato'), 'mdf': ('cnc', 'Una fresa lavora un pannello'), 'compensati-multistrati': ('multistrato', 'Due pannelli di legno appoggiati sul banco'), 'listellare': ('pannelli', 'Pannelli in piedi in un magazzino'),
+           'lamellare': ('tagli', 'Listelli di legno tagliati in serie'), 'fibra-di-legno': ('cassetto', 'Un cassetto si chiude piano'), 'alveolari': ('ristorante', 'Il tavolo di un ristorante'), 'bordi': ('cucina', 'Una cucina con le ante rifinite')}
+
+
+def salti(v): return '<nav class="schede" aria-label="In questa pagina">' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in v) + '</nav>'
+
+
+def carte(v):
+    return '<div class="carte">' + ''.join(f'<a href="{u}">{m}<b>{t}</b><span>{d}</span></a>' for u, m, t, d in v) + '</div>'
+
+
 def scheda(i):
     s, n, f, alt, tit, d, tipi, usi, cons = FAM[i]
-    prec, succ = FAM[i - 1], FAM[(i + 1) % len(FAM)]
     ogg = f'Richiesta: {n}'.replace(' ', '%20')
-    return capo(n, d, img(f, alt, True), 'chiaro') + f'''
-<section class="sez due"><div><h2>{tit}</h2>{azioni(bt(f"mailto:{MAIL}?subject={ogg}", "Chiedi disponibilità e prezzo"), bt("sezionatura.html#lista", "Fallo tagliare a misura", True))}</div>
-<div><h3>Le versioni che trattiamo</h3><ul class="punti" style="margin-top:12px">{"".join(f"<li>{t}</li>" for t, _ in tipi)}</ul></div></section>
-<section class="meta nero"><div><h2>Dove si usa</h2><ul class="punti grande">{"".join(f"<li>{u}</li>" for u in usi)}</ul></div>{video({"truciolare": "lama", "mdf": "cnc", "compensati-multistrati": "multistrato", "listellare": "pannelli", "lamellare": "tagli", "fibra-di-legno": "cassetto", "alveolari": "ristorante", "bordi": "cucina"}[s], {"truciolare": "Una lama taglia un pannello nobilitato", "mdf": "Una fresa lavora un pannello", "compensati-multistrati": "Due pannelli di legno appoggiati sul banco", "listellare": "Pannelli in piedi in un magazzino", "lamellare": "Listelli di legno tagliati in serie", "fibra-di-legno": "Un cassetto si chiude piano", "alveolari": "Il tavolo di un ristorante", "bordi": "Una cucina con le ante rifinite"}[s])}</section>
+    schede = ''.join(f'<a href="{x[0]}.html"{" aria-current=page" if x[0] == s else ""}>{x[1]}</a>' for x in FAM)
+    versioni = ''.join(f'<li>{t}<span>{", ".join(CHE[k] if j == 0 else CHE[k].lower() for j, k in enumerate(c.split()))}</span></li>' for t, c in tipi)
+    altre = [FAM[(i + k) % len(FAM)] for k in (1, 2, 3)]
+    return f'''<nav class="schede" aria-label="Famiglie di pannelli">{schede}</nav>
+<section class="scheda"><div class="foto">{img(f, alt, True)}</div><div><h1>{n}</h1><p class="grande">{d}</p>
+<h2 class="mini">Le versioni che trattiamo</h2><ul class="versioni">{versioni}</ul>
+{azioni(bt(f"mailto:{MAIL}?subject={ogg}", "Chiedi disponibilità e prezzo"), bt("sezionatura.html#lista", "Fallo tagliare a misura", True))}</div></section>
+<section class="scena">{video(*FILMATO[s])}<div class="nero"><h2>{tit}</h2><ul class="punti grande">{"".join(f"<li>{u}</li>" for u in usi)}</ul></div></section>
 <section class="sez due"><h2>Un consiglio</h2><p class="grande">{cons}</p></section>
-<section class="sez" style="padding-top:0"><div class="elenco"><a href="{succ[0]}.html">{succ[1]}<span>Famiglia successiva</span></a><a href="{prec[0]}.html">{prec[1]}<span>Famiglia precedente</span></a><a href="prodotti.html">Tutti i pannelli<span>8 famiglie</span></a></div></section>'''
-
-
-# ---------------------------------------------------------------- dal pannello al mobile
-# pannello 2800 x 2070 mm, lama 4 mm. Pezzi: x, y, lunghezza, larghezza e posto nel mobile (larghezza 782, altezza 2050, profondità 350)
-def mobile():
-    P = [(0, 0, 2050, 350, 'fianco', (-382, 0, 0, 90, 0, 90)), (2054, 0, 746, 350, 'ripiano', (0, -1015, 0, 0, 90, 0)),
-         (0, 354, 2050, 350, 'fianco', (382, 0, 0, 90, 0, 90)), (2054, 354, 746, 350, 'ripiano', (0, -660, 0, 0, 90, 0)),
-         (0, 708, 746, 350, 'ripiano', (0, -290, 0, 0, 90, 0)), (750, 708, 746, 350, 'ripiano', (0, 110, 0, 0, 90, 0)), (1500, 708, 746, 350, 'ripiano', (0, 1005, 0, 0, 90, 0)),
-         (0, 1062, 900, 389, 'anta', (-196, 565, 187, 0, 0, 90)), (0, 1455, 900, 389, 'anta', (196, 565, 187, 0, 0, 90)),
-         (904, 1062, 1100, 389, 'anta', (0, 0, 0, -108, 0, 90)), (904, 1455, 1100, 389, 'anta', (0, 0, 0, 108, 0, 90))]
-    import math
-    c, s = math.cos(math.radians(108)), math.sin(math.radians(108))
-    P[9] = P[9][:5] + ((-391 + 194.5 * c, -470, 187 + 194.5 * s, -108, 0, 90),)
-    P[10] = P[10][:5] + ((391 - 194.5 * c, -470, 187 + 194.5 * s, 108, 0, 90),)
-    o = ''
-    for n, (x, y, l, h, k, (X, Y, Z, ry, rx, rz)) in enumerate(P):
-        o += f'<div class="pz {k}" style="--n:{n};--l:{l};--h:{h};--x:{x + l / 2 - 1400:g};--y:{y + h / 2 - 1035:g};--bx:{-x};--by:{-y};--X:{X:.1f};--Y:{Y};--Z:{Z:.1f};--ry:{ry}deg;--rx:{rx}deg;--rz:{rz}deg"><i>{l} × {h}</i></div>'
-    for x, y, l, h, t in [(2008, 1062, 792, 782, 'Avanzo'), (2250, 708, 550, 350, ''), (0, 1848, 2800, 222, 'Avanzo')]:
-        o += f'<div class="pz avanzo" style="--n:0;--l:{l};--h:{h};--x:{x + l / 2 - 1400:g};--y:{y + h / 2 - 1035:g};--bx:{-x};--by:{-y};--X:{x + l / 2 - 1400:g};--Y:{y + h / 2 - 1035:g};--Z:0;--ry:0deg;--rx:0deg;--rz:0deg"><i>{t}</i></div>'
-    tagli = ['M0 352H2800', 'M0 706H2800', 'M0 1060H2800', 'M0 1846H2800', 'M2052 0V706', 'M748 706V1060M1498 706V1060M2248 706V1060', 'M0 1453H2006', 'M902 1060V1846M2006 1060V1846']
-    return f'''<div class="banco p1" id="banco" role="img" aria-label="Un pannello di rovere viene tagliato in undici pezzi, che poi formano una libreria con quattro ante"><div class="scena"><div class="schiena"></div>{o}<svg class="lame" viewBox="0 0 2800 2070" aria-hidden="true">{"".join(f'<path pathLength="1" style="--k:{k}" d="{d}"/>' for k, d in enumerate(tagli))}</svg></div></div>'''
+<section class="sez" style="padding-top:0"><h2 class="medio">Confronta con</h2>{carte([(x[0] + ".html", img(x[2], ""), x[1], x[4]) for x in altre])}</section>'''
 
 
 USI = [('cucina', 'cucina', 'v', 'Cucine', 'Vapore, calore, ante aperte cento volte al giorno', 'Una cucina con top chiaro e pensili',
@@ -168,28 +162,27 @@ marchi = lambda: '<ul class="marchi">' + ''.join(f'<li>{img("m-" + f, n)}</li>' 
 
 
 # ---------------------------------------------------------------- pagine
+BISOGNI = [('acqua', 'Resistere all’umidità'), ('fuoco', 'Reagire bene al fuoco'), ('leggero', 'Pesare poco'), ('laccare', 'Farsi laccare'), ('finito', 'Arrivare già rivestito'), ('vista', 'Mostrare il legno'), ('schienali', 'Fare da schienale')]
+
+
 def home():
     fog = [(0, 'Per la struttura di quasi ogni mobile'), (3, ''), (1, 'Da fresare e laccare'), (4, ''), (5, ''), (2, 'Pioppo, betulla, abete, pino'), (7, ''), (6, '')]
     foglio = ''.join(f'<a class="f{i + 1}" href="{FAM[k][0]}.html">{img(FAM[k][2], "")}<span>{FAM[k][1]}{f"<small>{t}</small>" if t else ""}</span></a>' for i, (k, t) in enumerate(fog))
-    usi = ''.join(f'<a href="applicazioni.html#{i}">{video(v, alt)}<span>{t}<small>{s}</small></span></a>' for i, v, _, t, s, alt, _, _ in USI)
+    usi = ''.join(f'<a href="applicazioni.html#{i}"{" class=si" if n == 0 else ""}>{video(v, alt)}<span>{t}<small>{s}</small></span></a>' for n, (i, v, _, t, s, alt, _, _) in enumerate(USI))
     return f'''<section class="prima">{video('hero', 'Una famiglia fa colazione in una cucina con ante e tavolo in legno', True)}
-<div class="fascia arancio"><h1 class="gig">Prima era un pannello.</h1></div></section>
-<section class="piena">{img('sede', 'La sede di Strambi a Poggibonsi, con l’insegna sulla facciata')}<div class="fascia nero"><h2 class="gig">E prima ancora era qui.</h2></div></section>
-<section class="nero"><div class="sotto"><p class="grande testo">Dal 1962 riforniamo di pannelli e laminati chi costruisce mobili. Li teniamo in magazzino a Poggibonsi, li tagliamo a misura e li consegniamo in tutta la Toscana e in Umbria.</p><div>{azioni(bt('prodotti.html', 'Scegli il pannello'), bt('sezionatura.html#lista', 'Manda la lista di taglio', True)).replace('azioni"', 'azioni" style="margin:0"')}</div></div></section>
+<div class="sopra"><h1 class="gig">Prima era un pannello.</h1><div><p class="grande">Pannelli e laminati per chi costruisce mobili. A Poggibonsi, dal 1962.</p><div class="azioni">{bt('prodotti.html', 'Scegli il pannello')}{bt('sezionatura.html#lista', 'Manda la lista di taglio', True)}</div></div></div></section>
+<section class="piena">{img('sede', 'La sede di Strambi a Poggibonsi, con l’insegna sulla facciata')}<div class="fascia arancio"><h2 class="gig">E prima ancora era qui.</h2>
+<div class="sotto"><p class="grande testo">Teniamo i pannelli in magazzino, li tagliamo a misura e li consegniamo in tutta la Toscana e in Umbria.</p><dl class="numeri"><div><dt>metri quadrati coperti, circa</dt><dd>8.000</dd></div><div><dt>autocarri di proprietà</dt><dd>4</dd></div><div><dt>persone</dt><dd>14</dd></div></dl></div></div></section>
 <section class="sez" style="padding-bottom:clamp(30px,4vw,60px)"><div class="intro" style="margin:0"><h2>Otto famiglie di pannelli, un solo magazzino</h2><p class="grande">Grezzi, nobilitati, laccati, ignifughi, idrofughi. Anche in piccole quantità.</p></div></section>
 <section class="foglio" aria-label="Famiglie di pannelli">{foglio}</section>
-<section class="taglio nero sez"><div class="colonne"><div><h2>Da un pannello esce una libreria</h2>
-<div class="passi"><button type="button" aria-pressed="false"><b>Il pannello intero</b><span>In questo esempio misura 2800 × 2070 mm.</span></button><button type="button" aria-pressed="true"><b>Undici pezzi a misura</b><span>Due fianchi, cinque ripiani, quattro ante. Li taglia la sezionatrice, con la venatura nel verso giusto.</span></button><button type="button" aria-pressed="false"><b>Il mobile, da montare</b><span>Al falegname arrivano i pezzi pronti. Restano bordi, ferramenta e montaggio. Lo schienale è in fibra di legno.</span></button></div>
-{azioni(bt('sezionatura.html#lista', 'Prova con le tue misure'))}</div>{mobile()}</div></section>
-<section class="meta">{video('lama', 'Una lama taglia un pannello nobilitato')}<div><h2>Tagliato qui, montato da te</h2><p class="grande">Due sezionatrici a controllo numerico, con lame e incisori al diamante. Tagliano fino a 6 metri di lunghezza e circa 50 metri cubi di pannelli al giorno.</p>{azioni(bt('sezionatura.html', 'La sezionatura a misura'))}</div></section>
-<section class="meta menta"><div><h2>I colori si scelgono dal vivo</h2><p class="grande">I laminati vanno visti alla luce e toccati. Nella nostra sala campioni trovi i decorativi Arpa, che rappresentiamo dal 1978, e le superfici FENIX.</p>{azioni(bt('laminati.html', 'Laminati e superfici'), bt('contatti.html', 'Vieni a trovarci', True))}</div>{img('parete', 'La parete di campioni di laminato nella sede di Strambi')}</section>
-<section class="piena">{video('campioni', 'Mani che confrontano campioni di materiali su un tavolo')}</section>
+<section class="sez aiuto"><h2 class="medio">Non sai quale? Il pannello deve…</h2><div class="bisogni">{"".join(f'<a href="prodotti.html?serve={k}">{t}</a>' for k, t in BISOGNI)}</div></section>
+<section class="scena alta">{video('lama', 'Una lama taglia un pannello nobilitato')}<div class="nero"><h2>Tagliato qui, montato da te</h2><p class="grande">Due sezionatrici a controllo numerico, con lame e incisori al diamante. Tagliano fino a 6 metri di lunghezza e circa 50 metri cubi di pannelli al giorno.</p>{azioni(bt('sezionatura.html', 'La sezionatura a misura'))}</div></section>
+<section class="terna">{img('pinze', 'Le pinze della sezionatrice tengono fermo il pannello')}{img('verticale', 'Un operatore al lavoro sulla sezionatrice verticale')}{img('reggiatura', 'Un pallet di pezzi tagliati viene reggiato')}</section>
+<section class="sfalsa menta"><div class="grandefoto">{img('parete', 'La parete di campioni di laminato nella sede di Strambi')}</div><div class="parole"><h2>I colori si scelgono dal vivo</h2><p class="grande">I laminati vanno visti alla luce e toccati. Nella nostra sala campioni trovi i decorativi Arpa, che rappresentiamo dal 1978, e le superfici FENIX.</p>{azioni(bt('laminati.html', 'Laminati e superfici'), bt('contatti.html', 'Vieni a trovarci', True))}</div><div class="piccola">{video('campioni2', 'Una mano sposta campioni di materiali su un tavolo')}</div></section>
 <section class="sez" style="padding-bottom:clamp(30px,4vw,60px)"><div class="intro" style="margin:0"><h2>Poi il pannello sparisce, e resta la casa</h2><p class="grande">Nessuno guarda un ripiano. Ci si appoggiano i libri, i piatti, la colazione del giorno dopo.</p></div></section>
 <section class="usi" aria-label="Dove si usano i pannelli">{usi}</section>
 <section class="meta"><div class="documento rovere" style="align-self:stretch">{img('atto-1962', 'Il documento della Camera di Commercio di Siena intestato a Silvano Strambi, 1962')}</div><div><h2>Silvano Strambi, 1962</h2><p class="grande">Comincia da solo, come rappresentante di cartoni e laminati plastici. Poggibonsi in quegli anni è famosa per i suoi mobili, e agli artigiani serve qualcuno che abbia i pannelli pronti.</p>{azioni(bt('storia.html', 'Leggi la storia'))}</div></section>
-<section class="sez chiaro"><dl class="numeri"><div><dt>anno di fondazione</dt><dd>1962</dd></div><div><dt>metri quadrati coperti, circa</dt><dd>8.000</dd></div><div><dt>autocarri di proprietà</dt><dd>4</dd></div><div><dt>persone che lavorano qui</dt><dd>14</dd></div></dl></section>
 <section class="meta nero"><div><h2>Consegniamo con i nostri camion</h2><p class="grande">Quattro autocarri di varie portate partono da Poggibonsi per la Toscana e l’Umbria. Se hai fretta dillo subito: cerchiamo la soluzione più rapida.</p>{azioni(bt('servizi.html#trasporto', 'Magazzino e consegne'))}</div>{img('mezzi', 'I camion e i carrelli elevatori di Strambi davanti alla seconda unità')}</section>
-<section class="piena">{video('strada', 'Una strada toscana tra gli ulivi, vista dall’alto')}</section>
 <section class="sez"><div class="intro"><h2>I produttori che abbiamo scelto</h2><p class="grande">Italiani ed europei, per avere sempre il pannello adatto al lavoro.</p></div>{marchi()}</section>'''
 
 
@@ -201,7 +194,7 @@ def azienda():
 <section class="sez"><div class="intro"><h2>Due unità, a 200 metri l’una dall’altra</h2><p class="grande">La prima è sulla Cassia, la seconda in via dei Gelsi. Entrambe in località Pian dei Peschi, a Poggibonsi.</p></div>
 <div class="due" style="gap:var(--lama)"><figure>{img('sede', 'La sede sulla Cassia').replace('<img', '<img style="width:100%;aspect-ratio:3/2;object-fit:cover"')}<figcaption>Unità 1, S.S. Cassia km 250.</figcaption></figure><figure>{img('unita-due', 'La seconda unità in via dei Gelsi').replace('<img', '<img style="width:100%;aspect-ratio:3/2;object-fit:cover"')}<figcaption>Unità 2, via dei Gelsi. Costruita nel 2007 per il secondo impianto di taglio.</figcaption></figure></div></section>
 <section class="sez chiaro"><dl class="numeri"><div><dt>metri quadrati coperti, circa</dt><dd>8.000</dd></div><div><dt>metri quadrati di piazzali</dt><dd>12.000</dd></div><div><dt>sezionatrici a controllo numerico</dt><dd>2</dd></div><div><dt>carrelli elevatori</dt><dd>5</dd></div></dl></section>
-<section class="sez"><div class="elenco"><a href="storia.html">La storia, dal 1962<span>Dal primo magazzino a oggi</span></a><a href="partner.html">I marchi che trattiamo<span>{len(MARCHI)} produttori</span></a><a href="certificazioni.html">Certificazioni<span>FSC®</span></a></div></section>'''
+<section class="sez"><h2 class="medio">Conoscici meglio</h2>{carte([('storia.html', img('corsia-1991', ''), 'La storia, dal 1962', 'Dal primo magazzino a oggi'), ('partner.html', img('segno', ''), 'I marchi che trattiamo', f'{len(MARCHI)} produttori'), ('certificazioni.html', video('bosco', ''), 'Certificazioni', 'FSC®, dal 2021')])}</section>'''
 
 
 def storia():
@@ -215,16 +208,16 @@ def storia():
          ('2013', 'Entra FENIX', 'Arpa presenta FENIX NTM, una superficie opaca mai vista prima. Sono gli anni difficili della crisi: le scelte fatte in passato ci aiutano a guardare avanti.', 'fenix', 'Campioni FENIX nella sala campioni'),
          ('2021', 'La certificazione FSC®', 'Otteniamo la certificazione di catena di custodia del Forest Stewardship Council®.', None, '')]
     return capo('Tutto comincia con delle scatole da scarpe', 'La storia di Strambi, dal 1962 a oggi.', video('campioni', 'Mani che confrontano campioni di materiali su un tavolo', True), 'arancio') + f'''
-<section class="sez"><ol class="anni">{"".join(f'<li><b class="gig">{a}</b><div><h3>{t}</h3><p class="testo">{d}</p></div>{img(f, alt) if f else ""}</li>' for a, t, d, f, alt in A)}</ol></section>
+<section class="sez"><ol class="anni">{"".join(f'<li><b class="gig">{a}</b><div><h3>{t}</h3><p class="grande">{d}</p></div>{img(f, alt) if f else ""}</li>' for a, t, d, f, alt in A)}</ol></section>
 <section class="piena">{video('pannelli', 'Pannelli di legno in piedi, attraversati dalla luce')}</section>
 <section class="sez due"><h2>Oggi</h2><div><p class="grande">Circa 8.000 m² coperti, due sezionatrici a controllo numerico, quattro camion. E gli artigiani che continuano a chiederci un pannello, anche uno solo.</p>{azioni(bt('azienda.html', 'Conosci l’azienda'), bt('contatti.html', 'Contattaci', True))}</div></section>'''
 
 
 def prodotti():
-    B = [('', 'Mostra tutto'), ('acqua', 'Resistere all’umidità'), ('fuoco', 'Reagire bene al fuoco'), ('leggero', 'Pesare poco'), ('laccare', 'Farsi laccare'), ('finito', 'Arrivare già rivestito'), ('vista', 'Mostrare il legno'), ('schienali', 'Fare da schienale')]
-    fam = ''.join(f'<li>{img(f, alt)}<div><h2><a href="{s}.html">{n}</a></h2><p class="grande">{d}</p><ul class="tipi" aria-label="Versioni">{"".join(f"""<li data-k="{k}">{t}</li>""" for t, k in tipi)}</ul></div></li>' for s, n, f, alt, _, d, tipi, _, _ in FAM)
+    B = [('', 'Mostra tutto')] + BISOGNI
+    fam = ''.join(f'<li><a class="foto" href="{s}.html" tabindex="-1" aria-hidden="true">{img(f, alt)}</a><div><h2><a href="{s}.html">{n}</a></h2><p class="grande">{d}</p><ul class="tipi" aria-label="Versioni">{"".join(f"""<li data-k="{k}">{t}</li>""" for t, k in tipi)}</ul></div></li>' for s, n, f, alt, _, d, tipi, _, _ in FAM)
     return capo('Che cosa deve fare il tuo pannello?', 'Parti dal bisogno e ti mostriamo le famiglie e le versioni adatte. Oppure scorrile tutte.', video('multistrato', 'Due pannelli di legno appoggiati sul banco', True), 'rovere') + f'''
-<section class="sez" style="padding-bottom:36px"><h2 style="font-size:clamp(28px,3vw,46px)">Il pannello deve…</h2><div class="bisogni" id="bisogni">{"".join(f'<button type="button" data-k="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k, t in B)}</div><p class="conto" id="conto" aria-live="polite">Tutte le 8 famiglie.</p></section>
+<section class="sez aiuto"><h2 class="medio">Il pannello deve…</h2><div class="bisogni" id="bisogni">{"".join(f'<button type="button" data-k="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k, t in B)}</div><p class="conto" id="conto" aria-live="polite">Tutte le 8 famiglie.</p></section>
 <ul class="fam">{fam}</ul>
 <section class="sez due"><h2>Cerchi anche il laminato?</h2><div><p class="grande">I decorativi Arpa e le superfici FENIX hanno una pagina loro. Per i prodotti certificati chiedici l’elenco aggiornato.</p>{azioni(bt('laminati.html', 'Laminati Arpa e FENIX'), bt('certificazioni.html', 'Certificazioni', True))}</div></section>'''
 
@@ -257,11 +250,11 @@ def sezionatura():
 
 
 def servizi():
-    return capo('Dal nostro magazzino al tuo banco', 'Stoccaggio, taglio, imballaggio e consegna. Seguiamo il pannello finché non arriva da te.', img('piazzale', 'Un carrello elevatore sposta pannelli nel magazzino', True)) + f'''
+    return capo('Dal nostro magazzino al tuo banco', 'Stoccaggio, taglio, imballaggio e consegna. Seguiamo il pannello finché non arriva da te.', img('piazzale', 'Un carrello elevatore sposta pannelli nel magazzino', True)) + salti([('logistica', 'Magazzino'), ('taglio', 'Sezionatura'), ('imballaggio', 'Imballaggio'), ('trasporto', 'Trasporto')]) + f'''
 <section class="meta" id="logistica">{img('cataste', 'Pile di pannelli nel magazzino')}<div><h2>Magazzino</h2><p class="grande">Circa 8.000 m² coperti e 12.000 m² di piazzali. Il materiale è qui, quindi puoi ordinare anche quantità ridotte.</p><ul class="righe" style="margin-top:24px"><li>Carrelli elevatori<b>5</b></li><li>Persone<b>14</b></li></ul></div></section>
-<section class="meta rovere"><div><h2>Sezionatura a misura</h2><p class="grande">Due sezionatrici a controllo numerico, fino a 6 metri di lunghezza e circa 50 metri cubi al giorno.</p>{azioni(bt('sezionatura.html', 'Come funziona'), bt('sezionatura.html#lista', 'Lista di taglio', True))}</div>{img('pinze', 'Le pinze di una sezionatrice viste da vicino')}</section>
+<section class="meta rovere" id="taglio"><div><h2>Sezionatura a misura</h2><p class="grande">Due sezionatrici a controllo numerico, fino a 6 metri di lunghezza e circa 50 metri cubi al giorno.</p>{azioni(bt('sezionatura.html', 'Come funziona'), bt('sezionatura.html#lista', 'Lista di taglio', True))}</div>{img('pinze', 'Le pinze di una sezionatrice viste da vicino')}</section>
 <section class="meta" id="imballaggio">{img('reggiatura', 'Un operatore reggia un pallet di pannelli tagliati')}<div><h2>Imballaggio</h2><p class="grande">Un pezzo tagliato bene deve arrivare intero. Reggiamo e filmiamo i pallet con macchine automatiche, così i pannelli viaggiano fermi e protetti.</p></div></section>
-<section class="nero sez"><div class="film">{FILM['reggia']}{FILM['filma']}{FILM['pallet']}</div></section>
+<section class="nero sez"><h2 class="medio" style="margin-bottom:clamp(20px,2vw,32px)">Guarda come lo prepariamo</h2><div class="film">{FILM['reggia']}{FILM['filma']}{FILM['pallet']}</div></section>
 <section class="meta" id="trasporto"><div><h2>Trasporto</h2><p class="grande">Quattro autocarri di proprietà, di varie portate, per la Toscana e l’Umbria. Le richieste arrivano spesso dalla sera alla mattina: facciamo il possibile per rispettare anche quei tempi.</p>{azioni(bt('tel:+390577979471', 'Chiedi una consegna'))}</div>{img('camion-carico', 'Un carrello carica pannelli su un camion Strambi')}</section>
 <section class="piena">{video('strada', 'Una strada toscana tra gli ulivi, vista dall’alto')}</section>'''
 
@@ -271,7 +264,7 @@ def applicazioni():
     for i, (k, v, _, t, sub, alt, d, link) in enumerate(USI):
         b = f'<div><h2>{t}</h2><p class="grande">{d}</p><ul class="punti" style="margin-top:22px">{"".join(f"""<li><a href="{u}">{n}</a></li>""" for u, n in link)}</ul></div>'
         s += f'<section class="meta{["", " chiaro", "", " nero", ""][i]}" id="{k}">{video(v, alt) + b if i % 2 == 0 else b + video(v, alt)}</section>'
-    return capo('Dove finiscono i nostri pannelli', 'Ogni stanza chiede un materiale diverso. Parti da dove andrà il mobile.', video('bimbi', 'Un padre e due bambini fanno colazione al tavolo', True), 'menta') + s + f'''<section class="sez arancio due"><h2>Il tuo caso è diverso?</h2><div><p class="grande">Raccontaci dove andrà il mobile, che peso deve portare e chi lo userà. Ti diciamo che pannello useremmo.</p>{azioni(bt('tel:+390577979471', 'Chiama ' + TEL), bt('contatti.html', 'Scrivici', True))}</div></section>'''
+    return capo('Dove finiscono i nostri pannelli', 'Ogni stanza chiede un materiale diverso. Parti da dove andrà il mobile.', video('bimbi', 'Un padre e due bambini fanno colazione al tavolo', True), 'menta') + salti([(x[0], x[3]) for x in USI]) + s + f'''<section class="sez arancio due"><h2>Il tuo caso è diverso?</h2><div><p class="grande">Raccontaci dove andrà il mobile, che peso deve portare e chi lo userà. Ti diciamo che pannello useremmo.</p>{azioni(bt('tel:+390577979471', 'Chiama ' + TEL), bt('contatti.html', 'Scrivici', True))}</div></section>'''
 
 
 def partner():
@@ -289,7 +282,7 @@ def certificazioni():
 def contatti():
     return capo('Vieni a toccarli', 'Siamo a Poggibonsi, lungo la Cassia. Per vedere i campioni chiamaci e fissiamo un momento.', img('sala-campioni', 'La sala campioni di Strambi', True), 'arancio') + f'''
 <section class="sez due"><div><h2>Parla con noi</h2><ul class="righe grande" style="margin-top:26px"><li>Telefono<b><a href="tel:+390577979471">{TEL}</a></b></li><li>Email<b><a href="mailto:{MAIL}">{MAIL}</a></b></li><li>Fax<b>0577 979317</b></li><li>Orari<b>8.30-12.30<br>14.00-18.00</b></li></ul>{azioni(bt('mailto:' + MAIL, 'Scrivi un’email'), bt('sezionatura.html#lista', 'Manda una lista di taglio', True))}</div>
-<div><h2>Dove siamo</h2><ul class="righe" style="margin-top:26px"><li>Unità 1<b>Loc. Pian dei Peschi, S.S. Cassia km 250<br>53036 Poggibonsi (Siena)</b></li><li>Unità 2<b>Loc. Pian dei Peschi, via dei Gelsi<br>53036 Poggibonsi (Siena)</b></li></ul>{azioni(bt('https://www.google.com/maps/search/?api=1&amp;query=Strambi+Srl+Pian+dei+Peschi+Poggibonsi', 'Apri la mappa'))}</div></section>
+<div><h2>Dove siamo</h2><ul class="righe" style="margin-top:26px"><li>Unità&nbsp;1<b>Loc. Pian dei Peschi, S.S. Cassia km 250<br>53036 Poggibonsi (Siena)</b></li><li>Unità&nbsp;2<b>Loc. Pian dei Peschi, via dei Gelsi<br>53036 Poggibonsi (Siena)</b></li></ul>{azioni(bt('https://www.google.com/maps/search/?api=1&amp;query=Strambi+Srl+Pian+dei+Peschi+Poggibonsi', 'Apri la mappa'))}</div></section>
 <section class="meta nero">{img('unita-due', 'La seconda unità di Strambi, con un cipresso all’angolo')}<div><h2>Come arrivare</h2><ol class="punti grande"><li>Dalla Firenze-Siena esci a Colle di Val d’Elsa Nord, direzione Staggia Senese.</li><li>Gira a destra verso Poggibonsi e prosegui per circa 3 km.</li><li>Alla grande rotatoria gira a destra, direzione Siena.</li><li>Dopo circa 1,8 km gira a sinistra: sei allo stabilimento principale.</li></ol></div></section>'''
 
 

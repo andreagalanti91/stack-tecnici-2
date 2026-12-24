@@ -1,4 +1,4 @@
-/* Menu, filmati, spiegazione del taglio, scelta del pannello, distinta di taglio. */
+/* Menu, filmati, scelta del pannello, distinta di taglio. */
 (function () {
   var d = document, b = d.body, $ = function (s) { return d.querySelector(s); }, tutti = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   var apri = $('.apri'), tutto = $('#tutto'), calmo = d.documentElement.classList.contains('calmo');
@@ -9,7 +9,7 @@
 
   /* i filmati muti girano solo quando sono sullo schermo */
   if ('IntersectionObserver' in window && !calmo) {
-    var o = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { var p = x.target.play(); if (p) p.catch(function () {}); } else x.target.pause(); }); }, { rootMargin: '120px' });
+    var o = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting && getComputedStyle(x.target).visibility === 'visible') { var p = x.target.play(); if (p) p.catch(function () {}); } else x.target.pause(); }); }, { rootMargin: '120px' });
     tutti('[data-auto]').forEach(function (v) { o.observe(v); });
   }
 
@@ -18,20 +18,13 @@
     x.onclick = function () { var f = d.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + x.dataset.yt + '?autoplay=1&rel=0'; f.title = x.textContent.trim(); f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true; x.replaceWith(f); f.focus(); };
   });
 
-  /* dal pannello al mobile */
-  var banco = $('#banco');
-  if (banco) {
-    var passi = tutti('.passi button'), attese = [];
-    var ferma = function () { attese.forEach(clearTimeout); attese = []; };
-    var vai = function (n, sega) { banco.classList.remove('p0', 'p1', 'p2', 'sega'); banco.classList.add('p' + n); if (sega) banco.classList.add('sega'); passi.forEach(function (x, i) { x.setAttribute('aria-pressed', i === n); }); };
-    var poi = function (ms, f) { attese.push(setTimeout(f, ms)); };
-    passi.forEach(function (x, i) { x.onclick = function () { ferma(); if (i === 1 && banco.classList.contains('p0') && !calmo) { vai(0, true); poi(2700, function () { vai(1); }); } else vai(i); }; });
-    if (!calmo && 'IntersectionObserver' in window) {
-      vai(0);
-      var u = new IntersectionObserver(function (l) { if (!l[0].isIntersecting) return; u.disconnect(); poi(700, function () { vai(0, true); }); poi(3500, function () { vai(1); }); poi(7000, function () { vai(2); }); }, { threshold: .55 });
-      u.observe(banco);
-    } else vai(1);
-  }
+  /* dove si usano: il filmato grande segue la voce indicata */
+  var usi = tutti('.usi a');
+  usi.forEach(function (x) { var fa = function () { usi.forEach(function (y) { y.classList.toggle('si', y === x); }); if (calmo) return; usi.forEach(function (y) { var v = y.querySelector('video'); if (getComputedStyle(v).visibility !== 'visible') v.pause(); else { var p = v.play(); if (p) p.catch(function () {}); } }); }; x.addEventListener('mouseenter', fa); x.addEventListener('focus', fa); });
+
+  /* la famiglia aperta resta in vista anche sul telefono */
+  var qui = $('.schede [aria-current]');
+  if (qui) qui.parentNode.scrollLeft = qui.offsetLeft - 20;
 
   /* prodotti: parti dal bisogno */
   var bis = $('#bisogni');
