@@ -1,4 +1,4 @@
-/* Menu, filmati, disegno del trasformatore (unica animazione, in home), misuratore, richiesta di offerta. */
+/* Menu, barra in alto, filmati, misuratore, richiesta di offerta. */
 (function () {
   'use strict';
   var d = document, b = d.body, apri = d.querySelector('.apri'), tutto = d.getElementById('tutto'), fermo = d.documentElement.classList.contains('calmo');
@@ -7,48 +7,16 @@
   tutto.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tutto.hidden) { menu(false); apri.focus(); } });
 
+  /* scesi di una schermata, la barra resta in alto su fondo blu */
+  var barra = d.querySelector('.testa');
+  function alto() { barra.classList.toggle('fissa', scrollY > innerHeight * .6); }
+  addEventListener('scroll', alto, { passive: true }); alto();
+
   /* i filmati muti girano solo quando sono sullo schermo; sui dispositivi vecchi resta la foto */
   function vista(el, entra, esce, m) { new IntersectionObserver(function (l) { l.forEach(function (x) { (x.isIntersecting ? entra : esce)(x.target); }); }, { rootMargin: m || '0px' }).observe(el); }
   if (!fermo && 'IntersectionObserver' in window) d.querySelectorAll('video').forEach(function (v) {
     vista(v, function () { var p = v.play(); if (p) p.catch(function () {}); }, function () { v.pause(); }, '150px');
   });
-
-  /* ---- come lavora un trasformatore ---- */
-  var s = d.getElementById('trafo');
-  if (s) {
-    var ns = 'http://www.w3.org/2000/svg', $ = function (i) { return d.getElementById(i); }, caso, t0 = 0, gira = false;
-    var CASI = [{ da: '132.000 V', a: '20.000 V', sx: 33, dx: 5, ha: 92, hb: 14 }, { da: '20.000 V', a: '400 V', sx: 50, dx: 1, ha: 92, hb: 4 }];
-    var avvolgi = function (g, x, n) {            /* n spire viste di fronte, sul braccio largo 110 centrato in x */
-      g.textContent = '';
-      var alto = 260, passo = alto / Math.max(n, 5), w = Math.min(passo * .74, 34), y0 = 280 - (n - 1) * passo / 2;
-      for (var i = 0; i < n; i++) {
-        var p = d.createElementNS(ns, 'path'), y = y0 + i * passo;
-        p.setAttribute('d', 'M' + (x - 78) + ' ' + (y + 4) + 'Q' + x + ' ' + (y + 20) + ' ' + (x + 78) + ' ' + (y - 4));
-        p.setAttribute('stroke-width', w); g.appendChild(p);
-      }
-    };
-    var onda = function (el, x0, x1, h, f) { var p = '', x; for (x = x0; x <= x1; x += 4) p += (p ? 'L' : 'M') + x + ' ' + (280 - h * Math.sin((x - x0) / 46 - f)).toFixed(1); el.setAttribute('d', p); };
-    var disegna = function (t) {
-      var f = t * 2.6, m = Math.sin(f);
-      onda($('onda-a'), 0, 262, caso.ha, f); onda($('onda-b'), 938, 1200, caso.hb, f);
-      $('flusso').style.strokeDashoffset = (-Math.sin(f) * 130).toFixed(1);
-      $('flusso').style.opacity = (.35 + .65 * Math.abs(Math.cos(f))).toFixed(2);
-    };
-    var scegli = function (i) {
-      caso = CASI[i]; avvolgi($('spire-a'), 390, caso.sx); avvolgi($('spire-b'), 810, caso.dx);
-      $('v-a').textContent = caso.da; $('v-b').textContent = caso.a;
-      $('n-a').textContent = caso.sx + ' spire'; $('n-b').textContent = caso.dx + (caso.dx === 1 ? ' spira' : ' spire');
-      s.setAttribute('aria-label', 'Disegno di un trasformatore: a sinistra entrano ' + caso.da + ' su ' + caso.sx + ' spire, a destra ne escono ' + caso.a + ' con ' + caso.dx);
-      d.querySelectorAll('[data-caso]').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.caso === i); });
-      disegna(t0);
-    };
-    d.querySelectorAll('[data-caso]').forEach(function (x) { x.onclick = function () { scegli(+x.dataset.caso); }; });
-    t0 = .6; scegli(0);
-    if (!fermo && 'IntersectionObserver' in window) {
-      var prima = 0, passo = function (ora) { if (!gira) return; t0 += Math.min(ora - prima, 60) / 1000; prima = ora; disegna(t0); requestAnimationFrame(passo); };
-      vista(s, function () { if (!gira) { gira = true; prima = performance.now(); requestAnimationFrame(passo); } }, function () { gira = false; });
-    }
-  }
 
   /* ---- misuratore ---- */
   var mis = d.getElementById('misura');
