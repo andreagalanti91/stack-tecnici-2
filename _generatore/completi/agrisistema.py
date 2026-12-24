@@ -1,5 +1,5 @@
 """Sito completo di Agrisistema. Uso: python3 _generatore/completi/agrisistema.py (dalla radice del repository).
-Foto e filmati, con una sola animazione (il trapianto nel conto delle barbatelle). Testi in agrisistema_dati.py. Fonti e dati da confermare: agrisistema.md."""
+Solo filmati, foto e testi, nessuna animazione disegnata. Testi in agrisistema_dati.py. Fonti e dati da confermare: agrisistema.md."""
 import html, os, shutil
 from PIL import Image
 from agrisistema_dati import S, FASI, OLIVI, CAL, MESI, MACCHINE, NEWS
@@ -35,13 +35,15 @@ def video(r, n, descr):
 def film(r, v, t):
     return f'<a class="film" data-yt="{v}" href="https://www.youtube.com/watch?v={v}">{img(r, "yt-" + v, "")}<span>{CERCHIO}{t}</span></a>'
 
-def fascia(r, n, descr, titolo, testo, h='h2', bassa=False, extra=''):
-    return f'<section class="fascia{" bassa" if bassa else ""}">{video(r, n, descr)}<div><{h}>{titolo}</{h}><div class="grande"><p>{testo}</p>{extra}</div></div></section>'
+def fascia(r, n, descr, titolo, testo, h='h2', bassa=False, extra='', c=''):
+    return f'<section class="fascia{" bassa" if bassa else ""}{c}">{video(r, n, descr)}<div><{h}>{titolo}</{h}><div class="grande"><p>{testo}</p>{extra}</div></div></section>'
 
 def bt(u, t, c=''): return f'<a class="bt{" " + c if c else ""}" href="{u}">{t}</a>'
 
 def pagina(nome, titolo, descr, corpo, fine=True):
     r = '../' * nome.count('/')
+    testo = corpo(r)
+    sopra = testo.lstrip().startswith('<section class="fascia')  # la testata sta sopra il filmato di apertura
     nav = ''.join(f'<a href="{r}{u}"{" aria-current=page" if u == nome or (u == "servizi.html" and nome.startswith("servizi/")) or (u == "notizie.html" and nome.startswith("notizie/")) else ""}>{t}</a>' for u, t in VOCI)
     fondo = f'<div class="cielo">{video(r, "tramonto", "Tramonto su un vigneto toscano")}<div><h2>Parliamo del vostro terreno.</h2><a class="tel" href="tel:+390578707842">0578 707842</a></div></div>' if fine else ''
     doc = f'''<!doctype html>
@@ -59,16 +61,16 @@ def pagina(nome, titolo, descr, corpo, fine=True):
 <script src="{r}../shared/js/moto.js"></script>
 <script src="{r}sito.js" defer></script>
 </head>
-<body>
+<body{' class=sopra' if sopra else ''}>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="testa"><a class="logo" href="{r}index.html"><img src="{r}foto/logo.webp" width="304" height="80" alt="Agrisistema Andrea Frangiosa, pagina iniziale"></a>
+<header class="testa"><a class="logo" href="{r}index.html"><img src="{r}foto/logo.webp" width="304" height="80" alt="Agrisistema Andrea Frangiosa, pagina iniziale">{f'<img class="chiaro" src="{r}foto/logo-chiaro.webp" width="304" height="80" alt="">' if sopra else ''}</a>
 <nav id="menu" aria-label="Principale">{nav}<a class="solo" href="{r}servizi/olivicoltura.html">Olivicoltura</a></nav>
 <a class="bt" href="tel:+390578707842"><span>Chiamate lo&nbsp;</span>0578 707842</a><button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
 <main id="contenuto">
-{corpo(r)}
+{testo}
 </main>
 <footer class="piede">{fondo}
-<div class="g"><div><img src="{r}foto/logo.webp" width="304" height="80" alt="Agrisistema">Agrisistema Srl di Frangiosa Andrea<br>Via Basilicata, 53045 Gracciano<br>Montepulciano (Siena)<br>P. IVA 01305040527</div>
+<div class="g"><div><img src="{r}foto/logo-chiaro.webp" width="304" height="80" alt="Agrisistema">Agrisistema Srl di Frangiosa Andrea<br>Via Basilicata, 53045 Gracciano<br>Montepulciano (Siena)<br>P. IVA 01305040527</div>
 <div><a href="tel:+390578707842">0578 707842</a><a href="mailto:info@agrisistema.it">info@agrisistema.it</a><a href="{r}contatti.html">Chiedete un preventivo</a></div>
 <div><a href="{r}servizi.html">Tutti i servizi</a><a href="{r}servizi/olivicoltura.html">Olivicoltura</a><a href="{r}calendario.html">Calendario dei lavori</a><a href="{r}notizie.html">Notizie</a></div>
 <div><a href="https://www.facebook.com/agrisistema">Facebook</a><a href="https://www.youtube.com/@AgrisistemaIt">YouTube</a><a href="https://www.agrisistema.it/en/home">English</a><a href="{r}privacy.html">Privacy e cookie</a></div></div></footer>
@@ -80,48 +82,54 @@ def pagina(nome, titolo, descr, corpo, fine=True):
 
 def link_serv(r, s): return f'{r}servizi/{s}.html'
 
-def conto():
-    return '''<section class="sez creta" id="quante"><div class="conto"><div><h2>Quante barbatelle servono?</h2>
+def conto(r):
+    return f'''<section class="sez creta" id="quante"><div class="conto"><div><h2>Quante barbatelle servono?</h2>
 <form id="conto"><label for="c-ha">Superficie<output class="v" id="o-ha" for="c-ha">1,0 ettaro</output><input id="c-ha" name="ha" type="range" min="0.5" max="20" step="0.5" value="1"></label>
 <label for="c-file">Distanza tra le file<output class="v" id="o-file" for="c-file">2,50 m</output><input id="c-file" name="file" type="range" min="1.8" max="3" step="0.05" value="2.5"></label>
 <label for="c-fila">Distanza tra le viti<output class="v" id="o-fila" for="c-fila">0,80 m</output><input id="c-fila" name="fila" type="range" min="0.6" max="1.4" step="0.05" value="0.8"></label></form>
 <dl class="esito"><div><dt>barbatelle</dt><dd id="e-viti">5.000</dd></div><div><dt>di filare</dt><dd id="e-metri">4,0 km</dd></div></dl>
 <p class="nota">È un calcolo teorico, senza le capezzagne e le tare del campo. Il numero esatto lo definiamo con il sopralluogo.</p></div>
-<figure><svg class="pianta" viewBox="0 0 600 400" role="img" aria-label="Campo visto dall’alto: la trapiantatrice percorre le file e mette a dimora le barbatelle alla distanza scelta">
-<g id="linee" stroke="#8a5d20" stroke-width="3"></g><g id="piante" fill="#1f5c2e"></g>
-<line id="guida" y1="0" y2="400" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" style="display:none"/>
-<g id="mezzo" style="display:none"><path d="M-22-46h44v18h-44z" fill="#b3202c"/><circle cx="-13" cy="-37" r="5" fill="#fff"/><circle cx="13" cy="-37" r="5" fill="#fff"/><path d="M-25-26h11v30h-11zM14-26h11v30h-11zM-20 20h8v20h-8zM12 20h8v20h-8z" fill="#22262a"/><rect x="-11" y="-28" width="22" height="70" rx="4" fill="#1d5fb0"/><rect x="-14" y="-20" width="28" height="28" rx="3" fill="#dfe9f3"/><circle cy="-6" r="6" fill="#fff" stroke="#14261a" stroke-width="2"/></g>
-<g class="quote"><path id="q-file"/><path id="q-fila"/><text id="t-file" text-anchor="middle"></text><text id="t-fila"></text></g></svg>
-<figcaption>Il satellite tiene la linea, la trapiantatrice lascia una barbatella a ogni distanza scelta. Il campo è visto dall’alto, 12 metri per 8.</figcaption></figure></div></section>'''
+<figure>{img(r, "245", "Barbatelle appena piantate in file dritte")}<figcaption>Un impianto giovane: la distanza tra le file e tra le viti si decide prima di piantare.</figcaption></figure></div></section>'''
 
 def mesi(r, h='h2'):
     bb = ''.join(f'<button type="button" data-n="{m}" aria-pressed="false">{m[:3].capitalize()}</button>' for m in MESI)
     ll = ''.join(f'<li data-m="{" ".join(map(str, m))}"><a href="{link_serv(r, s)}">{n}</a></li>' for n, s, m in CAL)
     return f'<div class="mesi" role="group" aria-label="Scegliete il mese">{bb}</div><div class="mese" aria-live="polite"><div><div class="slab" id="mese">In vigna</div><p class="grande">I lavori che seguiamo in questo mese.</p></div><ul class="lavori">{ll}</ul></div>'
 
+STAGIONI = [  # (nome, foto, frase, mesi, lavori in CAL)
+ ('Inverno', '43', 'La vigna dorme, le forbici no.', (12, 1, 2), ['Potatura secca', 'Prepotatura meccanica', 'Trinciatura dei residui', 'Estirpazione dei vecchi impianti']),
+ ('Primavera', '47', 'Si piantano le barbatelle e si seguono i primi germogli.', (3, 4, 5), ['Impianto e trapianto', 'Armatura del vigneto', 'Concimazioni', 'Spollonatura']),
+ ('Estate', '237', 'Luce e aria ai grappoli, giorno dopo giorno.', (6, 7, 8), ['Cimatura', 'Defogliatura', 'Difesa fitosanitaria', 'Diradamento']),
+ ('Autunno', '57', 'Quando l’uva è pronta, siamo in campo.', (9, 10, 11), ['Vendemmia manuale', 'Vendemmia meccanica', 'Concimazioni']),
+]
+
 def home(r):
-    strisce = [('f-preparare', 'Una macchina muove terra e sassi'), ('f-piantare', 'Un trattore traccia le file, visto dall’alto'), ('f-curare', 'Un filare di vite in estate'), ('f-raccogliere', 'Grappoli maturi')]
-    col = ''.join(f'<div><h2><a href="servizi.html#{k}">{n}</a></h2><p>{t}</p><ul>' + ''.join(f'<li><a href="{link_serv(r, x["s"])}">{x["n"]}</a></li>' for x in S if x['f'] == k) + '</ul></div>' for k, n, t in FASI)
-    return f'''<section class="filari">{"".join(f"<div>{video(r, n, d)}</div>" for n, d in strisce)}
-<div class="claim"><h1>Dal primo sasso<br>all’ultimo grappolo.</h1><div><p>Realizziamo e gestiamo vigneti e oliveti. Prepariamo il terreno, piantiamo la vigna, la seguiamo tutto l’anno e la vendemmiamo.</p><div class="azioni">{bt("contatti.html", "Chiedete un sopralluogo")}{bt("servizi.html", "Tutti i servizi", "b")}</div></div></div></section>
-<section class="colonne" aria-label="I servizi">{col}</section>
-{fascia(r, "hero", "Volo sopra un vigneto toscano, verso un casale con i cipressi", "Chi vi cura la vigna ne ha una sua.", "Andrea Frangiosa produce Vino Nobile di Montepulciano. Agrisistema nasce dalla sua esperienza e dalla passione che gli ha trasmesso il padre.", extra='<div class="azioni">' + bt("azienda.html", "Conoscete l’azienda", "b") + '</div>')}
-<section class="meta vino">{img(r, "211")}<div><blockquote>«Un ottimo vino e un armonico olio sono l’espressione perfetta della passione e del rispetto che dedichiamo alla pianta e al suo terreno.»</blockquote><p class="grande">Andrea Frangiosa</p></div></section>
+    filmato = {'preparare': 'Una macchina muove terra e sassi', 'piantare': 'Un trattore traccia le file, visto dall’alto', 'curare': 'Un filare di vite in estate', 'raccogliere': 'Grappoli maturi'}
+    def fase(k, n, t):
+        xx = [x for x in S if x['f'] == k]; primi = xx if len(xx) < 6 else xx[:4]
+        return f'<div><a class="quadro" href="servizi.html#{k}">{video(r, "f-" + k, filmato[k])}<h3>{n}</h3></a><p>{t}</p><ul>' + ''.join(f'<li><a href="{link_serv(r, x["s"])}">{x["n"]}</a></li>' for x in primi) + (f'<li><a class="tutti" href="servizi.html#{k}">Tutti i {len(xx)} lavori</a></li>' if len(primi) < len(xx) else '') + '</ul></div>'
+    lavori = {n: (s, m) for n, s, m in CAL}
+    def stagione(n, f, t, mm, ll):
+        assert all(set(lavori[l][1]) & set(mm) for l in ll), n
+        return f'<div class="stagione">{img(r, f)}<div><h3>{n}</h3><p class="grande">{t}</p></div><ul>' + ''.join(f'<li><a href="{link_serv(r, lavori[l][0])}">{l}</a></li>' for l in ll) + '</ul></div>'
+    return f'''{fascia(r, "hero", "Volo sopra un vigneto toscano, verso un casale con i cipressi", "Dal primo sasso<br>all’ultimo grappolo.", "Realizziamo e gestiamo vigneti e oliveti. Prepariamo il terreno, piantiamo la vigna, la seguiamo tutto l’anno e la vendemmiamo.", "h1", extra='<div class="azioni">' + bt("contatti.html", "Chiedete un sopralluogo") + bt("servizi.html", "Tutti i servizi", "b") + '</div>', c=" intera")}
+<section class="sez"><div class="capo"><h2>Quattro fasi, dal terreno nudo alla vendemmia.</h2><p class="grande">Potete affidarci un solo lavoro oppure la gestione completa del vigneto.</p></div>
+<div class="fasi">{"".join(fase(*f) for f in FASI)}</div></section>
+<section class="meta vino">{img(r, "211")}<div><h2>Chi vi cura la vigna ne ha una sua.</h2><p class="grande">Andrea Frangiosa produce Vino Nobile di Montepulciano. Agrisistema nasce dalla sua esperienza e dalla passione che gli ha trasmesso il padre.</p><blockquote>«Un ottimo vino e un armonico olio sono l’espressione perfetta della passione e del rispetto che dedichiamo alla pianta e al suo terreno.»<cite>Andrea Frangiosa</cite></blockquote><div class="azioni">{bt("azienda.html", "Conoscete l’azienda", "b")}</div></div></section>
 <section class="sez"><div class="capo"><h2>Il satellite tiene dritta la fila.</h2><p class="grande">Trapiantatrice e piantapali lavorano con guida GPS, l’apripista con il laser. Ogni vite e ogni palo finiscono dove li ha messi il progetto.</p></div>
-<div class="gps"><figure>{img(r, "yt-VGKGguQNdoQ")}<figcaption><b>Trapiantatrice Wagner</b>Le barbatelle vanno in terra con le radici intere.</figcaption></figure><figure>{img(r, "301")}<figcaption><b>Le mani sulle barbatelle</b>Gli operatori caricano la macchina, che le posa alla distanza giusta.</figcaption></figure>
+<div class="gps"><figure>{img(r, "yt-VGKGguQNdoQ", "Trapiantatrice al lavoro in un vigneto nuovo")}<figcaption><b>Trapiantatrice Wagner</b>Le barbatelle vanno in terra con le radici intere.</figcaption></figure><figure>{img(r, "301")}<figcaption><b>Le mani sulle barbatelle</b>Gli operatori caricano la macchina, che le posa alla distanza giusta.</figcaption></figure>
 <figure>{img(r, "297")}<figcaption><b>Pressa piantapali</b>Pali in squadro sul filare e sulle diagonali.</figcaption></figure><figure>{img(r, "282")}<figcaption><b>Livella laser</b>La pendenza giusta prima di piantare.</figcaption></figure><figure>{img(r, "299")}<figcaption><b>Guida satellitare</b>In cabina si vede la fila prima di farla.</figcaption></figure></div>
-<div class="azioni">{bt("macchine.html", "Tutte le macchine")}</div></section>
-{conto()}
-<section class="sez"><div class="capo"><h2>La vigna chiede lavoro dodici mesi l’anno.</h2><p class="grande">Scegliete un mese e guardate che cosa c’è da fare. <a href="calendario.html">Il calendario completo</a></p></div>{mesi(r)}</section>
+<div class="azioni">{bt("macchine.html", "Tutte le macchine")}{bt("servizi/trapianto-con-gps.html#quante", "Calcolate quante barbatelle servono", "c")}</div></section>
+{fascia(r, "olivi", "Volo sopra un oliveto toscano", "E poi ci sono gli olivi.", "Potatura, concimazione, lavorazioni del terreno: seguiamo l’oliveto con la stessa cura della vigna.", extra='<div class="azioni">' + bt("servizi/olivicoltura.html", "Olivicoltura", "b") + '</div>')}
+<section class="sez"><div class="capo"><h2>La vigna chiede lavoro dodici mesi l’anno.</h2><p class="grande">Ogni stagione ha i suoi interventi. <a href="calendario.html">Il calendario mese per mese</a></p></div>{"".join(stagione(*x) for x in STAGIONI)}</section>
 <section class="raccolta" aria-label="La vendemmia">{img(r, "59")}{img(r, "314")}{img(r, "58")}</section>
 <section class="sez scuro"><div class="capo"><h2>Guardateci lavorare.</h2><p class="grande">I nostri campi, le nostre macchine, la nostra gente. <a href="filmati.html">Tutti i 20 filmati</a></p></div>
-<div class="pellicole">{film(r, "tw9sFRtRIxo", "Vendemmia meccanica vista dall’alto")}{film(r, "kX4Tyj6Q9wM", "Movimento terra")}{film(r, "VGKGguQNdoQ", "Trapianto con GPS")}{film(r, "ahGDj8E3dTg", "Cimatura")}{film(r, "l19KU5BqLO4", "Interceppo")}</div></section>
-{fascia(r, "olivi", "Volo sopra un oliveto toscano", "E poi ci sono gli olivi.", "Potatura, concimazione, lavorazioni del terreno: seguiamo l’oliveto con la stessa cura della vigna.", extra='<div class="azioni">' + bt("servizi/olivicoltura.html", "Olivicoltura", "b") + '</div>')}'''
+<div class="pellicole">{film(r, "tw9sFRtRIxo", "Vendemmia meccanica vista dall’alto")}{film(r, "kX4Tyj6Q9wM", "Movimento terra")}{film(r, "VGKGguQNdoQ", "Trapianto con GPS")}{film(r, "ahGDj8E3dTg", "Cimatura")}{film(r, "l19KU5BqLO4", "Interceppo")}</div></section>'''
 
 pagina('index.html', 'Agrisistema, realizzazione e gestione di vigneti e oliveti a Montepulciano', 'Dal primo sasso all’ultimo grappolo: Agrisistema prepara il terreno, pianta la vigna con guida GPS, la cura tutto l’anno e la vendemmia. Gracciano di Montepulciano, Siena.', home)
 
 def azienda(r):
-    return f'''{fascia(r, "hero", "Volo sopra un vigneto toscano, verso un casale con i cipressi", "Siamo nati in vigna.", "Agrisistema è un’iniziativa di Andrea Frangiosa, produttore di Vino Nobile di Montepulciano.", "h1")}
+    return f'''{fascia(r, "colline", "Un vigneto toscano con le colline sullo sfondo", "Siamo nati in vigna.", "Agrisistema è un’iniziativa di Andrea Frangiosa, produttore di Vino Nobile di Montepulciano.", "h1")}
 <section class="sez"><div class="due"><h2>Conosciamo il vostro lavoro perché è il nostro.</h2><div class="testo grande"><p>Andrea Frangiosa ha imparato il mestiere dal padre, nella propria azienda vitivinicola. Da quell’esperienza è nata Agrisistema, che oggi offre alle aziende agricole tutti i servizi per la viticoltura e l’olivicoltura.</p><p>Affianchiamo chi produce vino e olio dalla preparazione del terreno alla raccolta. Potete affidarci un solo lavoro oppure la gestione completa.</p></div></div></section>
 <section class="raccolta" aria-label="Le squadre">{img(r, "206")}{img(r, "43")}{img(r, "301")}</section>
 <section class="sez creta"><div class="tre"><div><h3>Il preventivo resta quello</h3><p>Vi diciamo prima quanto costa il lavoro, e quella cifra è certa.</p></div><div><h3>Arriviamo quando serve</h3><p>In vigna un intervento in ritardo costa caro. Organizziamo squadre e macchine per essere tempestivi.</p></div><div><h3>Un tecnico sempre in campo</h3><p>Il personale è qualificato, seguito ogni giorno dal titolare e da uno staff di tecnici specializzati.</p></div></div></section>
@@ -154,7 +162,7 @@ def servizio(x, i):
         o += '</div></div></section>'
         if x.get('x'): o += '<section class="sez creta"><div class="tre">' + ''.join(f'<div><h3>{t}</h3><p>{p}</p></div>' for t, p in x['x']) + '</div></section>'
         if x['v']: o += f'<section class="sez scuro"><h2 style="margin-bottom:36px">In campo</h2><div class="griglia2">' + ''.join(film(r, v, t) for v, t in x['v']) + '</div></section>'
-        if x.get('calc'): o += conto()
+        if x.get('calc'): o += conto(r)
         gg = [g for g in x['g'] if g != x['t']]
         if gg:
             o += '<section class="sez"><h2 style="margin-bottom:36px">I nostri cantieri</h2><div class="galleria">' + ''.join(f'<button type="button">{img(r, g, ALT.get(g) or f"{x["n"]}, foto {k + 1} di {len(gg)}")}</button>' for k, g in enumerate(gg)) + f'</div></section>{DIALOGO}'
@@ -217,8 +225,8 @@ def contatti(r):
         et = t if req else t + ' (facoltativo)'
         q = f' required data-err="{req}" aria-describedby="{i}-e"' if req else ''
         return f'<label for="{i}">{et}<input id="{i}" name="{i}" type="{tipo}" data-n="{t}"{q} {ex}>' + (f'<span class="err" id="{i}-e"></span>' if req else '') + '</label>'
-    return f'''<section class="sez"><div class="capo"><h1>Raccontateci il vostro terreno.</h1><p class="grande">Diteci dove si trova, quanto è grande e che cosa vi serve. Vi richiamiamo per fissare il sopralluogo.</p></div>
-<div class="due"><dl class="recapiti"><dt>Telefono</dt><dd>{TEL}</dd><dt>Email</dt><dd><a href="mailto:info@agrisistema.it">info@agrisistema.it</a></dd><dt>Fax</dt><dd>0578 707828</dd><dt>Dove siamo</dt><dd>Via Basilicata<br>53045 Gracciano<br>Montepulciano (Siena)</dd><dt></dt><dd style="margin-top:-8px"><a class="bt" style="font:700 19px Hanken" href="https://www.google.com/maps/search/?api=1&amp;query=Agrisistema+Via+Basilicata+Gracciano+Montepulciano">Apri la mappa</a></dd></dl>
+    return f'''<section class="serv"><div><h1>Raccontateci il vostro terreno.</h1><p class="grande">Diteci dove si trova, quanto è grande e che cosa vi serve. Vi richiamiamo per fissare il sopralluogo.</p><div class="azioni"><a class="bt" href="tel:+390578707842">Chiamate lo 0578 707842</a></div></div>{img(r, "239", "Vigneto in estate sulle colline", pigra=False)}</section>
+<section class="sez"><div class="due"><dl class="recapiti"><dt>Telefono</dt><dd>{TEL}</dd><dt>Email</dt><dd><a href="mailto:info@agrisistema.it">info@agrisistema.it</a></dd><dt>Fax</dt><dd>0578 707828</dd><dt>Dove siamo</dt><dd>Via Basilicata<br>53045 Gracciano<br>Montepulciano (Siena)</dd><dt></dt><dd style="margin-top:-8px"><a class="bt" style="font:700 19px Hanken" href="https://www.google.com/maps/search/?api=1&amp;query=Agrisistema+Via+Basilicata+Gracciano+Montepulciano">Apri la mappa</a></dd></dl>
 <form class="modulo" id="richiesta" novalidate>{c("nome", "Nome e cognome", req="Scrivete il vostro nome.", ex="autocomplete=name")}{c("azienda", "Azienda agricola", ex="autocomplete=organization")}{c("telefono", "Telefono", "tel", "Scrivete un numero a cui richiamarvi.", "autocomplete=tel")}{c("comune", "Comune del terreno")}{c("ettari", "Ettari", ex="inputmode=decimal")}
 <label for="lavoro">Di che cosa avete bisogno?<select id="lavoro" name="lavoro" data-n="Lavoro"><option>Gestione completa del vigneto</option>{lav}</select></label>
 <label class="w" for="note">Messaggio (facoltativo)<textarea id="note" name="note" rows="6" data-n="Messaggio"></textarea></label>

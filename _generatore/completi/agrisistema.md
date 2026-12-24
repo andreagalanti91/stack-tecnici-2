@@ -2,8 +2,9 @@
 
 `python3 _generatore/completi/agrisistema.py` scrive 35 pagine in `agrisistema/`. Testi in `agrisistema_dati.py`, stile in `agrisistema.css`, script in `agrisistema.js`.
 
-Claim: "Dal primo sasso all'ultimo grappolo." I quattro filmati della prima schermata sono le quattro fasi: preparare, piantare, curare, raccogliere.
-Foto e filmati. Una sola animazione, a metà home e nella pagina del trapianto: la trapiantatrice che pianta le file nel conto delle barbatelle.
+Claim: "Dal primo sasso all'ultimo grappolo." Prima schermata a tutto schermo con un solo filmato (Mixkit 8173, dal secondo 31). I quattro filmati verticali illustrano le quattro fasi nel corpo della home.
+Solo filmati, foto e testi: nessuna animazione disegnata (richiesta del 24 dicembre 2026). Il calendario e il conto delle barbatelle (pagina del trapianto) sono strumenti, senza disegni.
+Sopra il filmato di apertura la testata è trasparente (`foto/logo-chiaro.webp`, ricavato dal loro logo), dopo torna bianca.
 
 ## Confronto con il sito attuale (24 dicembre 2026)
 | Sito attuale | Nuovo sito |
@@ -19,7 +20,7 @@ Foto e filmati. Una sola animazione, a metà home e nella pagina del trapianto: 
 | non c'era | macchine.html, calendario.html, conto delle barbatelle |
 
 ## Fonti
-Foto e fotogrammi dei filmati: Agrisistema (sito e canale YouTube). Repertorio Mixkit, licenza gratuita, id: 8173, 10161, 10158, 29340, 24744, 8182, 22195, 8188, 24774, 26541, 9767.
+Foto e fotogrammi dei filmati: Agrisistema (sito e canale YouTube). Repertorio Mixkit, licenza gratuita, id: 8173, 10161, 10158, 29340, 24744, 8182, 22195, 8188, 24774, 26541, 9767, 8296.
 Concorrenti e riferimenti visti: Agrivite, Tecnovite, VineWorks, Coastal Vineyard Care.
 
 ## Da confermare con l'azienda
