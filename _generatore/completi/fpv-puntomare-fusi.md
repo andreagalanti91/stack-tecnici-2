@@ -22,7 +22,7 @@ Generatori: `fpv.py`, `puntomare.py` (con `puntomare_dati.py`), `fusi.py`, più 
 - Tutti: i moduli aprono il programma di posta di chi scrive.
 
 ## Filmati e foto Pexels (mostrano il settore, non le aziende)
-- FPV: filmati 8447827, 9808561, 30456163, 7314250, 5972636, 4280922; foto 38575500, 4483610, 5691502, 8487720, 4315560, 5279361, 257759.
+- FPV: apertura (`cantiere.mp4`, 13 secondi) montata da 8965566, 8447827, 7314250, 30456163; altri filmati 8447827, 9808561, 30456163, 7314250, 5972636, 4280922; foto 38575500, 4483610, 5691502, 8487720, 4315560, 5279361, 257759.
 - Punto Mare: filmati 34129124, 10431977, 7732120, 9984064, 34720127; foto 17243891, 3649208, 13322666, 8250276.
 - Fusi: filmati 25745548, 12409708, 6231075.
 Il resto delle immagini viene dai siti attuali delle aziende.

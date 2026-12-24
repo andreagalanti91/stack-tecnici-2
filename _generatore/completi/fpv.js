@@ -1,33 +1,7 @@
 
 (function () {
   'use strict';
-  var S = window.SITO, $ = S.$, $$ = S.$$, calmo = document.documentElement.classList.contains('calmo') || matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* Esagono visto di lato: quali facce si vedono e quanto sono in luce, per un dato angolo */
-  function facce(g, r, cy, a) {
-    var n = 0, rr = g.children;
-    for (var k = 0; k < 6; k++) {
-      var p = a + k * Math.PI / 3, m = p + Math.PI / 6; if (Math.sin(m) <= 0.001) continue;
-      var y1 = cy - r * Math.cos(p), y2 = cy - r * Math.cos(p + Math.PI / 3), q = rr[n++]; if (!q) break;
-      var top = Math.min(y1, y2), alto = Math.abs(y2 - y1), l = Math.round(58 + 34 * Math.max(0, Math.cos(m - 1.05)));
-      q.setAttribute('y', top.toFixed(1)); q.setAttribute('height', Math.max(0, alto).toFixed(1)); q.setAttribute('fill', 'hsl(210 9% ' + l + '%)');
-    }
-    for (; n < rr.length; n++) rr[n].setAttribute('height', 0);
-  }
-  var B = $('.bull');
-  if (B) {
-    var dado = $('#dado', B), ff = $('.ff', dado), giri = 3, passo = 18, fine = 0;
-    var pone = function (t) { dado.setAttribute('transform', 'translate(' + (t * passo).toFixed(2) + ' 0)'); facce(ff, 124, 150, Math.PI / 6 + t * 2 * Math.PI); };
-    if (calmo) pone(0); else {
-      var inizio = 0, scorso = function () { pone(Math.min(4, scrollY / 260)); };
-      pone(giri);
-      requestAnimationFrame(function passoA(ora) {
-        inizio = inizio || ora; var x = Math.min(1, (ora - inizio) / 2300), e = 1 - Math.pow(1 - x, 3);
-        pone(giri * (1 - e)); if (x < 1) requestAnimationFrame(passoA); else { fine = 1; }
-      });
-      var attesa = 0; addEventListener('scroll', function () { if (fine && !attesa) { attesa = 1; requestAnimationFrame(function () { attesa = 0; if (scrollY < innerHeight * 1.2) scorso(); }); } }, { passive: true });
-    }
-  }
+  var S = window.SITO, $ = S.$, $$ = S.$$;
 
   /* Viti: [diametro, passo grosso, chiave ISO, chiave DIN, foro da filettare, foro passante medio] */
   var V = [[3, .5, 5.5, 5.5, 2.5, 3.4], [4, .7, 7, 7, 3.3, 4.5], [5, .8, 8, 8, 4.2, 5.5], [6, 1, 10, 10, 5, 6.6], [8, 1.25, 13, 13, 6.8, 9], [10, 1.5, 16, 17, 8.5, 11], [12, 1.75, 18, 19, 10.2, 13.5], [14, 2, 21, 22, 12, 15.5], [16, 2, 24, 24, 14, 17.5], [18, 2.5, 27, 27, 15.5, 20], [20, 2.5, 30, 30, 17.5, 22], [22, 2.5, 34, 32, 19.5, 24], [24, 3, 36, 36, 21, 26]];

@@ -51,18 +51,6 @@ s = Sito('fpv', 'FPV Ferramenta', '#ee7a1b', 'F', CSS + leggi('fpv.css'), JS + l
           'address': {'@type': 'PostalAddress', 'streetAddress': 'Via Dante Alighieri 25/31', 'postalCode': '50028', 'addressLocality': 'Barberino Tavarnelle', 'addressRegion': 'FI', 'addressCountry': 'IT'}})
 p = Pezzi(s); u, img, video, btn, va, titolo, capo, elenco, dl = p.u, p.img, p.video, p.btn, p.va, p.titolo, p.capo, p.elenco, p.dl
 
-def bullone():
-    """Bullone in vista laterale: testa, due piastre, dado, filetto. Il dado gira con fpv.js."""
-    def facce(x, w):
-        o = ''
-        for i, (a, b, l) in enumerate([(26, 88, 80), (88, 212, 92), (212, 274, 64)]): o += f'<rect x="{x}" y="{a}" width="{w}" height="{b - a}" rx="5" fill="hsl(210 9% {l}%)"/>'
-        return o + f'<rect x="{x}" y="0" width="{w}" height="0" rx="5"/>'
-    fil = ''.join(f'<path d="M{x} 212L{x + 9} 88"/>' for x in range(620, 2000, 18))
-    denti = 'M600 88' + ''.join(f'L{x + 9} 80L{x + 18} 88' for x in range(600, 1998, 18)) + 'V212' + ''.join(f'L{x - 9} 220L{x - 18} 212' for x in range(1994, 602, -18)) + 'H600Z'
-    return f'''<svg class="bull" viewBox="0 0 2000 300" aria-hidden="true"><g><rect x="0" y="94" width="700" height="112" fill="#aab2ba"/><path d="{denti}" fill="#98a2ab"/><g stroke="#525c66" stroke-width="5" stroke-linecap="round">{fil}</g><path d="M0 108H2000" stroke="#fff" stroke-opacity=".5" stroke-width="7"/></g>
-<rect x="250" y="0" width="150" height="300" fill="#262c33"/><rect x="400" y="0" width="150" height="300" fill="#fff"/><rect x="232" y="38" width="18" height="224" rx="4" fill="#d6dbe0"/><rect x="550" y="38" width="18" height="224" rx="4" fill="#d6dbe0"/>
-<g>{facce(104, 128)}</g><g id="dado"><g class="ff">{facce(568, 150)}</g></g></svg>'''
-
 def logo_marca(n): return 'm-' + n.lower().replace(' ', '-')
 def marchi(v): return '<ul class="marchi">' + ''.join(f'<li>{img(logo_marca(n), n)}</li>' for n in v) + '</ul>'
 def disegno_ferro(): return '<svg class="dis" viewBox="0 0 600 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="350" fill="#262c33"/><g fill="none" stroke="#ee7a1b" stroke-width="10" stroke-linecap="round">' + ''.join(f'<path d="M{x} 40V350"/><path d="M{x + 30} 170c-26-10-26-52 2-54 22-1 26 28 8 32M{x + 30} 170c-26 10-26 52 2 54 22 1 26-28 8-32" stroke-width="7"/>' for x in range(30, 620, 90)) + '<path d="M0 78H600M0 300H600"/></g></svg>'
@@ -75,7 +63,7 @@ def invito(t='Hai il pezzo in mano?', x='Fotografalo, scrivici le misure o porta
 def sede(): return f'<div class="sede-f">{img("sede", "La sede di FPV, con l’insegna Ferramenta Professionale Valdelsana", "(max-width:900px) 92vw, 46vw")}{img("banco", "Il banco del negozio")}{img("scaffali", "Una corsia del magazzino")}{img("parete", "La parete degli utensili a mano")}</div>'
 
 s.pagina('', 'FPV, ferramenta professionale a Barberino Tavarnelle', 'Utensileria, fissaggio, maniglie e serrature, accessori per ferro e antinfortunistica. Negozio e magazzino da 2.000 metri quadrati, consegna con corriere.', lambda: f"""
-<section class="apre"><div class="largo"><h1>Un cantiere non si ferma per una vite</h1><div class="giu"><p class="intro">Per questo teniamo un magazzino da 2.000 metri quadrati alle porte di Poggibonsi, un banco con persone che il pezzo lo riconoscono, e un corriere per quando non puoi venire tu.</p><div class="fila">{btn('lista/', 'Scrivi la lista')}{btn('che-vite-e/', 'Che vite è?', 'b')}</div></div></div>{bullone()}</section>
+<section class="apre"><div class="tx"><h1>Un cantiere non si ferma per una vite</h1><div class="giu"><p class="intro">Per questo teniamo un magazzino da 2.000 metri quadrati alle porte di Poggibonsi, un banco con persone che il pezzo lo riconoscono, e un corriere per quando non puoi venire tu.</p><div class="fila">{btn('lista/', 'Scrivi la lista')}{btn('che-vite-e/', 'Che vite è?', 'b')}</div></div></div>{video('cantiere', 'Dal cantiere al banco: un operaio con il casco avvita una trave, una mano sceglie una vite, una smerigliatrice taglia il ferro')}</section>
 <section class="sez"><div class="largo">{capo('Cinque reparti, un banco solo', 'Per chi costruisce, monta, ripara e salda. E per chi ha una serratura da cambiare.')}{reparti(REPARTI)}</div></section>
 <section class="sez scura"><div class="largo duo"><div class="t"><h2>Hai una vite in mano e non sai la misura?</h2><p class="intro">Appoggiala sullo schermo. Tariamo lo schermo con una tessera, tu stringi due linee sul gambo e ottieni diametro, chiave, passo e fori.</p><div class="fila">{btn('che-vite-e/', 'Misura la vite')}</div></div><ul class="vere" data-vere style="background:#eef0f2;color:#262c33;border-radius:6px;padding:clamp(24px,3vw,46px);justify-content:center"></ul></div></section>
 <section class="sez"><div class="largo duo">{sede()}<div class="t"><h2>Persone, non personale</h2><p class="intro">FPV nasce nel 2009 da colleghi diventati amici, con l'idea che un'azienda cresca solo servendo lealmente chi compra.</p><p>In negozio trovi 150 metri quadrati di esposizione. Dietro, il magazzino. In mezzo, qualcuno che ti chiede dove va montato prima di dirti che cosa prendere.</p><div class="fila">{va('azienda/', 'Chi siamo')}</div></div></div></section>
