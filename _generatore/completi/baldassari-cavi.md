@@ -35,7 +35,9 @@ Il JSON e i disegni vengono dal catalogo PDF 09/2025 con `baldassari_tab.py`, `b
 | non c'era | applicazioni.html, produzione.html, ricerca per sigla |
 
 ## Immagini
-Foto e film: Baldassari Cavi. Repertorio Mixkit, licenza gratuita, id: 23830, 23046, 35954, 46623, 23695, 24027, 25181, 47669, 8175, 23491.
+Foto e film della fabbrica: Baldassari Cavi. Repertorio: Pexels, licenza che ammette l'uso commerciale (https://www.pexels.com/license/):
+luce 5801275, cena 6603157, scuola 5198167, sole 7044793, quadro 28886877, sala 6921181, rete 31008623, citta 33637800, toscana 36746026, pannelli 8853529.
+Il 24 dicembre 2026 hanno sostituito dieci filmati Mixkit con "Restricted License", solo per uso personale.
 
 ## Da confermare con l'azienda
 - Refuso del catalogo, pagina 39 (foglio 41 del PDF): FG16OR16 2x50 riporta una resistenza di 175 ohm/km. Sul sito c'è 0,386, come in tutte le altre formazioni da 50 mm².
