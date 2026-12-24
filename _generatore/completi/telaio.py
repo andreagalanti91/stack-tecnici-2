@@ -69,9 +69,9 @@ class Sito:
         s.up = '../' * path.count('/'); s.lang = lang
         s.pagine.append(path)
         corpo = corpo() if callable(corpo) else corpo
-        salta = 'Skip to content' if lang == 'en' else 'Vai al contenuto'
+        salta = {'en': 'Skip to content', 'de': 'Zum Inhalt'}.get(lang, 'Vai al contenuto')
         icona = f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='6' fill='{s.colore}'/><text x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' fill='#fff' text-anchor='middle'>{s.lettera}</text></svg>"
-        ld = [dict({'@context': 'https://schema.org'}, **s.ld)] if path in ('', 'contatti/', 'en/') else []
+        ld = [dict({'@context': 'https://schema.org'}, **s.ld)] if path in ('', 'contatti/', 'en/', 'de/') else []
         if briciole:
             ld.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t} for i, (t, _) in enumerate([('Home', '')] + briciole)]})
         lds = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>\n' for x in ld)
