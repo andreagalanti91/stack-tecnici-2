@@ -1,0 +1,39 @@
+@font-face{font-family:Schibsted;src:url(font/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--font:Schibsted,Arial,sans-serif;--ink:#15181a;--tenue:#565d62;--scuro:#15181a;--chiaro:#eceeef;--filo:#d3d7da;--bordo:#7d858b;--acc:#c23b17;--fuoco:#c23b17;--fuoco-s:#ffb59d;--tenue-s:#b3babf;--filo-s:#3a4145;--scelto:#fbe9e3;--raggio:0px;--peso:760;--max:1500px;--mar:clamp(20px,4vw,64px);--testa:84px;--aria:clamp(72px,8.6vw,150px)}
+@media (max-width:1120px){:root{--testa:70px}}
+h1,h2,h3{letter-spacing:-.03em}
+h1{font-size:clamp(40px,6vw,100px);line-height:.98}h2{font-size:clamp(31px,3.9vw,64px);line-height:1.03}h3{font-size:clamp(21px,1.6vw,26px);line-height:1.2;letter-spacing:-.015em}
+.titolo h1{max-width:13em;font-size:clamp(38px,5.4vw,88px)}
+.logo img{height:40px;width:auto}@media (max-width:1120px){.logo img{height:34px}}footer .lp{height:44px;width:auto}
+.btn{background:var(--acc);color:#fff}.btn.b{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+@media (hover:hover){.btn:hover{background:#9d2d0f}.btn.b:hover{background:rgba(194,59,23,.16)}}
+#menu a[aria-current=page],#menu button.attiva{color:var(--acc)}.scura{--num:#ff8f6b}
+/* apertura: filmato a tutta pagina, titolo su due righe */
+.apre{position:relative;height:min(900px,calc(100svh - var(--testa)));min-height:560px;background:var(--scuro);color:#fff;display:flex;align-items:flex-end}
+.apre .vid{position:absolute;inset:0}.apre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,15,.12) 30%,rgba(12,14,15,.86));pointer-events:none}
+.apre .largo{position:relative;z-index:2;padding-bottom:clamp(30px,4vw,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:26px clamp(30px,5vw,90px);align-items:end}
+.apre h1{font-size:clamp(52px,10vw,172px);line-height:.88;letter-spacing:-.05em;font-weight:820}.apre h1 span{display:block}.apre .fila{margin-top:22px}.apre .vid>button{top:20px;bottom:auto}
+@media (max-width:900px){.apre .largo{grid-template-columns:1fr}.apre .intro{font-size:18px}}
+/* calandra */
+.calandra{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+.calandra svg{width:100%;height:auto;background:#fff}.comandi{display:grid;gap:20px}
+.cal-r{fill:#c9ced1;stroke:#15181a;stroke-width:3}.cal-l{fill:none;stroke:var(--acc);stroke-linecap:butt;stroke-linejoin:round}.cal-t{font:600 17px var(--font);fill:#565d62}.cal-a{stroke:#565d62;stroke-width:2;fill:none}
+.esiti{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}.esiti div{padding:12px 10px 12px 0;border-bottom:1px solid var(--filo)}.esiti dt{font-size:15px;color:var(--tenue)}.esiti dd{margin:0;font-weight:700;font-size:clamp(20px,1.7vw,27px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.verd{padding:18px 20px;background:var(--ink);color:#fff;border-left:10px solid var(--acc);min-height:104px}.verd b{display:block;font-size:22px;line-height:1.2;margin-bottom:4px}.verd.ok{border-color:#3d9a5b}
+.tenue .chip,.tenue .seg label{background:#fff}
+@media (max-width:900px){.calandra{grid-template-columns:1fr}}@media (max-width:440px){.esiti{grid-template-columns:1fr 1fr}}
+/* le quattro lavorazioni: strisce larghe come le lamiere */
+.piastre{display:grid;gap:3px;background:var(--ink)}
+.piastre a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px 40px;align-items:end;min-height:clamp(210px,21vw,340px);padding:clamp(22px,2.6vw,44px) var(--mar);color:#fff;text-decoration:none;overflow:hidden}
+.piastre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.piastre a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,14,15,.86),rgba(12,14,15,.5) 55%,rgba(12,14,15,.55))}
+.piastre a>*:not(img){position:relative;z-index:1}.piastre h3{font-size:clamp(30px,4.2vw,70px);line-height:1}.piastre p{font-size:18px;max-width:30em}.piastre .i{width:34px;height:34px}
+@media (hover:hover){.piastre a:hover img{transform:scale(1.03)}}@media (max-width:760px){.piastre a{grid-template-columns:1fr auto}.piastre h3{grid-column:1/-1}}
+/* misure in scala */
+.misure{width:100%;height:auto}.misure text{font:600 15px var(--font);fill:#fff}.misure .p{fill:none;stroke:#fff;stroke-width:2}.misure .o{fill:var(--acc)}.misure .u{fill:#b3babf}.misure .g{stroke:#5a6368;stroke-width:1.5}
+.misure-r{overflow-x:auto}@media (max-width:760px){.misure{min-width:820px}}
+/* giro della foto: come guardare dentro l'anello */
+.tondo{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
+.fg{width:100%;object-fit:cover}.duo>img.fg{aspect-ratio:4/3}
+.lingue{display:flex}.lingue a{min-width:40px;min-height:44px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:15px;color:var(--tenue)}.lingue a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+html:not([lang=it]) .apre h1{font-size:clamp(44px,7.6vw,132px)}
+@media (max-width:760px){.apre .vid video{object-position:26% 50%}}
