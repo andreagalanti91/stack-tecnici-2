@@ -37,8 +37,8 @@
     };
     r.addEventListener('input', function () { tocco = true; cos = r.value / 100; scrivi(); if (calmo) disegna(0.6); });
     addEventListener('resize', function () { misura(); if (calmo) disegna(0.6); });
-    misura(); scrivi();
-    if (calmo) disegna(0.6); else new IntersectionObserver(function (e) { var p = visto; visto = e[0].isIntersecting; if (visto && (!p || !t0)) requestAnimationFrame(giro); }).observe(tela);
+    misura(); scrivi(); disegna(0.6);
+    if (!calmo) new IntersectionObserver(function (e) { var p = visto; visto = e[0].isIntersecting; if (visto && (!p || !t0)) requestAnimationFrame(giro); }).observe(tela);
   }
 
   /* Che carico hai? */
