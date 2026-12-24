@@ -1,0 +1,71 @@
+"""Castel del Chianti: dati e testi lunghi, coppie (italiano, inglese)."""
+VARIETA = [  # sigla, nome, paese, origine e diffusione, olio
+ ('frantoio', 'Frantoio', 'it', ("Diffusa nell'Italia centrale. In Toscana, insieme al Moraiolo, forma gran parte degli oliveti.", 'Widespread in central Italy. In Tuscany, together with Moraiolo, it makes up most olive groves.'),
+  ('Molto fruttato, con note di mela verde, foglia ed erba. Poco amaro, leggermente piccante.', 'Very fruity, with notes of green apple, leaf and grass. Low bitterness, slightly pungent.')),
+ ('coratina', 'Coratina', 'it', ('Originaria di Corato, molto diffusa in Puglia. Matura tardi.', 'Originally from Corato, very common in Apulia. Ripens late.'),
+  ('Fruttato intenso, amaro leggero e piccante marcato, grazie ai molti polifenoli.', 'Intensely fruity, slightly bitter and markedly pungent, thanks to its high polyphenol content.')),
+ ('moraiolo', 'Moraiolo', 'it', ('Pianta rustica, adatta alla collina. Maturazione medio-precoce.', 'A hardy tree, well suited to hillsides. Ripens fairly early.'),
+  ('Fruttato, con un alto contenuto di polifenoli.', 'Fruity, with a high polyphenol content.')),
+ ('leccino', 'Leccino', 'it', ('Diffusa soprattutto in Toscana e Umbria e scelta per molti nuovi impianti. Matura molto presto.', 'Found mainly in Tuscany and Umbria and chosen for many new groves. Ripens very early.'),
+  ('Con una raccolta anticipata dà oli dagli aromi fruttati ed erbacei.', 'When harvested early it gives oils with fruity, grassy aromas.')),
+ ('arbequina', 'Arbequina', 'es', ('La varietà più rappresentativa della Catalogna.', 'The most representative variety of Catalonia.'),
+  ('Morbido e dolce, con mela, erba appena tagliata e mandorla verde. Amaro e piccante quasi assenti.', 'Soft and sweet, with apple, freshly cut grass and green almond. Hardly any bitterness or pungency.')),
+ ('hojiblanca', 'Hojiblanca', 'es', ('Dominante nelle zone di Malaga e Cordova. Buona per olio e per tavola.', 'Dominant around Malaga and Cordoba. Used for both oil and table olives.'),
+  ('Verde intenso, con mela verde, erba e mandorla. Morbido, con leggere punte amare e piccanti.', 'Deep green, with green apple, grass and almond. Soft, with light bitter and pungent touches.')),
+ ('picual', 'Picual', 'es', ("Tra le varietà più coltivate al mondo. È legata all'Andalusia, in particolare a Jaén, Cordova e Granada.", 'One of the most widely grown varieties in the world, closely tied to Andalusia and above all to Jaén, Cordoba and Granada.'),
+  ('Di grande stabilità e personalità: fico, pomodoro e legno fresco, amaro intenso e piccante chiaro.', 'Very stable and full of character: fig, tomato and fresh wood, intense bitterness and clear pungency.')),
+ ('koroneiki', 'Koroneiki', 'gr', ('La principale varietà greca, coltivata soprattutto a Creta e nel Peloponneso.', 'The main Greek variety, grown mostly in Crete and the Peloponnese.'),
+  ('Molto fruttato e stabile, ricco di acido oleico. Amaro e piccante marcati ma equilibrati.', 'Very fruity and stable, rich in oleic acid. Marked yet balanced bitterness and pungency.')),
+ ('chemlaidesfax', 'Chemlali di Sfax', 'tn', ('La varietà più diffusa in Tunisia. Matura tardi.', 'The most common variety in Tunisia. Ripens late.'),
+  ('Verde scuro, fruttato verde con sentore di pomodoro. Mediamente amaro, leggermente piccante.', 'Dark green, green-fruity with a hint of tomato. Medium bitterness, slightly pungent.')),
+ ('chetoui', 'Chetoui', 'tn', ('La varietà principale nel nord della Tunisia. Matura a dicembre e si raccoglie a gennaio e febbraio.', 'The main variety in northern Tunisia. It ripens in December and is harvested in January and February.'),
+  ("Coltivata soprattutto per l'olio, di buona qualità. Può servire anche per olive nere da tavola.", 'Grown mainly for its good-quality oil. It can also be used for black table olives.')),
+ ('cobrancosa', 'Cobrançosa', 'pt', ('Diffusa nel nord e nel centro del Portogallo. Si presta alla raccolta meccanica.', 'Found in northern and central Portugal. Well suited to mechanical harvesting.'),
+  ('Fruttato intenso, con amaro e piccante decisi.', 'Intensely fruity, with firm bitterness and pungency.')),
+ ('galega', 'Galega', 'pt', ('La varietà tradizionale del Portogallo, presente soprattutto al centro. Matura presto.', "Portugal's traditional variety, found mostly in the centre of the country. Ripens early."),
+  ('Dolce, fruttato leggero con note di mela. Appena amaro e piccante.', 'Sweet and lightly fruity, with notes of apple. Barely bitter or pungent.')),
+]
+PAESI = [('it', ('Italia', 'Italy')), ('es', ('Spagna', 'Spain')), ('gr', ('Grecia', 'Greece')), ('tn', ('Tunisia', 'Tunisia')), ('pt', ('Portogallo', 'Portugal'))]
+
+CATEGORIE = [  # nome, acidita, definizione, sfuso
+ (('Olio extra vergine di oliva', 'Extra virgin olive oil'), '0,8', ('Ottenuto dal frutto con soli processi meccanici. Nessun difetto all’assaggio.', 'Obtained from the fruit by mechanical means only. No defects when tasted.')),
+ (('Olio di oliva vergine', 'Virgin olive oil'), '2,0', ('Stessa lavorazione, con tolleranze più ampie su acidità e assaggio.', 'Same process, with wider tolerances on acidity and taste.')),
+ (('Olio di oliva lampante', 'Lampante olive oil'), None, ('Vergine con acidità superiore al 2% o altri valori fuori limite. Va raffinato.', 'Virgin oil with acidity above 2% or other values outside the limits. It must be refined.')),
+ (('Olio di oliva raffinato', 'Refined olive oil'), '0,3', ('Si ottiene raffinando oli di oliva vergini.', 'Obtained by refining virgin olive oils.')),
+ (('Olio di oliva', 'Olive oil'), '1,0', ('Unione di olio raffinato e olio vergine diverso dal lampante.', 'A blend of refined olive oil and virgin oil other than lampante.')),
+ (('Olio di sansa di oliva greggio', 'Crude olive-pomace oil'), None, ('Si ricava dalla sansa, cioè da quello che resta dell’oliva dopo l’estrazione.', 'Obtained from pomace, which is what remains of the olive after extraction.')),
+ (('Olio di sansa di oliva raffinato', 'Refined olive-pomace oil'), '0,3', ('Si ottiene raffinando l’olio di sansa greggio.', 'Obtained by refining crude olive-pomace oil.')),
+ (('Olio di sansa di oliva', 'Olive-pomace oil'), '1,0', ('Unione di olio di sansa raffinato e olio vergine diverso dal lampante.', 'A blend of refined olive-pomace oil and virgin oil other than lampante.')),
+]
+
+TAPPE = [  # anno, foto, alt, titolo, testo
+ ('1946', 'mario-bici', ('Mario Fusi in bicicletta su una strada di campagna', 'Mario Fusi cycling along a country road'), ('Cinquemila lire e un calesse', 'Five thousand lire and a horse cart'),
+  ("Mario Fusi, nato nel 1922 a Bonazza, vicino a Tavarnelle, comincia con cinquemila lire prestate dallo zio Carlo. Gira le campagne con cavallo e calesse: porta aringhe, pasta e acciughe, torna con olio e grano da rivendere ai commercianti della zona. Con lui lavorano i fratelli Gino e Adriano.",
+   "Mario Fusi, born in 1922 in Bonazza, near Tavarnelle, starts out with five thousand lire borrowed from his uncle Carlo. He travels the countryside by horse and cart, trading herring, pasta and anchovies for olive oil and wheat, which he sells to local merchants. His brothers Gino and Adriano work with him.")),
+ ('1956', 'fratelli', ('Mario Fusi con i fratelli e le sorelle', 'Mario Fusi with his brothers and sisters'), ('La gelata che allarga la mappa', 'The frost that widened the map'),
+  ("Una gelata distrugge gli olivi toscani. Per continuare a servire i clienti i fratelli Fusi cercano olio fuori regione: Puglia, Liguria, lago di Garda. Poi Spagna, Grecia e Tunisia. Imparano a riconoscere gli oli del Mediterraneo e a miscelarli, il mestiere che l'azienda fa ancora oggi.",
+   "A severe frost destroys the olive trees of Tuscany. To keep supplying their customers, the Fusi brothers look for oil elsewhere: Apulia, Liguria, Lake Garda, then Spain, Greece and Tunisia. They learn to recognise the oils of the Mediterranean and to blend them, which is still the company's trade today.")),
+ ('1971', 'oleificio-anni70', ('Tre uomini accanto a un filtro pressa in oleificio', 'Three men beside a filter press at the oil works'), ('Entra Fabrizio', 'Fabrizio joins'),
+  ("Fabrizio, il primogenito di Mario, affianca il padre e gli zii. Conosce il prodotto e le zone di origine, e negli anni porta l'attività sui mercati internazionali.",
+   "Fabrizio, Mario's eldest son, joins his father and uncles. He knows the product and where it comes from, and over the years he takes the business to international markets.")),
+ ('1991', 'ingresso', ('La sede di Castel del Chianti a Tavarnelle', 'The Castel del Chianti head office in Tavarnelle'), ('Nasce Castel del Chianti', 'Castel del Chianti is founded'),
+  ("Con la guida di Mario, Fabrizio fonda Castel del Chianti insieme alle sorelle Gianna e Lucia e al cognato Sestilio. Nel 1996 la famiglia fonda anche Fiorentini Firenze.",
+   "With Mario's guidance, Fabrizio founds Castel del Chianti together with his sisters Gianna and Lucia and his brother-in-law Sestilio. In 1996 the family also founds Fiorentini Firenze.")),
+ ('1996', 'matteo', ('Matteo Fusi sulla scaletta di una nave', "Matteo Fusi on a ship's ladder"), ('La terza generazione', 'The third generation'),
+  ("Matteo, primogenito di Fabrizio, sceglie gli oli con il padre e segue di persona i carichi sulle navi in Spagna, Grecia e Tunisia. Scompare nel 1997. Il suo modo di lavorare è rimasto nell'organizzazione dell'azienda.",
+   "Matteo, Fabrizio's eldest son, selects oils with his father and personally oversees shipments in Spain, Greece and Tunisia. He passes away in 1997. His way of working lives on in how the company is run.")),
+ ('2009', 'silos-corridoio', ('Corridoio tra i silos in acciaio dello stabilimento', 'Aisle between the steel silos at the plant'), ('Tutti i figli in azienda', 'All the children on board'),
+  ("Dal 1997 entrano in azienda Vanna, moglie di Fabrizio, e le figlie Martina e Michela. Nel 2009 arriva Massimo, che lavora accanto al padre.",
+   "From 1997 Fabrizio's wife Vanna and their daughters Martina and Michela join the company. Massimo follows in 2009, working alongside his father.")),
+]
+
+CERT = [  # nome, ente, dal, cosa copre
+ ('FSSC 22000', 'Bureau Veritas', '2016', ('Sicurezza alimentare nella filtrazione e miscelazione di olio di oliva sfuso. Schema riconosciuto dalla Global Food Safety Initiative.', 'Food safety in the filtration and blending of bulk olive oil. A scheme recognised by the Global Food Safety Initiative.'), 'a'),
+ (('Biologico', 'Organic'), 'ICEA', '2004', ('Produzione e confezionamento di prodotti biologici.', 'Production and packaging of organic products.'), 'a'),
+ ('Kosher', 'Orthodox Union', '2000', ('Conformità alle regole alimentari ebraiche.', 'Compliance with Jewish dietary law.'), 'a'),
+ ('ISO 14001:2015', 'Bureau Veritas', '2020', ("Gestione ambientale nella produzione di olio sfuso, dalla frangitura alla filtrazione.", 'Environmental management in bulk oil production, from pressing to filtration.'), 'b'),
+ ('ISO 45001:2018', 'Bureau Veritas', '2020', ('Salute e sicurezza di chi lavora nello stabilimento.', 'Health and safety of the people who work at the plant.'), 'b'),
+ ('AEO', ('Agenzia delle Dogane e dei Monopoli', 'Italian Customs Agency'), '', ('Operatore economico autorizzato: controlli doganali più rapidi.', 'Authorised Economic Operator: faster customs checks.'), 'c'),
+ ('FDA', 'U.S. Food and Drug Administration', '2004', ('Registrazione per esportare negli Stati Uniti.', 'Registration for exports to the United States.'), 'c'),
+ (('Dogana giapponese', 'Japan Customs'), ('Autorità doganale del Giappone', 'Customs authority of Japan'), '2013', ('Riconoscimento per esportare in Giappone.', 'Recognition for exports to Japan.'), 'c'),
+]
