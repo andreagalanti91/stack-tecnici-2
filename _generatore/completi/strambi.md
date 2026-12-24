@@ -2,8 +2,8 @@
 
 `python3 _generatore/completi/strambi.py` scrive 19 pagine in `strambi/`. Stile in `strambi.css`, interazioni in `strambi.js`.
 Claim: "Prima era un pannello.", poi "E prima ancora era qui."
-Hero ferma con filmato. Una sola animazione, a metà home: da un pannello escono undici pezzi e poi una libreria.
-I volti dei pezzi usano un `filter` su `:before`: senza, Chromium perde parti dei pannelli in 3D.
+Revisione del 24/12/2026, chiesta da Andrea: hero a tutto schermo con un solo filmato, tolta l'animazione "dal pannello al mobile". Nel corpo solo testi, foto e filmati.
+Modelli di sezione visti su Land-book (ricerche "materials", "furniture", "wood"): schede per famiglia sopra la foto del materiale, elenco con un solo filmato grande che cambia, immagini sfalsate, carte con foto.
 
 ## Confronto con il sito attuale
 | Sito attuale | Nuovo sito |
@@ -22,7 +22,7 @@ I volti dei pezzi usano un `filter` su `:before`: senza, Chromium perde parti de
 ## Immagini e filmati
 Foto dei prodotti, della sede e della storia, marchi: sito Strambi (foto dei prodotti schiarite).
 Pexels, id: 8097044, 41120459, 41120481, 41120483, 41120467, 8746857, 31631562, 19403230, 7301071, 39954006, 27402080, 6790000, 8447837, 13691891.
-Mixkit, licenza gratuita, id: 39682, 39696, 50847. La venatura di rovere dell'animazione è generata da noi.
+Mixkit, licenza gratuita, id: 39682, 39696, 50847.
 I film dell'azienda restano su YouTube e si caricano solo al clic.
 
 ## Da confermare con l'azienda
