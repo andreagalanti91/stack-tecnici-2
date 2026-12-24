@@ -38,7 +38,7 @@ Il JSON e i disegni vengono dal catalogo PDF 09/2025 con `baldassari_tab.py`, `b
 Foto e film: Baldassari Cavi. Repertorio Mixkit, licenza gratuita, id: 23830, 23046, 35954, 46623, 23695, 24027, 25181, 47669, 8175, 23491.
 
 ## Da confermare con l'azienda
-- Refuso del catalogo, pagina 40: FG16OR16 2x50 riporta una resistenza di 175 ohm/km. Sul sito c'è 0,386, come in tutte le altre formazioni da 50 mm².
+- Refuso del catalogo, pagina 39 (foglio 41 del PDF): FG16OR16 2x50 riporta una resistenza di 175 ohm/km. Sul sito c'è 0,386, come in tutte le altre formazioni da 50 mm².
 - Sicurezza sul lavoro: il sito attuale cita OHSAS 18001, sostituita dalla ISO 45001.
 - Marchi ancora validi, in particolare EAC (Russia).
 - Ordine delle fasi di produzione, film originale, logo vettoriale.
