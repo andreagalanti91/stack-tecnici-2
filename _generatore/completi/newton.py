@@ -1,5 +1,5 @@
 """Sito completo di Newton Trasformatori. Uso: python3 _generatore/completi/newton.py (dalla radice del repository).
-Una sola animazione, in home, che spiega come lavora un trasformatore. Fonti e dati da confermare: newton-trasformatori.md."""
+Nessuna animazione disegnata: solo filmati, foto e testi. Fonti e dati da confermare: newton-trasformatori.md."""
 import html, json, os, re, shutil
 from newton_dati import *
 
@@ -20,8 +20,12 @@ def testata(r, qui):
     link = ''.join(f'<a href="{r}{u}"{" aria-current=page" if u == qui else ""}>{t}</a>' for u, t in DIRETTI)
     tutto = ''.join(f'<div><h2>{t}</h2>' + ''.join(f'<a href="{r}{u}">{n}</a>' for u, n in v) + '</div>' for t, v in MENU)
     return (f'<div class="testa"><a href="{r}index.html"><img src="{r}media/logo.webp" width="290" height="74" alt="Newton Trasformatori, pagina iniziale"></a>'
-            f'<nav aria-label="Principale">{link}</nav><button class="apri" aria-expanded="false" aria-controls="tutto">Menu</button></div>',
+            f'<nav aria-label="Principale">{link}</nav><a class="off-t" href="{r}contatti.html#offerta">Richiedi un’offerta</a><a class="tel-t" href="tel:+390577979681">Chiama</a><button class="apri" aria-expanded="false" aria-controls="tutto">Menu</button></div>',
             f'<nav class="tutto" id="tutto" aria-label="Tutte le pagine" hidden><div class="g">{tutto}</div><div class="lingue"><a href="{SITO}en/">English</a><a href="https://www.facebook.com/newtontrasformatori/">Facebook</a><a href="https://www.instagram.com/newtontrasformatori/">Instagram</a><a href="https://www.youtube.com/channel/UCRGyrp1yVo-pYDU_Gk0n0Cw">YouTube</a></div></nav>')
+
+
+PADRE = {'trasformatori-olio.html': ('trasformatori.html', 'Trasformatori'), 'trasformatori-resina.html': ('trasformatori.html', 'Trasformatori'), 'trasformatori-speciali.html': ('trasformatori.html', 'Trasformatori'),
+         'produzione.html': ('azienda.html', 'Azienda'), 'sociale.html': ('azienda.html', 'Azienda'), 'certificazioni.html': ('azienda.html', 'Azienda'), 'documenti.html': ('trasformatori.html', 'Trasformatori'), 'articolo': ('news.html', 'News')}
 
 
 def piede(r):
@@ -54,7 +58,9 @@ def apertura(r, qui, h1, testo='', m=None, alt='', extra='', piena=False):
     t, tutto = testata(r, qui)
     p = f'<p>{testo}</p>' if testo else ''
     sotto = f'<div class="giu">{p}<div class="azioni">{extra}</div></div>' if piena else p + (f'<div class="azioni">{extra}</div>' if extra else '')
-    return f'<header class="{"apre" if m else "semplice"}{" piena" if piena else ""}">{media(r, m, alt, False) if m else ""}{t}<div class="sopra"><h1>{h1}</h1>{sotto}</div></header>{tutto}'
+    if qui in PADRE: h1_ = f'<nav class="su" aria-label="Percorso"><a href="{r}index.html">Home</a><a href="{r}{PADRE[qui][0]}">{PADRE[qui][1]}</a></nav><h1>{h1}</h1>'
+    else: h1_ = f'<h1>{h1}</h1>'
+    return f'<header class="{"apre" if m else "semplice"}{" piena" if piena else ""}">{media(r, m, alt, False) if m else ""}{t}<div class="sopra">{h1_}{sotto}</div></header>{tutto}'
 
 
 def fig(r, m, alt, did='', cl=''):
@@ -89,6 +95,14 @@ def tabella(titolo, righe_, olio=False):
 
 
 def chiama(r, testo, link, dove): return f'<section class="qui"><p>{testo}</p><a href="{r}{dove}">{link}</a></section>'
+
+
+def finale(r, m, alt, titolo, testo, link, dove):
+    return f'<section class="finale">{media(r, m, alt)}<div><h2>{titolo}</h2><p>{testo}</p><div class="azioni"><a class="bt" href="{r}{dove}">{link}</a></div></div></section>'
+
+
+def schede(qui):
+    return '<nav class="schede" aria-label="Tipi di trasformatore">' + ''.join(f'<a href="{u}"{" aria-current=page" if u == qui else ""}>{t}</a>' for u, t in (('trasformatori.html', 'Trova la macchina'), ('trasformatori-olio.html', 'In olio'), ('trasformatori-resina.html', 'In resina'), ('trasformatori-speciali.html', 'Speciali'))) + '</nav>'
 
 
 PAGINE = []
@@ -132,14 +146,6 @@ def notizie(r, quante=None):
         + f'<small>{d}</small><h3>{t}</h3></a>' for s, d, t, m, alt, _ in NEWS[:quante]) + '</div>'
 
 
-TRAFO = '''<svg id="trafo" viewBox="0 0 1200 560" role="img" aria-label="Disegno di un trasformatore">
-<path d="M335 40H865V520H335ZM445 140V420H755V140Z" fill="#0a2338" fill-rule="evenodd"/>
-
-<rect id="flusso" x="390" y="90" width="420" height="380" rx="26" fill="none" stroke="#ff8d00" stroke-width="11" stroke-linecap="round" stroke-dasharray="34 46"/>
-<g id="spire-a" fill="none" stroke="#c4571c" stroke-linecap="round"/><g id="spire-b" fill="none" stroke="#c4571c" stroke-linecap="round"/>
-<path id="onda-a" fill="none" stroke="#ff8d00" stroke-width="11" stroke-linecap="round"/><path id="onda-b" fill="none" stroke="#ff8d00" stroke-width="11" stroke-linecap="round"/>
-<g fill="#0a2338" font-weight="680" font-size="54" style="font-stretch:112%;letter-spacing:-.03em"><text id="v-a" x="0" y="130"></text><text id="v-b" x="1200" y="130" text-anchor="end"></text></g>
-<g fill="#4a6071" font-size="36"><text id="n-a" x="0" y="452"></text><text id="n-b" x="1200" y="452" text-anchor="end"></text></g></svg>'''
 
 
 # ------------------------------------------------------------------ home
@@ -153,11 +159,9 @@ def home():
 <div class="volt b">{video(r, 'toscana', 'Case e uliveti della campagna toscana dall’alto')}<div><h2 class="n">20.000<small>V</small></h2><p>Così attraversa quartieri, campagne e zone industriali.</p></div></div>
 <div class="qui"><p>Secondo salto. In cabina, un trasformatore in olio o in resina scende a 400 volt.</p><a href="trasformatori-olio.html">Trasformatori di distribuzione</a></div>
 <div class="volt c">{video(r, 'lettura', 'Un padre legge un libro al figlio sul letto')}<div><h2 class="n">230<small>V</small></h2><p>E adesso serve a qualcosa. A leggere un’altra pagina, per esempio.</p></div></div></section>'''
-    c += f'''<section class="sez dentro"><div class="capo"><h2>Dentro non si muove niente. Eppure la tensione cambia.</h2><p class="grande">Due avvolgimenti e un nucleo di ferro. I due circuiti non si toccano: l’energia passa attraverso il campo magnetico.</p></div>
-<div class="scelta" role="group" aria-label="Scegli il salto di tensione"><button data-caso="0" aria-pressed="true">In sottostazione</button><button data-caso="1" aria-pressed="false">Nella cabina di quartiere</button></div>
-{TRAFO}
-<div class="passi"><div><h3>La corrente entra</h3><p>Percorre il primo avvolgimento e magnetizza il ferro del nucleo.</p></div><div><h3>Il campo si inverte</h3><p>Cambia verso cento volte al secondo. Nel disegno lo abbiamo rallentato.</p></div><div><h3>Nasce una nuova corrente</h3><p>Il campo la genera nel secondo avvolgimento. Meno spire, meno tensione.</p></div></div>
-<p style="margin-top:28px;color:var(--tenue)">Disegno semplificato: le spire vere sono molte di più, il rapporto tra le due parti è quello indicato.</p></section>'''
+    c += f'''<section class="dentro"><div class="capo sez"><h2>Dentro non si muove niente. Eppure la tensione cambia.</h2><p class="grande">Due avvolgimenti attorno a un nucleo di ferro. I due circuiti non si toccano: l’energia passa attraverso il campo magnetico.</p></div>
+<div class="larga">{img(r, 'autoclave', 'Tre parti attive di trasformatore dentro l’autoclave illuminata', True, '100vw')}</div>
+<div class="passi sez"><div><h3>La corrente entra</h3><p>Percorre il primo avvolgimento e magnetizza il ferro del nucleo.</p></div><div><h3>Il campo si inverte</h3><p>Cambia verso cento volte al secondo, senza un ingranaggio e senza un pezzo in movimento.</p></div><div><h3>Nasce una nuova corrente</h3><p>Il campo la genera nel secondo avvolgimento. Meno spire, meno tensione.</p></div></div></section>'''
     c += f'''<section class="sez cielo"><div class="capo"><h2>Tre famiglie, tutte costruite qui.</h2><p class="grande">Dalla cabina di un condominio alla sottostazione. Scegli la potenza e guarda <a class="link" href="trasformatori.html">misure, peso e perdite</a>.</p></div>
 <div class="tipi"><a href="trasformatori-olio.html">{img(r, 'olio-fila', 'Trasformatori in olio in fila nello stabilimento')}<div><h2>In olio</h2><p>Per le reti di distribuzione e gli impianti all’aperto. Di serie da 50 a 3.150 kVA.</p></div></a>
 <a href="trasformatori-resina.html">{img(r, 'resina-tre', 'Trasformatori in resina con le bobine rosse')}<div><h2>In resina</h2><p>Per ospedali, metropolitane, edifici. Di serie da 100 a 3.150 kVA.</p></div></a>
@@ -168,16 +172,17 @@ def home():
         c += f'<li style="--k:{i / (len(POTENZE) - 1):.3f}"><a href="{u}"><span class="n">{n}</span><span><b>{t}</b>{d}</span></a></li>'
     c += f'''</ol></section><section class="larga">{video(r, 'sole', 'Il sole basso sull’orizzonte')}</section>'''
     c += f'''<section class="sez"><div class="capo"><h2>Il lamierino entra. Il trasformatore esce collaudato.</h2><p class="grande">Nucleo, avvolgimenti, cassa, montaggio e prove: il ciclo si svolge quasi tutto nello stabilimento di Poggibonsi.</p></div>
-<div class="fab">{fig(r, 'nucleo', 'La linea che taglia e avvolge il lamierino magnetico', '<b>Il ferro</b>Il lamierino magnetico diventa nucleo.')}{fig(r, 'v:scintille', 'Un saldatore al lavoro', '<b>La cassa</b>La saldiamo nella nostra carpenteria.')}{fig(r, 'avvolgitrice', 'La macchina avvolgitrice con le bobine appena finite', '<b>Il rame e l’alluminio</b>Spira dopo spira, sull’avvolgitrice.')}{fig(r, 'autoclave', 'Tre parti attive dentro l’autoclave illuminata', '<b>L’autoclave</b>Qui l’isolamento perde l’ultima traccia di umidità.')}</div>
+<div class="fab">{fig(r, 'nucleo', 'La linea che taglia e avvolge il lamierino magnetico', '<b>Il ferro</b>Il lamierino magnetico diventa nucleo.')}{fig(r, 'v:scintille', 'Un saldatore al lavoro', '<b>La cassa</b>La saldiamo nella nostra carpenteria.')}{fig(r, 'avvolgitrice', 'La macchina avvolgitrice con le bobine appena finite', '<b>Il rame e l’alluminio</b>Spira dopo spira, sull’avvolgitrice.')}{fig(r, 'officina', 'La linea di montaggio in officina', '<b>Il montaggio</b>Nucleo e avvolgimenti diventano una macchina sola.')}</div>
 <dl class="numeri"><div><dt>trasformatori all’anno, circa</dt><dd class="n">4.500</dd></div><div><dt>metri quadri di superficie</dt><dd class="n">18.000</dd></div><div><dt>persone, circa</dt><dd class="n">120</dd></div><div><dt>anno di fondazione</dt><dd class="n">1982</dd></div></dl><p style="margin-top:36px"><a class="link" href="produzione.html">Segui un trasformatore in fabbrica</a></p></section>'''
     c += fianco(r, 'v:bess', 'Un impianto di accumulo a batterie ripreso dal drone', 'Il sole di mezzogiorno, alle nove di sera.', testi('Un impianto di accumulo da circa 100 MWh tiene da parte l’energia rinnovabile e la restituisce quando serve.', 'Tra le batterie e la rete ci sono 13 trasformatori Newton in resina, per oltre 60 MVA.', '<a class="link" href="applicazioni.html#rinnovabili">Rinnovabili e accumulo</a>'), True, 'scuro')
     c += f'''<section class="sez cielo"><div class="due"><div><h2>Contiamo anche la CO₂.</h2><div class="testo">{testi('Abbiamo misurato l’impronta del nostro 400 kVA in olio, dalla materia prima al cancello della fabbrica. La dichiarazione ambientale è convalidata da SGS e registrata da EPDItaly.', 'Il prossimo obiettivo è la serie Super Green.', '<a class="link" href="sostenibilita.html">Come lo misuriamo</a>')}</div></div>{CO2}</div></section>'''
     c += '<section class="sez"><div class="capo"><h2>Chi ha scelto Newton</h2><p class="grande">Distributori di energia, ferrovie, cantieri navali, acciaierie.</p></div><div class="clienti">' + ''.join(f'<div><h3>{k}</h3><p>{v}</p></div>' for k, v in CLIENTI.items()) + '</div></section>'
     c += f'<section class="sez cielo"><div class="capo"><h2>Ultime notizie</h2><p><a class="link" href="news.html">Tutte le news</a></p></div>{notizie(r, 3)}</section>'
+    c += finale(r, 'v:lampada', 'Una lampada si accende in salotto', 'Che cosa dobbiamo accendere?', 'Una cabina, un impianto, una fabbrica intera. Partiamo da tensione e potenza.', 'Richiedi un’offerta', 'contatti.html#offerta')
     pagina('index.html', 'Newton Trasformatori | Trasformatori elettrici, Poggibonsi', 'Newton Trasformatori progetta e costruisce a Poggibonsi trasformatori in olio, in resina e speciali, fino a 132.000 volt.', c)
 
 
-CO2 = '<div class="co2"><div><span class="n">7.214 kg</span><i style="--w:100%"></i>CO₂ equivalente del trasformatore ECO OL da 400 kVA, dalla materia prima al cancello</div><div><span class="n">meno di 4.125 kg</span><i style="--w:57.2%"></i>L’obiettivo per il 400 kVA Super Green</div></div>'
+CO2 = '<div class="co2"><div><span class="n">7.214 kg</span>CO₂ equivalente del trasformatore ECO OL da 400 kVA, dalla materia prima al cancello</div><div><span class="n">meno di 4.125 kg</span>L’obiettivo per il 400 kVA Super Green</div></div>'
 
 
 # ------------------------------------------------------------------ prodotti
@@ -186,6 +191,7 @@ def prodotti():
     dati = {'olio': {'n': 'In olio', 'r': [x[:7] + x[8:] for x in OLIO if not (x[0] == '630' and x[1] == '4')]}, 'resina24': {'n': 'In resina', 'r': RESINA24}}
     persona = '<svg viewBox="0 0 60 175" aria-hidden="true"><g fill="#8fa3b1"><circle cx="30" cy="13" r="12"/><path d="M14 30h32q8 0 8 9v50h-9V48h-2v127H32v-72h-4v72H17V48h-2v41H6V39q0-9 8-9z"/></g></svg>'
     c = apertura(r, 'trasformatori.html', 'Trova la macchina.', 'Scegli il tipo e la potenza: vedi quanto è grande accanto a una persona, quanto pesa e quanta energia perde.')
+    c += schede('trasformatori.html')
     c += f'''<section class="sez" id="misura" style="padding-top:clamp(40px,5vw,80px)"><div class="misura"><div class="palco">{persona}<img src="media/vista-olio.webp" alt=""><span>Persona di 175 cm</span></div>
 <div class="comandi"><div class="scelta" role="group" aria-label="Tipo di trasformatore"><button data-serie="olio" aria-pressed="true">In olio, 24 kV</button><button data-serie="resina24" aria-pressed="false">In resina, 24 kV</button></div>
 <div><output class="n" for="kva">400 kVA</output><label for="kva" style="margin:14px 0 0">Potenza</label><input id="kva" type="range" min="0" max="15" value="6"></div>
@@ -197,24 +203,27 @@ def prodotti():
 <section class="sez"><div class="tipi"><a href="trasformatori-olio.html">{img(r, 'olio-verde', 'Trasformatori in olio verdi')}<div><h2>In olio</h2><p>Tabelle, norme e accessori.</p></div></a><a href="trasformatori-resina.html">{img(r, 'resina-due', 'Trasformatori in resina')}<div><h2>In resina</h2><p>17,5 e 24 kV, doppia tensione primaria.</p></div></a><a href="trasformatori-speciali.html">{img(r, 'speciale-14', 'Parte attiva di un trasformatore speciale')}<div><h2>Speciali</h2><p>Formatori di neutro, forni, raddrizzatori.</p></div></a></div></section>'''
     pagina('trasformatori.html', 'Trasformatori: misure, pesi e perdite | Newton Trasformatori', 'Scegli tipo e potenza e guarda dimensioni, peso e perdite dei trasformatori Newton in olio e in resina.', c)
 
-    offerta = lambda t: chiama(r, 'Hai già potenza, tensioni e quantità? Bastano per un’offerta.', 'Richiedi un’offerta', f'contatti.html?tipo={t}#offerta')
+    offerta = lambda t, m, alt: finale(r, m, alt, 'Potenza, tensioni, quantità.', 'Bastano questi tre dati per cominciare.', 'Richiedi un’offerta', f'contatti.html?tipo={t}#offerta')
     c = apertura(r, 'trasformatori-olio.html', 'In olio. Per stare fuori, tutti i giorni.', 'Trasformatori trifase per la distribuzione, con raffreddamento naturale. Di serie da 50 a 3.150 kVA, su richiesta fino a 132 kV.', 'olio-testa', 'Isolatori e coperchi di trasformatori in olio in fila', '<a class="bt" href="contatti.html?tipo=In olio#offerta">Richiedi un’offerta</a><a class="bt v" href="#tabella">Vai alla tabella</a>')
+    c += schede('trasformatori-olio.html')
     c += f'''<section class="sez"><div class="due"><div><h2>L’olio isola e porta via il calore.</h2><div class="testo">{testi('Nucleo e avvolgimenti sono immersi nell’olio, dentro una cassa d’acciaio. L’olio si scalda, sale lungo le alette, si raffredda e torna giù. Nessuna pompa, nessun ventilatore.', 'Li costruiamo ermetici o con conservatore, il serbatoio cilindrico che assorbe le variazioni di volume dell’olio.')}</div></div><div>{righe([('Tensione primaria', 'Fino a 22,8 kV nella serie, con regolazione ±2 x 2,5%'), ('Tensione secondaria', '420 V tra le fasi, con neutro'), ('Gruppo', 'Dyn 11, 5, 7 o 1'), ('Frequenza', '50 Hz'), ('Norme', 'CEI EN 60076-1:2015, CEI EN 50588-1:2018'), ('Ecodesign', 'A0-10AK, Regolamento UE 1783/2019')])}</div></div></section>
 <section class="fab sez cielo">{fig(r, 'olio-gru', 'Un trasformatore in olio sollevato dalla gru', '<b>Montaggio</b>La parte attiva è già nella cassa.')}{fig(r, 'olio-conservatore', 'Trasformatori con conservatore d’olio', '<b>Con conservatore</b>Il cilindro in alto compensa il volume dell’olio.')}</section>
 <section class="sez" id="tabella">{tabella('Serie 24 kV, perdite ridotte A0-10AK', OLIO, True)}<p style="margin-top:24px;color:var(--tenue)">Perdite a carico riferite a 75 °C. Il 630 kVA è disponibile con tensione di corto circuito del 4% o del 6%.</p></section>
 <section class="sez scuro"><div class="due"><div><h2>Accessori</h2><p class="grande">Di serie su tutte le macchine, tranne quelli segnati per i modelli con conservatore.</p></div>{punti(['Golfari di sollevamento', 'Isolatori in porcellana, media e bassa tensione', 'Pozzetto per il termometro', 'Piastra di messa a terra in acciaio inox', 'Valvola di scarico rapido', 'Commutatore esterno, da manovrare a macchina spenta', 'Olio di primo riempimento', 'Predisposizione per relè Buchholz, RIS, DGPT2 o DMCR', 'Carrello con ruote orientabili a 90°', 'Con conservatore: essiccatore d’aria, scarico, indicatore di livello'])}</div></section>
-<section class="sez"><div class="due"><h2>Schede tecniche</h2>{doc([('Caratteristiche generali', '2023/01/01-Caratteristiche-Trasformatori-Olio-ED2022-R1.pdf'), ('Serie A0-10AK', '2023/01/03-Olio-A0-10AK-ED2022-R3.pdf'), ('Accessori', '2023/01/04-Accessori-Olio-ED2022-R1.pdf')])}</div></section>{offerta('In olio')}'''
+<section class="sez"><div class="due"><h2>Schede tecniche</h2>{doc([('Caratteristiche generali', '2023/01/01-Caratteristiche-Trasformatori-Olio-ED2022-R1.pdf'), ('Serie A0-10AK', '2023/01/03-Olio-A0-10AK-ED2022-R3.pdf'), ('Accessori', '2023/01/04-Accessori-Olio-ED2022-R1.pdf')])}</div></section>{offerta('In olio', 'v:pali', 'Tralicci al tramonto')}'''
     pagina('trasformatori-olio.html', 'Trasformatori in olio da 50 a 3.150 kVA | Newton Trasformatori', 'Trasformatori trifase in olio da 50 a 3.150 kVA: tabella con perdite, dimensioni e pesi, accessori e schede tecniche.', c)
 
     c = apertura(r, 'trasformatori-resina.html', 'In resina. Per stare vicino alle persone.', 'Trasformatori a secco con avvolgimenti inglobati in resina epossidica. Di serie da 100 a 3.150 kVA.')
+    c += schede('trasformatori-resina.html')
     c += f'''<section class="ritratti griglia">{img(r, 'resina-rossa', 'Trasformatore in resina con bobine rosse')}{img(r, 'resina-alta', 'Trasformatore in resina pronto per il collaudo')}{img(r, 'resina-colonna', 'Colonne di avvolgimenti in resina')}</section>
 <section class="sez"><div class="due"><div><h2>Niente olio, niente vasca di raccolta.</h2><div class="testo">{testi('L’isolamento è solido: gli avvolgimenti sono colati in resina. Non ci sono liquidi da controllare o da raccogliere, e la macchina può stare dentro l’edificio che alimenta.', 'È la scelta per ospedali, metropolitane, centri commerciali, navi e impianti fotovoltaici.')}</div></div><div>{righe([('Classe di isolamento', '17,5 o 24 kV, anche con doppia tensione primaria'), ('Tensione secondaria', '420 V con neutro'), ('Per il fotovoltaico', 'Doppio secondario, da 250 a 1.000 V'), ('Controllo termico', 'Tre sonde PT100 negli avvolgimenti'), ('Norme', 'CEI EN 60076-11:2019, CEI EN 50588-1:2018'), ('Ecodesign', 'A0-10AK, Regolamento UE 1783/2019')])}</div></div></section>
 <section class="sez cielo" id="tabella">{tabella('Serie 24 kV', RESINA24)}<div style="height:64px"></div>{tabella('Serie 17,5 kV', RESINA17)}<div style="height:64px"></div>{tabella('Serie 24 kV con doppia tensione primaria', RESINADTP)}<p style="margin-top:24px;color:var(--tenue)">Perdite a carico riferite a 120 °C.</p></section>
 <section class="sez"><div class="due"><div><h2>Accessori</h2><p class="grande">Su richiesta forniamo anche il box di protezione.</p></div>{punti(['Golfari di sollevamento', 'Tre sonde PT100, con cassetta per la centralina', 'Barre di collegamento in media tensione', 'Morsettiera di regolazione ±2 x 2,5%', 'Piastre di bassa tensione', 'Piastra di messa a terra in acciaio inox', 'Carrello con ruote orientabili'])}</div></section>
-<section class="sez cielo"><div class="due"><h2>Schede tecniche</h2>{doc([('Caratteristiche generali', '2023/01/05-Caratteristiche-Trasformatori-Resina-ED2022-R1.pdf'), ('Serie A0-10AK, 17,5 kV', '2023/01/07-Resina-A0-10AK-17-ED2022-R3.pdf'), ('Serie A0-10AK, 24 kV', '2023/01/08-Resina-A0-10AK-ED2022-R3.pdf'), ('Accessori', '2023/01/08-Accessori-Resina-ED2022-R1.pdf'), ('Box di protezione', '2023/01/2022-Box-R1.pdf')])}</div></section>{offerta('In resina')}'''
+<section class="sez cielo"><div class="due"><h2>Schede tecniche</h2>{doc([('Caratteristiche generali', '2023/01/05-Caratteristiche-Trasformatori-Resina-ED2022-R1.pdf'), ('Serie A0-10AK, 17,5 kV', '2023/01/07-Resina-A0-10AK-17-ED2022-R3.pdf'), ('Serie A0-10AK, 24 kV', '2023/01/08-Resina-A0-10AK-ED2022-R3.pdf'), ('Accessori', '2023/01/08-Accessori-Resina-ED2022-R1.pdf'), ('Box di protezione', '2023/01/2022-Box-R1.pdf')])}</div></section>{offerta('In resina', 'v:citta', 'Una città di notte')}'''
     pagina('trasformatori-resina.html', 'Trasformatori in resina da 100 a 3.150 kVA | Newton Trasformatori', 'Trasformatori a secco in resina da 100 a 3.150 kVA, 17,5 e 24 kV: tabelle con perdite, dimensioni e pesi.', c)
 
     c = apertura(r, 'trasformatori-speciali.html', 'A catalogo non c’è? Lo progettiamo.', 'Trasformatori di potenza e macchine speciali da 1,1 a 132 kV, a 50 o 60 Hz.', 'potenza-fila', 'Trasformatori di potenza in fila nello stabilimento', '<a class="bt" href="contatti.html?tipo=Speciale#offerta">Parlane con noi</a>')
+    c += schede('trasformatori-speciali.html')
     c += f'''<section class="sez"><div class="capo"><h2>Sette problemi che risolviamo da anni.</h2><p class="grande">Trifase, monofase o autotrasformatori. In olio o a secco.</p></div>{righe([
         ('Formatori di neutro', 'Creano il punto di neutro nelle reti che non ce l’hanno. Fino a 125 kV e 1.000 A verso terra, secondo IEC 60076-6.'),
         ('Per raddrizzatori e cicloconvertitori', 'Fino a 125 kV e 25.000 A, con 3, 6, 12 o 24 fasi. In olio o a secco. Alimentano trazione elettrica e azionamenti.'),
@@ -226,7 +235,7 @@ def prodotti():
     c += fianco(r, 'speciale-01', 'Un trasformatore speciale in carpenteria', 'Si parte dal tuo impianto.', testi('Tensioni, correnti, cicli di carico, spazio a disposizione, temperatura del luogo. Il nostro ufficio tecnico calcola la macchina su questi dati e la segue fino al collaudo.', 'Per le prove speciali ci appoggiamo ai laboratori CESI, KEMA ed Elektra.'), cl='cielo')
     c += f'''<section class="sez"><div class="griglia">{img(r, 'speciale-10', 'Parte attiva di un trasformatore speciale')}{img(r, 'speciale-22', 'Isolatori di un trasformatore speciale')}{img(r, 'speciale-04', 'Cassa di un trasformatore di potenza')}</div></section>'''
     c += fianco(r, 'v:sole', 'Il sole sull’orizzonte', '85 MVA per tenere fermo un pezzo di sole.', testi('Per il tokamak COMPASS-U di Praga abbiamo preso in ordine quattro trasformatori a secco, due da 85 e due da 53 MVA. I più grandi danno tutto in sette secondi, poi riposano per venticinque minuti.', '<a class="link" href="progetti.html#praga">Il progetto</a>'), True, 'scuro')
-    c += f'''<section class="sez"><div class="due"><h2>Scheda tecnica</h2>{doc([('Componenti speciali', '2023/01/Componenti-Speciali.pdf')])}</div></section>{offerta('Speciale')}'''
+    c += f'''<section class="sez"><div class="due"><h2>Scheda tecnica</h2>{doc([('Componenti speciali', '2023/01/Componenti-Speciali.pdf')])}</div></section>{offerta('Speciale', 'potenza-fila2', 'Trasformatori di potenza nello stabilimento')}'''
     pagina('trasformatori-speciali.html', 'Trasformatori speciali e di potenza fino a 132 kV | Newton Trasformatori', 'Formatori di neutro, trasformatori per forni, raddrizzatori e prove di isolamento, reattori: progettati su richiesta fino a 132 kV.', c)
 
 
@@ -242,9 +251,10 @@ def lavori():
         ('montagna', 'v:neve', 'Una pista da sci tra i boschi innevati', 'Montagna e neve', ('Cannoni e seggiovie si accendono tutti insieme, a quote dove il freddo mette alla prova ogni componente.', 'A Cortina ne lavorano cinque, da 1.250 a 1.600 kVA.'), 'In olio, in resina'),
         ('servizi', 'resina-operaio', 'Un tecnico tra due trasformatori in resina', 'Acqua, ospedali, servizi', ('Quando l’impianto non può fermarsi: l’acqua di Roma dal lago di Bracciano, le celle frigo dei vaccini a Pratica di Mare, il calore della centrale di Mirafiori Nord.',), 'In resina'),
     ]
+    c += '<nav class="schede" aria-label="Settori">' + ''.join(f'<a href="#{x[0]}">{x[3]}</a>' for x in A) + '</nav>'
     for i, (id_, m, alt, t, p, tipo) in enumerate(A):
         c += fianco(r, m, alt, t, testi(*p, f'<b>{tipo}</b>'), i % 2 == 1, 'cielo' if i % 2 else '', id_)
-    c += chiama(r, 'Il tuo caso non è in questa pagina? Raccontacelo.', 'Scrivi all’ufficio tecnico', 'contatti.html#offerta')
+    c += finale(r, 'v:scintille', 'Un saldatore al lavoro', 'Il tuo caso non c’è?', 'Raccontacelo: le macchine speciali nascono così.', 'Scrivi all’ufficio tecnico', 'contatti.html#offerta')
     pagina('applicazioni.html', 'Applicazioni: reti, ferrovie, rinnovabili, industria | Newton Trasformatori', 'Dove lavorano i trasformatori Newton: reti elettriche, ferrovie, fotovoltaico e accumulo, forni, impianti da sci, acquedotti.', c)
 
     c = apertura(r, 'progetti.html', 'Partono da Poggibonsi.', 'Dieci lavori, da Cortina al Medio Oriente.', 'potenza-camion', 'Un trasformatore di potenza imballato su un camion davanti allo stabilimento')
@@ -261,9 +271,13 @@ def lavori():
         ('milano', 'v:citta', 'Una città di notte', '1.300 kVA', 'Il tram 15 di Milano', ('Due trasformatori da trazione per il prolungamento della linea verso Rozzano, nel 2018.',)),
     ]
     P[8] = P[8][:4] + ('Ottantadue macchine per la Svezia',) + P[8][5:]
-    for i, (id_, m, alt, n, t, p) in enumerate(P):
-        c += fianco(r, m, alt, t, testi(*p), i % 2 == 1, 'progetto' + (' cielo' if i % 2 else ''), id_, n)
+    id_, m, alt, n, t, p = P[0]
+    c += f'<section class="volt b" id="{id_}">{media(r, m, alt)}<div><span class="n">{n}</span><h2>{t}</h2><div class="testo">{testi(*p)}</div></div></section><section class="sez"><div class="fab lavori">'
+    for id_, m, alt, n, t, p in P[1:]:
+        c += f'<article id="{id_}">{media(r, m, alt)}<span class="n">{n}</span><h2>{t}</h2>{testi(*p)}</article>'
+    c += '</div></section>'
     c += '<section class="sez" id="clienti"><div class="capo"><h2>I clienti</h2><p class="grande">Alcune delle aziende che hanno installato trasformatori Newton.</p></div><div class="clienti">' + ''.join(f'<div><h3>{k}</h3><p>{v}</p></div>' for k, v in CLIENTI.items()) + '</div><p style="margin-top:40px;color:var(--tenue)">I filmati di paesaggi, treni e città sono immagini di repertorio.</p></section>'
+    c += finale(r, 'potenza-camion', 'Un trasformatore di potenza sul camion', 'Il prossimo dove va?', 'Dicci dove deve lavorare e quanta potenza serve.', 'Richiedi un’offerta', 'contatti.html#offerta')
     pagina('progetti.html', 'Progetti e clienti | Newton Trasformatori', 'Dai tram di Milano alla fusione nucleare di Praga: i lavori e i clienti di Newton Trasformatori.', c)
 
 
@@ -331,7 +345,7 @@ def servizio():
         n = NEWS[(i + 1) % len(NEWS)]
         ritratto = s == 'bruxelles'
         corpo = f'<p style="color:var(--tenue)">{d}</p>' + testi(*p)
-        c = apertura(q, 'news.html', t, '', None if ritratto else m, alt)
+        c = apertura(q, 'articolo', t, '', None if ritratto else m, alt)
         if ritratto: c += f'<section class="sez"><div class="due"><div class="testo grande">{corpo}</div><div class="griglia ritratti" style="grid-template-columns:1fr 1fr">{img(q, "bruxelles", alt)}{img(q, "bruxelles-newton", "Newton Trasformatori all’evento di Bruxelles")}</div></div></section>'
         else: c += f'<section class="sez"><div class="testo grande">{corpo}</div></section>'
         if s == 'nucleo-67-mva': c += f'<section class="griglia">{img(q, "nucleo-sospeso", "Il nucleo sollevato dal carroponte")}{img(q, "nucleo-parte", "Il nucleo in partenza sul rimorchio")}{img(q, "nucleo-camion", "Il nucleo legato sul rimorchio")}</section>'

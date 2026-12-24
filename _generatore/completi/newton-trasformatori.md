@@ -3,7 +3,8 @@
 Sito attuale: https://www.newtontrasformatori.it/ . Letto e verificato il 24 dicembre 2026.
 Generatore: `newton.py` (pagine), `newton_dati.py` (tabelle, news, clienti), `newton.css`, `newton.js`, `newton_immagini.py` (foto).
 Claim: «Da 132.000 volt alla tua lampadina.» Nasce dalle parole del fondatore nell'Osservatorio sul Merito (Corriere, 20 giugno 2025).
-Una sola animazione, in home: come lavora un trasformatore. Sui dispositivi vecchi resta il disegno fermo.
+Nessuna animazione disegnata (richiesta di Andrea, 24 dicembre 2026): solo filmati, foto e testi. Il misuratore resta come strumento.
+Pattern presi da Land-book (Kindle Energy, Oryxon, ZettaJoule): barra sempre raggiungibile, frase grande e poi immagine piena, chiusura con filmato e pulsante.
 
 ## Confronto con il sito attuale
 
