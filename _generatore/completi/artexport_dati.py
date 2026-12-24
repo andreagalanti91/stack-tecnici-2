@@ -1,7 +1,7 @@
 """Artexport: prodotti, finiture, notizie. Misure e finiture dalle pagine del sito attuale e dai listini di settembre 2026."""
 
 GAMME = [  # slug, nome, riga, testo, foto di apertura, filmato in fondo alla pagina
-    ('direzionali', 'Uffici direzionali', 'Piani da 38 e 60 mm, legni scuri, gambe in metallo.', 'Per chi riceve, decide e firma. Sei linee con scrivanie da 180 a 210 cm, mobili di servizio e contenitori nella stessa finitura.', 'aurea-finestre', None),
+    ('direzionali', 'Uffici direzionali', 'Piani da 38 e 60 mm, legni scuri, gambe in metallo.', 'Per chi riceve, decide e firma. Sei linee con scrivanie da 180 a 210 cm, mobili di servizio e contenitori nella stessa finitura.', 'aurea-armadi', None),
     ('operativi', 'Uffici operativi', 'Dalla scrivania singola al bench per quattro.', 'Nove linee per gli uffici di tutti i giorni. Si combinano fra loro e con gli stessi armadi, così un ufficio cresce senza cambiare faccia.', 'bridge-bench', None),
     ('scrivanie-speciali', 'Scrivanie speciali', 'Si alzano, si ribaltano, poggiano su una libreria.', 'Scrivanie elettriche per lavorare seduti o in piedi, tavoli con ruote che si ribaltano in un gesto e postazioni con il mobile già sotto il piano.', 'elettrica', None),
     ('riunioni', 'Tavoli riunione', 'Da quattro persone a un tavolo lungo quanto serve.', 'Tavoli singoli, rotondi e modulari. I modulari si allungano aggiungendo un elemento centrale.', 'flex', None),

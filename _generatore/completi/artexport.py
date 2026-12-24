@@ -15,9 +15,6 @@ ISTR = json.load(open(os.path.join(QUI, 'artexport_istruzioni.json'), encoding='
 e = lambda s: html.escape(str(s), quote=True)
 FATTE = []
 
-SEGNI = '''<div class="segni" aria-hidden="true"><svg viewBox="0 0 34 34" fill="currentColor"><path d="M9 2 2 12h4.500v14h5V12H16zM25 2l-7 10h4.500v14h5V12H32zM2 29h30v3H2z"/></svg><svg viewBox="0 0 34 34" fill="currentColor"><path d="M8 2h18c1 9-2 15-7.300 16.500V28H25v4H9v-4h6.300v-9.500C10 17 7 11 8 2z"/></svg><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 5v22c0 5-7 5-7 0" /><path d="M2 17C4 7 11 5 17 5s13 2 15 12z" fill="currentColor"/></svg></div>'''
-SCATOLA = '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M3 10 17 3l14 7v15l-14 7-14-7zM3 10l14 7 14-7M17 17v15M10 6.500l14 7v5"/></svg>'
-
 MENU = [
     ('Prodotti', [('prodotti.html', 'Tutti i prodotti')] + [(f'gamme/{g[0]}.html', g[1]) for g in GAMME]),
     ('Azienda', [('azienda.html', 'Chi siamo'), ('storia.html', 'La nostra storia'), ('produzione.html', 'La produzione'), ('sostenibilita.html', 'Ambiente'), ('qualita.html', 'Qualità ISO 9001'), ('news.html', 'Notizie')]),
@@ -74,13 +71,14 @@ def pagina(file, titolo, descr, corpo, qui=''):
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testa"><a href="RADindex.html" aria-label="Artexport, pagina iniziale"><img src="RADmedia/logo.svg" alt="Artexport" width="158" height="33"></a>
 <nav class="diretti" aria-label="Principale">{diretti}</nav>
+<form class="trova" action="RADprodotti.html" role="search"><input name="q" type="search" aria-label="Cerca un prodotto" placeholder="Cerca un prodotto" autocomplete="off"></form>
 <button class="apri" type="button" aria-expanded="false" aria-controls="tutto">Menu</button></header>
-<nav class="tutto cart" id="tutto" aria-label="Tutte le pagine" hidden><div class="g">{gruppi}</div>
+<nav class="tutto cart" id="tutto" aria-label="Tutte le pagine" hidden><form class="cerca" action="RADprodotti.html" role="search"><input name="q" type="search" aria-label="Cerca un prodotto" placeholder="Cerca un prodotto" autocomplete="off"><button class="bt">Cerca</button></form><div class="g">{gruppi}</div>
 <p class="lingue"><a href="{OGGI}eng/index.php" hreflang="en">English</a><a href="{OGGI}fra/index.php" hreflang="fr">Français</a></p></nav>
 <main id="contenuto">
 {corpo}
 </main>
-<footer class="piede cart taglio"><div class="dentro">
+<footer class="piede cart"><div class="dentro">
 <p class="grande">Scrivici, rispondiamo dal lunedì al venerdì.</p>
 <a class="grosso" href="mailto:info@artexport.it">info@artexport.it</a>
 <div class="g">
@@ -104,7 +102,7 @@ def pagina(file, titolo, descr, corpo, qui=''):
 def capo(titolo, testo, media, briciole='', altro=''):
     b = f'<p class="briciole">{briciole}</p>' if briciole else ''
     return f'''<section class="capo"><div class="immagine">{media}</div>
-<div class="cart taglio"><div class="fronte"><div>{b}<h1>{titolo}</h1></div><div><p class="grande">{testo}</p>{altro}</div></div></div></section>'''
+<div class="cart"><div class="fronte"><div>{b}<h1>{titolo}</h1></div><div><p class="grande">{testo}</p>{altro}</div></div></div></section>'''
 
 
 def par(*righe):
@@ -121,10 +119,16 @@ def scheda_lista(p):
     cerca = re.sub('[\u0300-\u036f]', '', cerca)
     fin = '|'.join('Bianco' if f == 'Bianco cera' else f for f in p['piani'])
     n = f'<span class="n">{e(p["novita"])}</span>' if p['novita'] else ''
-    return f'<li data-k="{e(cerca)}" data-g="{p["gamma"]}" data-f="{e(fin)}"><a href="RADprodotti/{p["slug"]}.html"><div class="q{" intera" if intera(src) else ""}">{foto(src, p["nome"])}{n}</div><b>{e(p["nome"])}</b><small>{e(p["riga"])}</small></a></li>'
+    return f'<li data-k="{e(cerca)}" data-g="{p["gamma"]}" data-f="{e(fin)}"><a href="RADprodotti/{p["slug"]}.html"><div class="q{" intera" if intera(src) else ""}">{foto(src, p["nome"])}{n}</div><b>{e(p["nome"])}</b><small>{e(p["riga"])}</small>{legni_scheda(p)}</a></li>'
 
 
 def gfoto(k): return sfoto(k[2:]) if k.startswith('p:') else f'foto/{k}.webp'
+def legni_scheda(p):
+    """Le finiture del legno in piccolo, dai campioni fotografati dell'azienda."""
+    v = [f for f in p['piani'] if FIN[f][0] != '#']
+    return f'<span class="legnetti" role="img" aria-label="Finiture: {e(", ".join(v))}">' + ''.join(f'<i style="background-image:url(RADmedia/f-{FIN[f]}.webp)"></i>' for f in v) + '</span>' if v else ''
+
+
 def pdf_listino(p): return f'{OGGI}listino/{p["listino"]}-set2026.pdf' if p['listino'] else ''
 def pdf_brochure(p): return f'{OGGI}brochure/{p["brochure"]}.pdf' if p['brochure'] else ''
 
@@ -146,36 +150,33 @@ COOKIE = OGGI + 'cookie-policy.php'
 
 # ------------------------------------------------------------ pagina iniziale
 def home():
-    passi = [(0, 'Arriva su un bancale.', 'Una scrivania Bridge parte da Poggibonsi così: piatta, reggiata, una sull’altra.'),
-             (10, 'Le gambe sono qui dentro.', 'Nella stessa scatola ci sono la ferramenta e le istruzioni.'),
-             (29, 'Due gambe, in metallo da 50 mm.', 'Escono già pronte. Si mettono in piedi, una di fronte all’altra.'),
-             (43, 'Una trave le tiene insieme.', 'Si avvita da una gamba all’altra e la struttura è fatta.'),
-             (59, 'Poi si appoggia il piano.', 'Ha uno spessore di 25 mm e il passacavi è già al suo posto.'),
-             (75, 'Ed ecco la scrivania.', 'Il giorno che l’ufficio cambia sede, si smonta e torna nella scatola.')]
     vol = [('Aurea, 180 × 90 cm', 1.20, .20, '2', '90 kg'), ('Bridge, 160 × 80 cm', .95, .17, '3', '35,6 kg'), ('Presto, 120 × 80 cm', .69, .09, '2', '36,5 kg'), ('Armadio 2898 basso con ante', .35, .10, '2', '46,8 kg')]
     n2 = lambda x: f'{x:.2f}'.replace('.', ',')
-    righe = ''.join(f'<tr><td>{a}</td><td><div class="barra" aria-hidden="true"><i style="--p:{b / 1.2 * 100:.0f}"></i><i style="--p:{c / 1.2 * 100:.0f}"></i></div></td><td>{n2(b)} m³</td><td>{n2(c)} m³</td><td>{d}</td><td>{k}</td></tr>' for a, b, c, d, k in vol)
-    gamme = ''.join(f'<a href="RADgamme/{s}.html">{foto(gfoto(f), "")}<span><b>{e(n)}</b><small>{e(r)}</small></span></a>' for s, n, r, _, f, v in GAMME)
+    righe = ''.join(f'<tr><td>{a}</td><td>{n2(b)} m³</td><td><b>{n2(c)} m³</b></td><td>{d}</td><td>{k}</td></tr>' for a, b, c, d, k in vol)
+    gamme = ''.join(f'<a href="RADgamme/{s}.html">{foto(gfoto(f), "")}<b>{e(n)}</b><small>{e(r)}</small></a>' for s, n, r, _, f, v in GAMME)
     legni = ''.join(f'<a href="RADprodotti.html?finitura={quote(q)}">{foto(sfoto(k), "Parete di armadi 2898 in " + q.lower())}<span>{q}</span></a>' for k, q in [('archiv/2898_antracite_01', 'Antracite'), ('archiv/2898_rovere_21', 'Rovere chiaro'), ('archiv/2898_bianco_21', 'Bianco')])
     arch = ''.join(f'<figure>{foto(f"foto/storia-{k}.webp", d)}<figcaption>{d}</figcaption></figure>' for k, d in [('murano_1', 'Carrello TV, anni 70'), ('mobile-hifi-h720_1', 'Mobile Hi-Fi, anni 80'), ('mobile-pc-cd64_1', 'Mobile per computer, fine anni 80'), ('mobile-tv-stage', 'Mobile TV, anni 90'), ('s300_w', 'Direzionale S-300, verso il 2000')])
     corpo = f'''<section class="scatola"><div class="film"><video id="apertura" poster="RADvideo/hero.webp" muted loop playsinline preload="metadata" data-auto aria-label="Un ufficio vuoto, un corriere con le scatole, due persone che portano un tavolo, l’ufficio arredato"><source src="RADvideo/hero-m.mp4" type="video/mp4" media="(max-width:760px)"><source src="RADvideo/hero.mp4" type="video/mp4"></video></div>
-<div class="cart taglio"><div class="fronte"><h1>Dentro la scatola <br>c’è un ufficio.</h1><div>{SEGNI}<p class="grande">Mobili per ufficio progettati e fatti in Toscana. Smontati dal 1959, così viaggiano meglio.</p><div class="azioni">{bt("prodotti.html", "Guarda i prodotti")}{bt("rivenditori.html", "Sei un rivenditore?", 1)}</div></div></div></div></section>
+<div class="cart"><div class="fronte"><h1>Dentro la scatola <br>c’è un ufficio.</h1><div><p class="grande">Mobili per ufficio progettati e fatti in Toscana. Smontati dal 1959, così viaggiano meglio.</p><div class="azioni">{bt("prodotti.html", "Guarda i prodotti")}{bt("rivenditori.html", "Sei un rivenditore?", 1)}</div></div></div></div></section>
 
-<section class="monta" id="monta" data-n="80" data-dir="RADmontaggio/" aria-label="Come si monta una scrivania Bridge"><div class="fermo"><ol>{"".join(f'<li data-da="{a}"><h3>{t}</h3><p>{x}</p></li>' for a, t, x in passi)}</ol><canvas width="1120" height="630" role="img" aria-label="Una scrivania Bridge esce dalla scatola e si monta"></canvas></div></section>
+<section class="sez"><div class="testata"><h2>Lo ricevi piatto. Lo monti tu. Lo rismonti quando vuoi.</h2><p class="grande">Quasi tutti i nostri mobili viaggiano smontati, con ferramenta e istruzioni nella scatola. È il modo in cui lavoriamo dal 1959.</p></div>
+<div class="tre"><figure>{foto("foto/magazzino.webp", "Scatole Artexport nel magazzino di Poggibonsi")}<figcaption><b>Esce dal magazzino</b>Le scatole stanno una sull’altra. Codice e destinatario sono stampati fuori.</figcaption></figure>
+<figure>{film("insieme", "Due persone montano un mobile")}<figcaption><b>Si monta in due</b>Ogni foro è già al suo posto. Se perdi il foglio, le istruzioni sono online.</figcaption></figure>
+<figure>{foto("foto/presto.webp", "Scrivania Presto con cassettiera e librerie")}<figcaption><b>È un ufficio</b>Se cambi sede si smonta e viene con te. Se si rompe un pezzo, cambi quel pezzo.</figcaption></figure></div></section>
 
-<section class="sez cart taglio" style="padding-top:0"><div class="testata" style="padding-top:var(--v)"><h2>In magazzino una scrivania occupa fino a sette volte meno.</h2><p class="grande">Da montata è soprattutto aria. Nella scatola restano legno e metallo: meno spazio sugli scaffali e sul camion.</p></div>
-<div class="scorri" tabindex="0" role="region" aria-label="Volumi dei prodotti"><table class="volumi"><thead><tr><th>Prodotto</th><th>Confronto</th><th>Montato</th><th style="color:#8d0321">In scatola</th><th>Scatole</th><th>Peso</th></tr></thead><tbody>{righe}</tbody></table></div>
-<p style="margin-top:18px">Colli, pesi e volumi dai listini di settembre 2026. Il volume da montato è larghezza per profondità per altezza.</p></section>
+<section class="sez cart"><div class="due stretta"><div><h2>In magazzino occupa fino a sette volte meno.</h2><p class="grande" style="margin-top:20px">Da montata una scrivania è soprattutto aria. Nella scatola restano legno e metallo: meno spazio sugli scaffali e sul camion.</p></div>
+<div><div class="scorri" tabindex="0" role="region" aria-label="Volumi dei prodotti"><table class="volumi"><thead><tr><th>Prodotto</th><th>Montato</th><th>In scatola</th><th>Scatole</th><th>Peso</th></tr></thead><tbody>{righe}</tbody></table></div>
+<p style="margin-top:18px;font-size:16px">Colli, pesi e volumi dai listini di settembre 2026. Il volume da montato è larghezza per profondità per altezza.</p></div></div></section>
 
 <section class="aurea rosso"><div><div><p class="grande">Novità 2026</p><h2>Aurea</h2></div><div><p class="grande">Linea direzionale con piani da 38 mm, in rovere canadese o frassino toscano. Sotto, fianchi in legno o telaio in metallo antracite.</p><div class="azioni">{bt("prodotti/aurea.html", "Scopri Aurea")}</div></div></div>{foto("foto/aurea-finestre.webp", "Due scrivanie Aurea in un ufficio con grandi finestre")}</section>
 
-<section><div class="sez" style="padding-bottom:clamp(30px,4vw,60px)"><div class="testata" style="margin:0"><h2>Tutto l’ufficio, dal bancone d’ingresso alla sala riunioni.</h2><div><p class="grande">{len(P)} linee e modelli in dieci gamme. Armadi e finiture si combinano da una linea all’altra.</p><div class="azioni">{bt("prodotti.html", "Cerca nel catalogo")}</div></div></div></div><div class="gamme">{gamme}</div></section>
+<section><div class="sez"><div class="testata"><h2>Tutto l’ufficio, dal bancone d’ingresso alla sala riunioni.</h2><div><p class="grande">{len(P)} linee e modelli in dieci gamme. Armadi e finiture si combinano da una linea all’altra.</p><div class="azioni">{bt("prodotti.html", "Cerca nel catalogo")}</div></div></div><div class="gamme">{gamme}</div></div></section>
 
 <section class="sez"><div class="testata"><h2>Tagliato a Barberino, imballato a Poggibonsi.</h2><div><p class="grande">Taglio, bordatura, foratura, imballo: li facciamo noi, in due stabilimenti a pochi chilometri l’uno dall’altro.</p><div class="azioni">{bt("produzione.html", "Entra in produzione")}</div></div></div>
 <div class="mosaico"><figure class="g">{film("pannelli", "Pannelli in legno impilati")}<figcaption><b>I pannelli</b>Arrivano già nobilitati e vengono sezionati a misura.</figcaption></figure>
 <figure>{foto("foto/bordatura.webp", "Macchina per la bordatura")}<figcaption><b>I bordi</b>Ogni lato a vista viene rivestito.</figcaption></figure>
 <figure>{foto("foto/linea.webp", "Linea di lavorazione dei pannelli")}<figcaption><b>La linea</b>Squadratura e foratura per il montaggio.</figcaption></figure>
-<figure>{foto("foto/magazzino.webp", "Scatole Artexport in magazzino")}<figcaption><b>Le scatole</b>Pronte sui bancali, con etichetta e codice.</figcaption></figure>
+<figure>{foto("foto/ventose.webp", "Ventose che muovono un pannello")}<figcaption><b>Il passaggio</b>Le ventose spostano i pannelli da una macchina all’altra.</figcaption></figure>
 <figure>{film("muletto", "Un operatore guida un carrello elevatore")}<figcaption><b>Il carico</b>Il magazzino di spedizione è a Poggibonsi.</figcaption></figure></div></section>
 
 <section class="nebbia" style="padding-bottom:var(--v)"><div class="sez" style="padding-bottom:clamp(30px,4vw,60px)"><div class="testata" style="margin:0"><h2>Stessa parete, tre caratteri.</h2><p class="grande">È sempre l’armadio 2898, con le stesse ante. Cambia la finitura, cambia la stanza. Scegline una e guarda dove la trovi.</p></div></div><div class="legni">{legni}</div></section>
@@ -184,11 +185,9 @@ def home():
 
 <section class="meta scuro">{film("bosco", "Luce fra gli alberi di un bosco")}<div><h2>Almeno il 90% del legno è riciclato.</h2><p class="grande">I pannelli nascono da legno recuperato. Il cartone è tutto riciclabile. E un mobile che si smonta si ripara: cambi il pezzo, tieni il resto.</p><div class="azioni">{bt("sostenibilita.html", "Come lavoriamo per l’ambiente")}</div></div></section>
 
-<section class="sez"><div class="due"><div><h2>Vendi mobili per ufficio?</h2><p class="grande" style="margin-top:20px">Lavoriamo solo con i rivenditori. Gran parte degli articoli è disponibile a magazzino, e sopra i 500 euro la consegna è in porto franco.</p><div class="azioni">{bt("rivenditori.html", "Lavorare con noi")}{bt("cataloghi.html", "Scarica i listini", 1)}</div></div>
-<div class="doc"><a href="RADcataloghi.html">Listini di settembre 2026<span>PDF</span></a><a href="RADrivenditori.html#pcon">Progettare in 3D con pCon<span>gratuito</span></a><a href="RADconsegne.html">Come controllare la merce in arrivo<span>guida</span></a><a href="RADcondizioni.html">Condizioni di vendita<span>testo completo</span></a></div></div></section>
-
-<section class="sez cart taglio" style="padding-top:0"><div style="padding-top:var(--v)"><h2>Hai già un mobile Artexport?</h2><p class="grande" style="margin-top:16px;max-width:46ch">Scrivi il codice stampato sulla scatola o il nome della linea. Trovi le istruzioni di montaggio in PDF.</p>
-<form class="cerca" action="RADsupporto.html" role="search"><input name="q" aria-label="Codice o nome del mobile" placeholder="Per esempio 2898 o Bridge" autocomplete="off"><button class="bt">Cerca</button></form></div></section>
+<section class="porte"><div class="nebbia"><h2>Vendi mobili per ufficio?</h2><p class="grande">Lavoriamo solo con i rivenditori. Gran parte degli articoli è a magazzino, e sopra i 500 euro la consegna è in porto franco.</p><div class="azioni">{bt("rivenditori.html", "Lavorare con noi")}{bt("cataloghi.html", "Scarica i listini", 1)}</div></div>
+<div class="cart"><h2>Hai già un mobile Artexport?</h2><p class="grande">Scrivi il codice stampato sulla scatola o il nome della linea. Trovi le istruzioni di montaggio in PDF.</p>
+<form class="cerca" action="RADsupporto.html" role="search"><input name="q" aria-label="Codice o nome del mobile" placeholder="Per esempio 2898" autocomplete="off"><button class="bt">Cerca</button></form></div></section>
 
 <section class="sez"><div class="testata"><h2>Notizie</h2><p><a href="RADnews.html">Tutte le notizie</a></p></div><ul class="notizie">{"".join(carta_news(n) for n in NEWS[:3])}</ul></section>'''
     pagina('index.html', 'Artexport, mobili per ufficio smontati dal 1959', 'Scrivanie, tavoli, reception, armadi e librerie per ufficio. Progettati e prodotti in Toscana, venduti smontati ai rivenditori.', corpo)
@@ -199,7 +198,7 @@ def prodotti():
     opz = lambda v: ''.join(f'<option value="{e(a)}">{e(b)}</option>' for a, b in v)
     corpo = f'''<section class="cart"><div class="sez" style="padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(30px,4vw,56px)"><h1>Prodotti</h1>
 <form class="filtri" id="filtri" role="search" style="margin-top:30px"><label>Cerca<input name="q" type="search" placeholder="Nome, codice, tipo di mobile" autocomplete="off"></label><label>Gamma<select name="gamma"><option value="">Tutte</option>{opz([(g[0], g[1]) for g in GAMME])}</select></label><label>Finitura<select name="finitura"><option value="">Tutte</option>{opz([(f, f) for f in FILTRO_FIN])}</select></label></form></div></section>
-<section class="sez" style="padding-top:10px"><p class="conto" id="conto" role="status">{len(P)} prodotti</p><ul class="lista" id="lista">{"".join(scheda_lista(p) for p in P)}</ul></section>
+<section class="sez" style="padding-top:10px"><div class="conto"><p id="conto" role="status">{len(P)} prodotti</p><button type="button" id="azzera" hidden>Azzera i filtri</button></div><ul class="lista" id="lista">{"".join(scheda_lista(p) for p in P)}</ul></section>
 <section class="sez nebbia"><div class="due stretta"><div><h2>Ultimi pezzi</h2><p class="grande" style="margin-top:16px">Articoli che escono dal catalogo o temporaneamente non disponibili. Chiedi se ce n’è ancora.</p><div class="azioni">{bt("contatti.html?prodotto=Ultimi%20pezzi", "Chiedi la disponibilità")}</div></div><ul class="punti">{"".join(f"<li><b>{e(a)}</b>, {e(b)}</li>" for a, b in ULTIMI)}</ul></div></section>'''
     pagina('prodotti.html', 'Prodotti, Artexport', 'Il catalogo Artexport: scrivanie, tavoli riunione, reception, armadi, librerie, home office, pannelli acustici. Cerca per nome, gamma o finitura.', corpo)
 
@@ -216,7 +215,7 @@ def prodotti():
         srcs = [sfoto(k) for k in p['foto']]
         col = lambda f: f'<li><i style="{"background-image:url(RADmedia/f-" + FIN[f] + ".webp)" if FIN[f][0] != "#" else "background:" + FIN[f]}"></i>{e(f)}</li>'
         eti = f'<div><dt>Articolo</dt><dd>{e(p["nome"])}</dd></div>' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in p['misure'])
-        colli = f'<div class="colli">{SCATOLA}<span>{e(p["colli"])}</span></div>' if p['colli'] else ''
+        colli = f'<div class="colli"><span>{e(p["colli"])}</span></div>' if p['colli'] else ''
         mini = ''.join(f'<button type="button" data-intera="{int(intera(s))}" aria-pressed="{"true" if not k else "false"}" aria-label="Foto {k + 1}">{foto(s, p["nome"] + ", foto " + str(k + 1))}</button>' for k, s in enumerate(srcs)) if len(srcs) > 1 else ''
         doc = ''
         if p['listino']: doc += f'<a href="{pdf_listino(p)}">Listino settembre 2026<span>PDF</span></a>'
@@ -236,9 +235,8 @@ def prodotti():
 <div class="lato"><div><p class="briciole"><a href="RADprodotti.html">Prodotti</a> / <a href="RADgamme/{p["gamma"]}.html">{e(NOMI[p["gamma"]])}</a></p>{nov}<h1>{e(p["nome"])}</h1><p class="riga" style="margin-top:14px">{e(p["riga"])}</p></div>
 <dl class="etichetta">{eti}{colli}</dl>
 <div class="azioni" style="margin:0">{bt("contatti.html?prodotto=" + quote(p["nome"]), "Chiedi informazioni")}</div></div></section>
-<section class="sez"><div class="due"><div><div class="testo grande">{par(*map(e, p["testo"]))}</div>{punti}</div><div>{fin}</div></div></section>
-<section class="sez nebbia"><div class="due stretta"><h2>Documenti</h2><div class="doc">{doc}</div></div></section>
-<section class="sez"><h2 style="margin-bottom:36px">Nella stessa gamma</h2><ul class="lista">{"".join(scheda_lista(q) for q in vicini)}</ul></section>'''
+<section class="sez"><div class="due"><div><div class="testo grande">{par(*map(e, p["testo"]))}</div>{punti}</div><div>{fin}<h2 style="margin:clamp(40px,4vw,64px) 0 20px">Documenti</h2><div class="doc">{doc}</div></div></div></section>
+<section class="sez nebbia"><h2 style="margin-bottom:36px">Nella stessa gamma</h2><ul class="lista">{"".join(scheda_lista(q) for q in vicini)}</ul></section>'''
         pagina(f'prodotti/{p["slug"]}.html', f'{p["nome"]}, {NOMI[p["gamma"]].lower()}, Artexport', f'{p["nome"]}: {p["riga"]} Misure, finiture, listino e istruzioni di montaggio.', corpo, 'prodotti.html')
 
 
@@ -267,7 +265,7 @@ def azienda():
     for anni, tit, testo, ff in STORIA:
         fila = f'<div class="fila{" una" if len(ff) == 1 else ""}">{"".join(foto(f"foto/storia-{k}.webp", tit) for k in ff)}</div>' if ff else extra.get(anni, '')
         voci += f'<li><p class="grosso">{anni}</p><div><h2>{e(tit)}</h2><p class="testo grande">{e(testo)}</p>{fila}</div></li>'
-    corpo = capo('Un mobile per ogni cosa nuova.', 'Prima il bar in salotto, poi il televisore, lo stereo, il computer. La nostra storia si legge negli oggetti che i mobili dovevano contenere.', foto('foto/sede.webp', 'La sede Artexport di Poggibonsi', subito=True), '<a href="RADazienda.html">Azienda</a>') + f'<section class="sez"><ol class="anni">{voci}</ol></section><section class="sez rosso"><h2 style="max-width:16ch">Oggi la scatola contiene un ufficio intero.</h2><div class="azioni">{bt("prodotti.html", "Guarda i prodotti")}</div></section>'
+    corpo = capo('Un mobile per ogni cosa nuova.', 'Prima il bar in salotto, poi il televisore, lo stereo, il computer. La nostra storia si legge negli oggetti che i mobili dovevano contenere.', '<div class="striscia">' + ''.join(foto(f'foto/storia-{k}.webp', d, subito=True) for k, d in [('rivoli_1', 'Carrello in legno, anni 70'), ('mobile-hifi-h720_1', 'Mobile Hi-Fi, anni 80'), ('mobile-pc-cd64_1', 'Mobile per computer'), ('mobile-tv-stage', 'Mobile TV, anni 90'), ('s300_w', 'Direzionale S-300')]) + '</div>', '<a href="RADazienda.html">Azienda</a>') + f'<section class="sez"><ol class="anni">{voci}</ol></section><section class="sez rosso"><h2 style="max-width:16ch">Oggi la scatola contiene un ufficio intero.</h2><div class="azioni">{bt("prodotti.html", "Guarda i prodotti")}</div></section>'
     pagina('storia.html', 'La nostra storia, Artexport', 'Dal 1959 a oggi: mobili bar, carrelli TV, mobili Hi-Fi, portacomputer, scrivanie. La storia di Artexport e Artarredi, a Poggibonsi.', corpo, 'azienda.html')
 
     fasi = [('ventose', 'Ventose che sollevano un pannello', 'Il pannello', 'Si parte da pannelli nobilitati melaminici in classe E1, resistenti ai graffi e senza riflessi.'), ('linea', 'Linea di lavorazione', 'Taglio e squadratura', 'A Barberino i pannelli vengono sezionati a misura e squadrati.'), ('bordatura', 'Bordatura di un pannello', 'Bordatura', 'I bordi a vista vengono rivestiti, in ABS sulle linee che lo prevedono.'), ('pressa', 'Macchina con pannelli in lavorazione', 'Foratura', 'Ogni foro nasce in fabbrica. Per questo chi monta avvita e basta.'), ('pannelli', 'Pile di pannelli bianchi', 'Montaggio delle parti', 'A Poggibonsi si preparano i componenti che escono già assemblati, come molte cassettiere.'), ('magazzino', 'Scatole pronte in magazzino', 'Scatola ed etichetta', 'Pannelli, gambe e ferramenta entrano nel cartone. Codice e lotto restano stampati fuori.')]

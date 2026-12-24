@@ -1,4 +1,4 @@
-/* Menu, filmati, catalogo e la scrivania che si monta scorrendo la pagina iniziale. */
+/* Menu, filmati, catalogo, istruzioni e modulo. */
 (function () {
   var d = document, b = d.body, apri = d.querySelector('.apri'), tutto = d.getElementById('tutto'), calmo = d.documentElement.classList.contains('calmo');
   function menu(si) { tutto.hidden = !si; b.classList.toggle('menu-aperto', si); apri.setAttribute('aria-expanded', si); apri.textContent = si ? 'Chiudi' : 'Menu'; }
@@ -11,32 +11,6 @@
   if (film.length && 'IntersectionObserver' in window && !calmo) {
     var o = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { var p = x.target.play(); if (p) p.catch(function () {}); } else x.target.pause(); }); }, { rootMargin: '150px' });
     film.forEach(function (v) { o.observe(v); });
-  }
-
-  /* montaggio: la posizione della pagina sceglie il fotogramma */
-  var m = d.getElementById('monta');
-  if (m) {
-    var c = m.querySelector('canvas'), x = c.getContext('2d'), n = +m.dataset.n, passi = [].slice.call(m.querySelectorAll('li')), inizi = passi.map(function (p) { return +p.dataset.da; }), foto = [], ultimo = -1;
-    var nome = function (i) { return m.dataset.dir + (i < 10 ? '0' : '') + i + '.webp'; };
-    var disegna = function (i) {
-      for (var k = i; k >= 0; k--) if (foto[k] && foto[k].complete && foto[k].naturalWidth) { if (k !== ultimo) { x.drawImage(foto[k], 0, 0, c.width, c.height); ultimo = k; } return; }
-    };
-    var aggiorna = function () {
-      var r = m.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), i = Math.round(Math.min(1, t / .94) * (n - 1)), a = 0;
-      disegna(i);
-      inizi.forEach(function (s, k) { if (i >= s) a = k; });
-      passi.forEach(function (p, k) { p.classList.toggle('ora', k === a); });
-    };
-    var carica = function (i) { var f = new Image(); f.onload = calmo ? function () { x.drawImage(f, 0, 0, c.width, c.height); } : aggiorna; f.src = nome(i); foto[i] = f; };
-    if (calmo) carica(n - 1);
-    else {
-      carica(0);
-      var parti = function () { for (var i = 1; i < n; i++) carica(i); };
-      if ('IntersectionObserver' in window) { var oss = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { oss.disconnect(); parti(); } }, { rootMargin: '1200px' }); oss.observe(m); } else parti();
-      var attesa = false;
-      addEventListener('scroll', function () { if (!attesa) { attesa = true; requestAnimationFrame(function () { attesa = false; aggiorna(); }); } }, { passive: true });
-      addEventListener('resize', aggiorna); aggiorna();
-    }
   }
 
   /* scheda: le miniature cambiano la foto grande */
@@ -53,13 +27,17 @@
   var cercate = function (s) { return piano(s).replace(/[-.\/]/g, ' ').split(/\s+/).filter(Boolean).map(function (p) { return p.length > 4 ? p.replace(/[aeio]$/, '') : p; }); };
   var f = d.getElementById('filtri');
   if (f) {
-    var voci = [].slice.call(d.querySelectorAll('#lista li')), conto = d.getElementById('conto');
+    var voci = [].slice.call(d.querySelectorAll('#lista li')), conto = d.getElementById('conto'), azzera = d.getElementById('azzera');
     [].forEach.call(f.elements, function (k) { if (k.name && q.get(k.name)) k.value = q.get(k.name); });
     var filtra = function () {
       var parole = cercate(f.q.value), g = f.gamma.value, z = f.finitura.value, n = 0;
       voci.forEach(function (v) { var ok = parole.every(function (p) { return v.dataset.k.indexOf(p) >= 0; }) && (!g || v.dataset.g === g) && (!z || v.dataset.f.split('|').indexOf(z) >= 0); v.hidden = !ok; n += ok; });
+      azzera.hidden = !(parole.length || g || z);
+      var u = new URLSearchParams(); [].forEach.call(f.elements, function (k) { if (k.name && k.value) u.set(k.name, k.value); });
+      history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);   /* tornando indietro da una scheda i filtri restano */
       conto.textContent = n ? (n === 1 ? '1 prodotto' : n + ' prodotti') : 'Nessun prodotto con questi criteri. Prova a togliere la finitura o chiamaci allo 0577 935281.';
     };
+    azzera.onclick = function () { f.reset(); filtra(); f.q.focus(); };
     f.addEventListener('input', filtra); f.addEventListener('submit', function (e) { e.preventDefault(); filtra(); }); filtra();
   }
 

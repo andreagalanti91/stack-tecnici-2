@@ -36,14 +36,6 @@ with ThreadPoolExecutor(4) as t: list(t.map(lambda x: salva(*x), L))
 # campioni di finitura
 for v in set(D.FIN.values()):
     if v[0] != '#': Image.open(sito('colori/' + v)).convert('RGB').crop((2, 2, 58, 58)).resize((112, 112), Image.LANCZOS).save(f'{OUT}/media/f-{v}.webp', quality=85)
-# cartone: fibre e ondulazione leggera
-r = np.random.default_rng(4); W, H = 1400, 700
-g = r.normal(0, 1, (H, W)).astype('float32')
-fib = np.asarray(Image.fromarray(r.normal(128, 40, (H, W // 28)).clip(0, 255).astype('uint8')).resize((W, H), Image.BICUBIC), 'float32') / 128 - 1
-onde = np.sin(np.arange(W) / 7.0) * .013
-t = 1 + g * .022 + fib * .018 + onde
-c = (np.stack([t * 203, t * 163, t * 114], -1)).clip(0, 255).astype('uint8')
-Image.fromarray(c).save(OUT + '/media/cartone.webp', quality=62, method=4)
 # copertine dei filmati
 quando = {'hero': 0, 'pannelli': 7, 'muletto': 5, 'camion': 5, 'montaggio-bridge': 14, 'montaggio-tavolo': 15}
 for f in os.listdir(OUT + '/video'):

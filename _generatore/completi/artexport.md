@@ -3,8 +3,10 @@
 Sito istituzionale completo in `artexport/`, noindex. 89 pagine: home, 13 pagine interne, 10 gamme, 58 schede di prodotto, 7 notizie.
 `python3 _generatore/completi/artexport.py` scrive le pagine. Stile in `artexport.css`, script in `artexport.js`, prodotti e notizie in `artexport_dati.py`, istruzioni di montaggio in `artexport_istruzioni.json`. `artexport_media.py` rifà le immagini da una copia del sito attuale (percorsi di lavoro temporanei).
 
-Claim: "Dentro la scatola c'è un ufficio." Dal 1959 l'azienda vende mobili smontati. Da qui cartone, segni di spedizione ed etichetta con misure e colli nelle schede.
-Una sola sezione animata, nella home: la scrivania Bridge si monta mentre si scorre. 80 fotogrammi dal video di montaggio dell'azienda. Con la classe `calmo` resta l'ultimo fotogramma con i passi in elenco.
+Claim: "Dentro la scatola c'è un ufficio." Dal 1959 l'azienda vende mobili smontati. Da qui il colore del cartone e l'etichetta con misure e colli nelle schede.
+Nessuna animazione: solo filmati, foto e testi (revisione chiesta da Andrea il 24 dicembre 2026). Tolte la scrivania che si montava scorrendo, la trama di cartone, i segni di spedizione e le barre disegnate. Resta il colore del cartone.
+Revisione: ricerca prodotti in testata, testata sempre visibile, gamme con il nome sotto la foto, finiture in piccolo nell'elenco, filtri che restano tornando indietro e si azzerano, documenti accanto alle finiture nella scheda.
+Riferimenti per le sezioni: USM (gamme con nome sotto la foto, frasi brevi), Hem (ricerca in testata, foto grandi a coppie), Steelcase e Martex. Land-book blocca l'accesso automatico, Mobbin mostra solo l'indice senza iscrizione.
 
 ## Confronto con il sito attuale
 | Sito attuale | Nuovo sito |
