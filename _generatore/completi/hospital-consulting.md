@@ -1,6 +1,6 @@
 # Hospital Consulting: note sul sito
 
-Cartella `hospital-consulting/`. Si rigenera con `python3 _generatore/completi/hospital.py` (stile `hospital.css`, comportamenti `hospital.js`, disegno `hospital_giro.py`, annunci `hospital_lavoro.json`).
+Cartella `hospital-consulting/`. Si rigenera con `python3 _generatore/completi/hospital.py` (stile `hospital.css`, comportamenti `hospital.js`, annunci `hospital_lavoro.json`).
 
 **Claim:** «Curiamo le macchine che curano.» Ripreso a metà home: «Prima del suo primo respiro, siamo passati noi.»
 
@@ -23,7 +23,7 @@ Cartella `hospital-consulting/`. Si rigenera con `python3 _generatore/completi/h
 | Contatti | contatti.html |
 | HCWeb | link nel menu e in fondo a ogni pagina |
 
-Aggiunte: il racconto della nascita, il disegno dei controlli su un monitor, One Health, la testimonianza del tecnico, il filtro delle posizioni, il modulo che prepara un'email.
+Aggiunte: il racconto della nascita, le quattro fasi di un monitor in foto e filmati, l'indice dei servizi con filmato, One Health, la testimonianza del tecnico, il filtro delle posizioni, il modulo che prepara un'email.
 
 ## Da confermare con l'azienda
 1. Dispositivi, strutture e posti letto: servono i numeri di oggi.
@@ -32,7 +32,7 @@ Aggiunte: il racconto della nascita, il disegno dei controlli su un monitor, One
 4. Schermate di Biogest NT, HCTab ed Expert Eye.
 5. Foto dei fondatori in alta risoluzione (l'originale è 360 x 240) e logo vettoriale, con le regole del marchio Fresenius.
 6. Posizioni ancora aperte, tutte pubblicate tra giugno e novembre 2026.
-7. Frasi tecniche scritte da noi: lampade della fototerapia, disegno del monitor, pagina della progettazione.
+7. Frasi tecniche scritte da noi: lampade della fototerapia, le quattro fasi del monitor, pagina della progettazione.
 8. I PDF sono ancora sul sito attuale: vanno spostati prima della messa online definitiva.
 9. Versione inglese: non c'è.
 
@@ -40,3 +40,6 @@ Aggiunte: il racconto della nascita, il disegno dei controlli su un monitor, One
 Pexels, licenza libera. Numeri dei filmati: hero 35150986, ecografia 3099937, mano 7918424, corridoio 8381605, risonanza 7088517, notte 6755154, sala 7584467, monitor 6130551, laboratorio 8381327, provette 8381415, veterinario 6235197, acqua 10639704, tecnico 6755167, ferri 6130554, pompa 6130032, camera-bianca 31522468, aula 8716579, rete 1085656, progetto 6615304, ecografo 6998092, colline 36746035, ventilatore 6130556, sala-risonanza 7089596, tac 4468981.
 Foto: fototerapia 29352344, culla 34185205, magnete 7089017, lampade 19563295, lampada-scura 40240720, riparazione 10699352, corsia-luce 37036967, terapia-intensiva 30797638, tablet 5452300, piastre 8940360, consolle 7089402, multimetro 4398314.
 Dell'azienda: fondatori, forum-2020, loghi. Carattere: Mona Sans (OFL).
+
+## Revisione del 24 dicembre 2026
+Andrea ha chiesto di togliere le animazioni disegnate e lasciare solo filmati, testi e foto. Schemi presi come spunto da Land-book (pagine visibili senza accesso; la ricerca per settore era bloccata): elenco di nomi grandi con immagine accanto (Deepgram), indice laterale fisso, cifre grandi nelle pagine azienda, piede con foto a tutta larghezza (Nova Pharmaceuticals). Di Mobbin è visibile solo la pagina iniziale.

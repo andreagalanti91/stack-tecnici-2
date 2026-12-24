@@ -1,8 +1,7 @@
 """Sito completo di Hospital Consulting. Uso: python3 _generatore/completi/hospital.py (dalla radice del repository).
-Filmati e foto ovunque, un solo disegno animato a metà home (hospital_giro.py). Fonti e dati da confermare: hospital-consulting.md."""
+Solo filmati, foto e testi: nessuna grafica animata. Fonti e dati da confermare: hospital-consulting.md."""
 import json, os, html, shutil
 from PIL import Image
-from hospital_giro import giro
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(QUI, '..', '..', 'hospital-consulting')
@@ -47,7 +46,7 @@ def testata(r, qui):
 
 
 def piede(r):
-    return f'''<footer class="piede"><p>Risponde la nostra sede di Firenze.</p><a class="gigante" href="tel:+39055649851">055 649851</a>
+    return f'''<footer class="piede">{img(r, "lampada-scura", "", cls="lampada")}<p>Risponde la nostra sede di Firenze.</p><a class="gigante" href="tel:+39055649851">055 649851</a>
 <div class="g"><div><span class="marchio"><img src="{r}foto/logo.webp" width="1095" height="231" alt="Hospital Consulting, Fresenius Health Services"></span>Via di Scolivigne 60/1, Grassina<br>50012 Bagno a Ripoli (Firenze)</div>
 <div><a href="mailto:info@hcspa.it">info@hcspa.it</a><a href="{r}contatti.html">Scrivici</a><a href="{r}lavora-con-noi.html">Lavora con noi</a><a href="https://www.hc-web.it">HCWeb, area riservata</a></div>
 <div><a href="{r}servizi.html">Tutti i servizi</a><a href="{r}servizi/ingegneria-clinica.html">Ingegneria clinica</a><a href="{r}garanzie.html">Certificazioni</a><a href="{r}storie.html">Storie</a></div>
@@ -131,6 +130,17 @@ def paga(j):
 def griglia(r, v): return '<ul class="servizi">' + ''.join(f'<li><a href="{r}servizi/{s}.html"><div class="q">{media(r, m)}</div><div><h3>{n}</h3><p>{t}</p></div></a></li>' for s, n, t, m in v) + '</ul>'
 
 
+def vetrina(r):
+    quadri = ''.join(media(r, m).replace(' data-auto', ' data-auto class="su"' if i == 0 else '').replace('<img ', '<img class="su" ' if i == 0 else '<img ') for i, (_, _, _, m) in enumerate(SERVIZI))
+    mini = lambda m: f'<img class="mini" src="{r}{"video" if m[0] == "v" else "foto"}/{m[1]}{"" if m[0] == "v" else "-m"}.webp" alt="" loading="lazy">'
+    voci = ''.join(f'<li><a href="{r}servizi/{s}.html"{" class=su" if i == 0 else ""}>{mini(m)}<h3>{n}</h3><p>{t}</p></a></li>' for i, (s, n, t, m) in enumerate(SERVIZI))
+    return f'<div class="vetrina"><ul class="indice">{voci}</ul><div class="quadri">{quadri}</div></div>'
+
+
+def affianco(r, m, titolo, v): return f'<section class="sez"><div class="affianco"><div class="fermo">{media(r, m)}</div><div><h2>{titolo}</h2>{righe(v)}</div></div></section>'
+def altri(r, qui): return '<section class="sez chiaro"><div class="due"><h2>Tutti i servizi</h2><nav class="altri" aria-label="Servizi">' + ''.join(f'<a href="{r}servizi/{s[0]}.html"{" aria-current=page" if s[0] == qui else ""}>{s[1]}</a>' for s in SERVIZI) + '</nav></div></section>'
+
+
 # ---------------------------------------------------------------- storie
 ORIG = 'Leggi il testo originale'
 STORIE = [
@@ -174,17 +184,18 @@ def home(r):
 <figure>{img(r, 'fototerapia', 'Culla sotto la luce blu della fototerapia')}<figcaption class="did"><h3>La fototerapia</h3><p>La luce blu cura l’ittero dei neonati. Con le ore la lampada perde forza anche se sembra accesa come prima, perciò va misurata.</p></figcaption></figure></div>
 <div class="foto mano">{video(r, 'mano', 'La mano di un neonato stringe un dito')}<div class="sopra"><h2>Prima del suo primo respiro, siamo passati noi.</h2></div></div></section>
 
-<section class="sez"><div class="testata"><h2>Che cosa succede a un monitor</h2><p class="grande">Lo si vede accanto a ogni letto. Ecco i controlli che lo accompagnano, dall’arrivo in reparto in poi.</p></div>{giro()}</section>
+<section class="sez chiaro"><div class="testata"><h2>Un ospedale ha bisogno di molte cure</h2><p class="grande">Dagli apparecchi all’aria, dalla rete informatica al progetto dell’edificio.</p></div>{vetrina(r)}</section>
 
-<section class="sez chiaro"><div class="testata"><h2>Un ospedale ha bisogno di molte cure</h2><p class="grande">Dagli apparecchi all’aria, dalla rete informatica al progetto dell’edificio.</p></div>{griglia(r, SERVIZI)}</section>
-
-<section class="foto voce">{video(r, 'corridoio', 'Persona che cammina in un corridoio di ospedale')}<blockquote><p>«Sono un Perito tecnico elettronico. Il mio pane quotidiano sono i volt, gli ampere, i diodi i condensatori.»</p><p>«Sono 13 anni che passo in quel reparto, mi sembra di essere in un posto dove non sono mai stato.»</p><footer>Un nostro collega, dopo il primo turno in un reparto Covid. Marzo 2020.<br><a class="link" href="{r}storie/covid-testimonianza.html">Leggi il suo racconto</a></footer></blockquote></section>
+<section class="dietro"><div class="foto">{video(r, 'monitor', 'Monitor con i parametri vitali di un paziente')}<div class="sopra"><h2>Di questo numero il medico si deve fidare.</h2><div><p>Un monitor accompagna ogni letto. Prima di arrivarci, e per tutti gli anni in cui resterà acceso, passa dalle nostre mani.</p></div></div></div>
+<div class="fasi"><div>{img(r, 'multimetro', 'Misure elettriche con un multimetro')}<h3>Il collaudo</h3><p>All’arrivo lo proviamo, ne misuriamo la sicurezza elettrica e lo registriamo in inventario.</p></div><div>{video(r, 'ventilatore', 'Pannello di un ventilatore polmonare')}<h3>Il controllo</h3><p>A scadenza confrontiamo ciò che segna con un valore conosciuto.</p></div><div>{img(r, 'riparazione', 'Riparazione di una scheda elettronica')}<h3>La riparazione</h3><p>Troviamo il guasto e ripetiamo le prove prima di riconsegnarlo.</p></div><div>{img(r, 'terapia-intensiva', 'Paziente collegato a un monitor in terapia intensiva')}<h3>L’avviso di sicurezza</h3><p>Se il costruttore segnala un difetto, dall’inventario risaliamo a tutti gli apparecchi coinvolti.</p></div></div></section>
 
 <section class="sez"><div class="testata"><h2>Una sola salute</h2><p class="grande">Persone, animali e ambiente si ammalano e guariscono insieme. È l’idea di One Health, e i nostri tecnici lavorano in tutti e tre i campi.</p></div>
 <div class="salute"><div>{video(r, 'sala-risonanza', 'Sala di risonanza magnetica')}<h3>Le persone</h3><p>Ospedali e strutture sanitarie, pubbliche e private.</p></div><div>{video(r, 'acqua', 'Campione d’acqua prelevato con un contagocce, accanto a un microscopio')}<h3>L’ambiente</h3><p>Gli strumenti delle agenzie che analizzano aria, acqua e suolo.</p></div><div>{video(r, 'veterinario', 'Un animale durante una visita veterinaria')}<h3>Gli animali</h3><p>I laboratori degli istituti zooprofilattici.</p></div></div>
 <div class="azioni"><a class="link" href="{r}servizi/laboratori.html">I servizi per i laboratori</a></div></section>
 
-<section class="sez chiaro due alta"><div>{img(r, 'fondatori', 'Silvano Dubini e Marisa Giampaoli, fondatori di Hospital Consulting', cls='ritratto')}</div><div class="testo"><h2>Un’idea del professor Dubini</h2><p class="grande">Un apparecchio vale per quello che fa nella cura di una persona. Silvano Dubini, pioniere dell’ingegneria clinica in Italia, fondò l’azienda nel 1980 su questo principio, insieme a Marisa Giampaoli.</p><p>Fu la prima società italiana di consulenza sulla sicurezza delle tecnologie biomediche. Oggi facciamo parte di Fresenius Health Services.</p><div class="azioni"><a class="link" href="{r}azienda.html">La nostra storia</a></div></div></section>
+<section class="foto voce">{video(r, 'corridoio', 'Persona che cammina in un corridoio di ospedale')}<blockquote><p>«Sono un Perito tecnico elettronico. Il mio pane quotidiano sono i volt, gli ampere, i diodi i condensatori.»</p><p>«Sono 13 anni che passo in quel reparto, mi sembra di essere in un posto dove non sono mai stato.»</p><footer>Un nostro collega, dopo il primo turno in un reparto Covid. Marzo 2020.<br><a class="link" href="{r}storie/covid-testimonianza.html">Leggi il suo racconto</a></footer></blockquote></section>
+
+<section class="sez chiaro origine"><div><h2>Un’idea del professor Dubini</h2><p>Un apparecchio vale per quello che fa nella cura di una persona. Silvano Dubini, pioniere dell’ingegneria clinica in Italia, fondò l’azienda nel 1980 su questo principio, insieme a Marisa Giampaoli. Fu la prima società italiana di consulenza sulla sicurezza delle tecnologie biomediche.</p><div class="azioni"><a class="link" href="{r}azienda.html">La nostra storia</a></div></div><figure>{img(r, 'fondatori', 'Silvano Dubini e Marisa Giampaoli, fondatori di Hospital Consulting')}<figcaption>Silvano Dubini e Marisa Giampaoli</figcaption></figure></section>
 
 <section class="sez"><div class="testata"><h2>Chi controlla, è controllato</h2><p class="grande">Qualità, sicurezza, ambiente, dati, persone: enti esterni verificano come lavoriamo.</p></div>{cert()}<div class="azioni"><a class="link" href="{r}garanzie.html">Certificazioni e documenti</a></div></section>
 
@@ -203,10 +214,10 @@ def azienda(r):
 <li><b>2019</b><div><h3>Diventiamo una grande impresa</h3><p>Con 53,1 milioni di euro di ricavi l’azienda rientra tra le società di grandi dimensioni.</p></div></li>
 <li><b>2024</b><div><h3>Il passaggio di testimone</h3><p>Marisa Giampaoli lascia la guida. Le succede l’ingegner Giovanni Ricci, che di Dubini è stato allievo. L’ingegner Giuseppe Viliani è vicepresidente.</p></div></li>
 <li><b>2025</b><div><h3>Fresenius Health Services</h3><p>Hospital Consulting entra nella nuova Fresenius Health Services, controllata direttamente da Fresenius SE.</p></div></li></ol></section>
-<section class="sez chiaro due alta"><div>{img(r, 'fondatori', 'Silvano Dubini e Marisa Giampaoli', cls='ritratto')}</div><div class="testo"><h2>I fondatori</h2><p>Silvano Dubini voleva un gruppo di professionisti capace di dare agli ospedali tutto ciò che serve, a parte la cura medica. Marisa Giampaoli ha portato avanti quel progetto fino al 2024.</p><p>L’idea di partenza è rimasta. Il valore di un apparecchio si misura nel processo di cura di cui fa parte.</p></div></section>
+<section class="sez chiaro origine"><div><h2>I fondatori</h2><p>Silvano Dubini voleva un gruppo di professionisti capace di dare agli ospedali tutto ciò che serve, a parte la cura medica. Marisa Giampaoli ha portato avanti quel progetto fino al 2024.</p></div><figure>{img(r, 'fondatori', 'Silvano Dubini e Marisa Giampaoli')}<figcaption>Silvano Dubini e Marisa Giampaoli</figcaption></figure></section>
 <section class="sez scuro due" id="gruppo"><h2>Parte di Fresenius</h2><div class="testo"><p class="grande">Fresenius è un gruppo tedesco della sanità, conosciuto in tutto il mondo.</p><p>Per noi significa lavorare con una rete internazionale e restare un’azienda italiana, con sede a Bagno a Ripoli e tecnici sul posto.</p><div class="azioni"><a class="link" href="https://www.fresenius.com/">fresenius.com</a><a class="link" href="http://www.hermed.de/">hermed.de</a></div></div></section>
 <section class="sez"><div class="testata"><h2>I numeri</h2><p>Persone: bilancio SA8000, dati al 31 dicembre 2025. Strutture, dispositivi e posti letto: profilo aziendale, marzo 2022.</p></div>
-<dl class="numeri"><div><dt>persone</dt><dd>686</dd></div><div><dt>ore di formazione nel 2025</dt><dd>7.042</dd></div><div><dt>assunzioni a tempo indeterminato</dt><dd>99%</dd></div><div><dt>strutture gestite, circa</dt><dd>140</dd></div><div><dt>dispositivi e strumenti in gestione, circa</dt><dd>300.000</dd></div><div><dt>posti letto, circa</dt><dd>38.400</dd></div></dl></section>
+<dl class="cifre"><div><dt>persone</dt><dd>686</dd></div><div><dt>ore di formazione nel 2025</dt><dd>7.042</dd></div><div><dt>assunzioni a tempo indeterminato</dt><dd>99%</dd></div><div><dt>strutture gestite, circa</dt><dd>140</dd></div><div><dt>dispositivi e strumenti in gestione, circa</dt><dd>300.000</dd></div><div><dt>posti letto, circa</dt><dd>38.400</dd></div></dl></section>
 {seguente(r, 'servizi.html', 'Vai a', 'Servizi')}</main>'''
 
 
@@ -242,32 +253,29 @@ CORPI = {
         ('Sicurezza di chi lavora', 'Valutazione dei rischi nei luoghi di lavoro secondo il DLgs 81/08.')]) + f'<div class="azioni"><a class="link" href="{r}storie/infezioni-ospedaliere.html">Il nostro lavoro sulle infezioni ospedaliere</a></div></section>']),
  'consulenza': ('Prima di decidere, i numeri giusti.', 'Affianchiamo le direzioni sanitarie, tecniche e amministrative nelle scelte che pesano per anni.', ('f', 'corsia-luce', 'Corridoio di ospedale illuminato dalle finestre'), lambda r: [
     blocco('Una tecnologia nuova conviene davvero?', intro('L’Health Technology Assessment risponde con metodo. Mette sul tavolo efficacia, sicurezza, costi e conseguenze sull’organizzazione.', 'Così chi compra può spiegare perché ha scelto quell’apparecchio e non un altro.')),
-    largo(r, ('v', 'tac', 'Paziente durante una TAC')),
-    '<section class="sez"><div class="testata"><h2>Quando ci chiamano</h2></div>' + righe([
+    affianco(r, ('v', 'tac', 'Paziente durante una TAC'), 'Quando ci chiamano', [
         ('Per aprire o accreditare', 'Supporto alle pratiche di autorizzazione e accreditamento delle strutture sanitarie.'),
         ('Per acquistare', 'Consulenza sull’acquisto delle apparecchiature e analisi di costo ed efficacia.'),
         ('Per traslocare', 'Trasferimento di strutture sanitarie, con la programmazione di ogni passaggio.'),
         ('Per organizzarsi meglio', 'Analisi dei processi e dei flussi di lavoro, piani di manutenzione, misura delle prestazioni.'),
-        ('Per fare ordine nei dati', 'Armonizzazione delle codifiche dei dispositivi medici.')]) + '</section>']),
+        ('Per fare ordine nei dati', 'Armonizzazione delle codifiche dei dispositivi medici.')])]),
  'progettazione': ('Un ospedale si progetta dal letto in fuori.', 'Architettura, strutture e impianti pensati per chi cura e per chi viene curato.', ('v', 'progetto', 'Tavole di progetto su un tavolo di lavoro'), lambda r: [
     blocco('Chi progetta conosce le macchine', intro('Una risonanza pesa tonnellate, scalda e disturba ciò che le sta intorno. Una sala operatoria ha bisogno di aria pulita. Sono cose che sappiamo perché quegli apparecchi li seguiamo ogni giorno.')),
-    largo(r, ('f', 'magnete', 'Risonanza magnetica nella sua sala')),
-    '<section class="sez"><div class="testata"><h2>Dal primo studio al cantiere</h2></div>' + righe([
+    affianco(r, ('f', 'magnete', 'Risonanza magnetica nella sua sala'), 'Dal primo studio al cantiere', [
         ('Fattibilità', 'Studi preliminari e progettazione funzionale di reparti e servizi.'),
         ('Edificio', 'Progetto architettonico, strutturale e integrato.'),
         ('Impianti', 'Elettrici, meccanici, idrici, gas e impianti speciali.'),
         ('Antincendio', 'Progettazione della sicurezza contro gli incendi.'),
-        ('Cantiere', 'Direzione dei lavori e coordinamento della sicurezza, in progettazione e in esecuzione.')]) + f'<div class="azioni"><a class="link" href="{r}storie/ospedale-del-futuro.html">L’Ospedale del Futuro</a></div></section>']),
+        ('Cantiere', 'Direzione dei lavori e coordinamento della sicurezza, in progettazione e in esecuzione.')]) + f'<section class="sez stretta"><a class="link" href="{r}storie/ospedale-del-futuro.html">L’Ospedale del Futuro</a></section>']),
  'cyber-security': ('Anche una pompa è un computer.', 'Gli apparecchi medici collegati in rete vanno protetti come il resto dell’ospedale, senza fermare la cura.', ('v', 'rete', 'Cavi di rete collegati a un armadio dati'), lambda r: [
     blocco('Si parte da un elenco', intro('Nessuno può difendere ciò che non sa di avere. Il sistema trova da solo i dispositivi medici collegati alla rete e ne analizza il traffico in tempo reale.', 'Quando qualcosa si comporta in modo strano, lo si vede.')),
     '<section class="sez scuro"><div class="testata"><h2>Quattro passaggi</h2></div><ol class="quattro"><li><h3>Censimento</h3><p>Tutti gli apparecchi in rete, uno per uno.</p></li><li><h3>Valutazione</h3><p>Il rischio di ognuno, individuato e misurato.</p></li><li><h3>Trattamento</h3><p>Le misure per ridurlo, in ordine di urgenza.</p></li><li><h3>Sorveglianza</h3><p>Un centro operativo di sicurezza (SOC) continua a controllare.</p></li></ol></section>',
     '<section class="sez">' + f'<div class="due alta"><div class="testo"><h2>Con chi usa gli apparecchi</h2><p>Aggiornare un dispositivo medico richiede attenzione: in quel momento potrebbe servire a un paziente. Per questo le difese si decidono insieme a chi conosce il reparto, con un supporto continuo.</p></div><div>{img(r, "consolle", "Consolle di comando in una sala di diagnostica")}</div></div></section>']),
  'monitoraggio-ambienti': ('Anche l’aria si misura.', 'Sale operatorie, reparti protetti e camere bianche, controllati con metodo.', ('v', 'camera-bianca', 'Operatore in tuta dentro una camera bianca'), lambda r: [
     blocco('Quello che non si vede', intro('Polveri, vapori, microbi, temperatura, umidità. In un ambiente protetto bastano piccole variazioni per creare un rischio.', 'Misuriamo, confrontiamo con i limiti e indichiamo che cosa migliorare.')),
-    '<section class="sez chiaro"><div class="testata"><h2>I controlli</h2></div>' + righe([
+    affianco(r, ('f', 'piastre', 'Piastre per analisi microbiologiche'), 'I controlli', [
         ('Chimici', 'Le sostanze presenti nell’aria di lavoro.'), ('Microclimatici', 'Temperatura, umidità e ricambio dell’aria.'), ('Microbiologici', 'La presenza di microrganismi nell’aria e negli ambienti.'),
-        ('Ambienti protetti', 'Verifica periodica delle condizioni di progetto in sanità e nell’industria farmaceutica.')]) + '</section>',
-    largo(r, ('f', 'piastre', 'Piastre per analisi microbiologiche'))]),
+        ('Ambienti protetti', 'Verifica periodica delle condizioni di progetto in sanità e nell’industria farmaceutica.')])]),
  'laboratori': ('Dietro un’analisi c’è uno strumento tarato.', 'Seguiamo i laboratori che controllano acqua, aria, alimenti, farmaci e salute degli animali.', ('v', 'laboratorio', 'Linea di strumenti in un laboratorio di analisi'), lambda r: [
     blocco('Una squadra per i laboratori', intro('Abbiamo tecnici dedicati agli strumenti di laboratorio, che lavorano insieme ai costruttori.', 'Seguiamo agenzie regionali per l’ambiente (ARPA), istituti zooprofilattici e aziende farmaceutiche.')),
     '<section class="sez chiaro"><div class="salute">' + f'<div>{video(r, "acqua", "Campione d’acqua prelevato con un contagocce, accanto a un microscopio")}<h3>Agenzie per l’ambiente</h3></div><div>{video(r, "veterinario", "Un animale durante una visita veterinaria")}<h3>Istituti zooprofilattici</h3></div><div>{video(r, "provette", "Strumento con provette in un laboratorio di analisi")}<h3>Aziende farmaceutiche</h3></div>' + '</div></section>',
@@ -275,9 +283,8 @@ CORPI = {
         ('Collaudi', 'Prove di accettazione degli strumenti nuovi.'), ('Manutenzione', 'Programmata e correttiva, con i nostri tecnici e con i costruttori.'), ('Tarature e controlli', 'Verifica del funzionamento e della sicurezza elettrica.'), ('Gestione informatica', 'Scadenze, interventi e documenti in un solo sistema.')]) + '</section>']),
  'assistenza-tecnica': ('Formati da chi le costruisce.', 'Siamo Service Center per le apparecchiature Fresenius Kabi.', ('v', 'pompa', 'Pompa per infusione accanto a un letto di ospedale'), lambda r: [
     blocco('Goccia dopo goccia', intro('Una pompa per infusione deve dare la dose giusta per ore, anche di notte, anche quando nessuno la guarda.', 'I nostri tecnici sono formati e certificati dal costruttore.')),
-    largo(r, ('f', 'terapia-intensiva', 'Paziente collegato a un monitor in terapia intensiva')),
-    '<section class="sez"><div class="testata"><h2>Il servizio</h2></div>' + righe([
-        ('Riparazione', 'Manutenzione correttiva per conto di Fresenius Kabi Italia.'), ('Manutenzione programmata', 'La svolgiamo direttamente negli ospedali.'), ('Sicurezza elettrica', 'Verifiche periodiche su ogni apparecchio.')]) + '</section>']),
+    affianco(r, ('f', 'terapia-intensiva', 'Paziente collegato a un monitor in terapia intensiva'), 'Il servizio', [
+        ('Riparazione', 'Manutenzione correttiva per conto di Fresenius Kabi Italia.'), ('Manutenzione programmata', 'La svolgiamo direttamente negli ospedali.'), ('Sicurezza elettrica', 'Verifiche periodiche su ogni apparecchio.')])]),
  'formazione': ('Chi sa usarla, la usa meglio.', 'Corsi per personale sanitario e tecnico, in aula e a distanza.', ('v', 'aula', 'Lezione in aula'), lambda r: [
     blocco('Corsi su misura', intro('Partiamo dagli apparecchi e dai problemi di chi seguirà il corso. I docenti sono persone che quel lavoro lo fanno.', 'Pensiamo noi a tutta l’organizzazione, dal programma alle iscrizioni.')),
     '<section class="sez chiaro"><div class="testata"><h2>Due modi per seguirli</h2></div>' + righe([('In presenza', 'In aula o direttamente nella tua struttura.'), ('A distanza', 'Lezioni online sulla nostra piattaforma, da seguire quando si può.')]) + f'<div class="azioni"><a class="link" href="{r}storie/formazione-continua.html">Come formiamo i nostri tecnici</a></div></section>',
@@ -294,19 +301,18 @@ CORPI = {
 def servizio(i):
     s, n, _, _ = SERVIZI[i]
     h1, testo, m, sez = CORPI[s]
-    dopo = SERVIZI[(i + 1) % len(SERVIZI)]
-    return lambda r: f'''{apertura(r, m, h1, f"<b>{n}.</b> {testo}", extra=f'<a class="bt" href="{r}contatti.html?tema={s}">Chiedi informazioni</a>')}
-<main>{"".join(sez(r))}{seguente(r, f'servizi/{dopo[0]}.html', 'Il prossimo servizio', dopo[1])}</main>'''
+    return lambda r: f'''{apertura(r, m, h1, f"<b>{n}.</b> {testo}", extra=f'<a class="bt" href="{r}contatti.html?tema={s}">Scrivici</a>')}
+<main>{"".join(sez(r))}{altri(r, s)}{seguente(r, f'contatti.html?tema={s}', n, 'Parliamo della tua struttura')}</main>'''
 
 
 def garanzie(r):
     return f'''{apertura(r, ('f', 'lampada-scura', 'Lampada chirurgica nella penombra'), 'Le carte in regola, tutte da leggere.', 'Certificazioni, regole e documenti a cui ci atteniamo. Li trovi qui, senza doverli chiedere.')}
-<main><section class="sez" id="certificazioni"><div class="testata"><h2>Certificazioni</h2><p class="grande">Nel 2026 stiamo lavorando anche alla ISO 30415, su diversità e inclusione.</p></div>{cert()}</section>
-<section class="sez chiaro due" id="sistema"><h2>Sistema integrato aziendale</h2><div class="testo"><p>Qualità, ambiente, sicurezza, dati, anticorruzione, responsabilità sociale e parità di genere fanno parte di un unico sistema. La politica aziendale ne stabilisce i principi e gli obiettivi.</p>{docs([('Politica del sistema integrato', UP + '2026/11/PoliticaSistemaIntegrato_Rev.8.pdf', 'PDF')])}</div></section>
-<section class="sez due" id="etico"><h2>Codice etico</h2><div class="testo"><p>Dice come ci comportiamo con i pazienti, i clienti, i colleghi, i fornitori e le istituzioni. Vale per chiunque lavori con noi o per noi.</p>{docs([('Codice etico', UP + '2025/03/CodiceEtico_DOCHC05.pdf', 'PDF')])}</div></section>
-<section class="sez chiaro due" id="modello"><h2>Modello organizzativo 231</h2><div class="testo"><p>Dal 2007 abbiamo un Modello di organizzazione, gestione e controllo secondo il DLgs 231/2001. Lo abbiamo aggiornato nel 2012, nel 2016 e nel 2021. Un Organismo di Vigilanza controlla che venga rispettato.</p></div></section>
-<section class="sez due" id="whistleblowing"><h2>Whistle&shy;blowing</h2><div class="testo"><p>Chi viene a conoscenza di un illecito può segnalarlo in modo riservato attraverso una piattaforma dedicata. Chi segnala è protetto dalla legge.</p>{docs([('Fai una segnalazione', 'https://digitalroom.bdo.it/HOSPITALCONSULTING/home.aspx', 'Piattaforma'), ('Domande e risposte', UP + '2025/03/DOMANDE-E-RISPOSTE-SUL-WHISTLEBLOWING.pdf', 'PDF'), ('Procedura', UP + '2026/02/PCD-HC-75-Whistleblowing.pdf', 'PDF'), ('Linee guida ANAC, delibera 311 del 2023', 'https://www.anticorruzione.it/-/del.311.2023.linee.guida.whistleblowing', 'ANAC'), ('Linee guida ANAC, delibera 478 del 2025', 'https://www.anticorruzione.it/-/del.n.478-26.11.2025.llgg.wb', 'ANAC')])}</div></section>
-<section class="sez chiaro due" id="transparency"><h2>Transparency</h2><div class="testo"><p>I rapporti con gli operatori sanitari seguono regole scritte. Per domande: <a href="mailto:transparency@hcspa.it">transparency@hcspa.it</a>.</p>{docs([('Dati sulla trasparenza, 30 giugno 2022', UP + '2022/06/2022-06-30_Trasparenza.pdf', 'PDF'), ('Transparency Guideline', UP + '2025/03/Transparency_Guideline.pdf', 'PDF')])}</div></section>
+<main><div class="sez guida"><nav class="lato" aria-label="In questa pagina"><a href="#certificazioni" class="qui">Certificazioni</a><a href="#sistema">Sistema integrato</a><a href="#etico">Codice etico</a><a href="#modello">Modello 231</a><a href="#whistleblowing">Whistleblowing</a><a href="#transparency">Transparency</a></nav><div><section id="certificazioni"><h2>Certificazioni</h2>{cert()}<p class="nota">Nel 2026 stiamo lavorando anche alla ISO 30415, su diversità e inclusione.</p></section>
+<section id="sistema"><h2>Sistema integrato aziendale</h2><div class="testo"><p>Qualità, ambiente, sicurezza, dati, anticorruzione, responsabilità sociale e parità di genere fanno parte di un unico sistema. La politica aziendale ne stabilisce i principi e gli obiettivi.</p>{docs([('Politica del sistema integrato', UP + '2026/11/PoliticaSistemaIntegrato_Rev.8.pdf', 'PDF')])}</div></section>
+<section id="etico"><h2>Codice etico</h2><div class="testo"><p>Dice come ci comportiamo con i pazienti, i clienti, i colleghi, i fornitori e le istituzioni. Vale per chiunque lavori con noi o per noi.</p>{docs([('Codice etico', UP + '2025/03/CodiceEtico_DOCHC05.pdf', 'PDF')])}</div></section>
+<section id="modello"><h2>Modello organizzativo 231</h2><div class="testo"><p>Dal 2007 abbiamo un Modello di organizzazione, gestione e controllo secondo il DLgs 231/2001. Lo abbiamo aggiornato nel 2012, nel 2016 e nel 2021. Un Organismo di Vigilanza controlla che venga rispettato.</p></div></section>
+<section id="whistleblowing"><h2>Whistleblowing</h2><div class="testo"><p>Chi viene a conoscenza di un illecito può segnalarlo in modo riservato attraverso una piattaforma dedicata. Chi segnala è protetto dalla legge.</p>{docs([('Fai una segnalazione', 'https://digitalroom.bdo.it/HOSPITALCONSULTING/home.aspx', 'Piattaforma'), ('Domande e risposte', UP + '2025/03/DOMANDE-E-RISPOSTE-SUL-WHISTLEBLOWING.pdf', 'PDF'), ('Procedura', UP + '2026/02/PCD-HC-75-Whistleblowing.pdf', 'PDF'), ('Linee guida ANAC, delibera 311 del 2023', 'https://www.anticorruzione.it/-/del.311.2023.linee.guida.whistleblowing', 'ANAC'), ('Linee guida ANAC, delibera 478 del 2025', 'https://www.anticorruzione.it/-/del.n.478-26.11.2025.llgg.wb', 'ANAC')])}</div></section>
+<section id="transparency"><h2>Transparency</h2><div class="testo"><p>I rapporti con gli operatori sanitari seguono regole scritte. Per domande: <a href="mailto:transparency@hcspa.it">transparency@hcspa.it</a>.</p>{docs([('Dati sulla trasparenza, 30 giugno 2022', UP + '2022/06/2022-06-30_Trasparenza.pdf', 'PDF'), ('Transparency Guideline', UP + '2025/03/Transparency_Guideline.pdf', 'PDF')])}</div></section></div></div>
 {seguente(r, 'responsabilita-sociale.html', 'Continua con', 'Responsabilità sociale')}</main>'''
 
 
@@ -370,7 +376,7 @@ def privacy(r):
 
 
 def note(r):
-    return f'''<main><section class="sez"><h1 class="titolo">Note su foto e filmati</h1><div class="testo"><p class="grande">Le immagini di queste pagine raccontano il settore. Non mostrano ospedali clienti, dipendenti o pazienti di Hospital Consulting.</p><p>Foto e filmati vengono da Pexels, con licenza libera. Fanno eccezione il ritratto dei fondatori, la foto del Forum Sistema Salute 2020 e i marchi, che appartengono all’azienda e al gruppo Fresenius.</p><p>Il disegno del monitor in home page è un’illustrazione. I valori sullo schermo non sono dati reali.</p></div></section></main>'''
+    return f'''<main><section class="sez"><h1 class="titolo">Note su foto e filmati</h1><div class="testo"><p class="grande">Le immagini di queste pagine raccontano il settore. Non mostrano ospedali clienti, dipendenti o pazienti di Hospital Consulting.</p><p>Foto e filmati vengono da Pexels, con licenza libera. Fanno eccezione il ritratto dei fondatori, la foto del Forum Sistema Salute 2020 e i marchi, che appartengono all’azienda e al gruppo Fresenius.</p></div></section></main>'''
 
 
 def main():
