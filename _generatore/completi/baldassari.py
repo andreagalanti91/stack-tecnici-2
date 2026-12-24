@@ -5,7 +5,7 @@ import json, os, re, html, shutil
 QUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(QUI, '..', '..', 'baldassari-cavi')
 CAVI = json.load(open(os.path.join(QUI, 'baldassari_cavi.json'), encoding='utf-8'))
-# Refuso del catalogo 09/2025, pagina 40: FG16OR16 2x50 riporta 175 ohm/km. Tutte le altre formazioni da 50 mm² riportano 0,386.
+# Refuso del catalogo 09/2025, pagina 39 (foglio 41 del PDF): FG16OR16 2x50 riporta 175 ohm/km. Tutte le altre formazioni da 50 mm² riportano 0,386.
 for _t in next(c for c in CAVI if c['s'] == 'fg16or16-40')['tab']:
     for _r in _t['r']:
         if _r[0].replace(' ', '') == '2x50': _r[:] = ['0,386' if v == '175' else v for v in _r]
